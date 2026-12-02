@@ -9,7 +9,11 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play 九坪.</tw-noscript></noscript></tw-story>
-<tw-storydata name="房子與孩子 v2" startnode="1" creator="Twine" creator-version="2.10.0" format="Harlowe" format-version="3.3.9" ifid="C4E81B27-9A3D-4F6C-B2E5-7D19A0F3C658" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap');
+<tw-storydata name="房子與孩子 v2" startnode="1" creator="Twine" creator-version="2.10.0" format="Harlowe" format-version="3.3.9" ifid="C4E81B27-9A3D-4F6C-B2E5-7D19A0F3C658" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@media (max-width: 600px) { tw-sidebar { flex-direction: row; height: auto; width: auto; justify-content: flex-start; gap: .8em; margin: 0 0 .6em; } tw-sidebar tw-icon { margin: 0; } }
+.appx h1{font-size:1.5em;margin:.2em 0}.appx h2{font-size:1.15em;margin:1.4em 0 .5em}.appx .pr{background:#f6f7f9;border-left:3px solid #9fb0c0;padding:.6em .9em;margin:.5em 0;font-size:.92em;line-height:1.7;font-family:"Noto Sans TC",sans-serif}.appx code{background:#eef0f3;padding:0 .3em;border-radius:3px;font-size:.9em}
+.ill{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 1.2em;background:#eef0f3;aspect-ratio:3/2;object-fit:cover}
+.cover .ill{margin-bottom:1.6em}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap');
 tw-story {
   background: #ffffff;
   color: #24292e;
@@ -116,7 +120,7 @@ tw-dialog-links { text-align: right; }
 .gallery span { display: block; padding: 0.6em 0.8em; border-radius: 8px; line-height: 1.4; }
 .gallery .got { background: #fff; border: 1px solid #e2c3a4; color: #a4541a; font-weight: 600; }
 .gallery .miss { background: #f3f4f6; border: 1px dashed #d3d8de; color: #a3abb3; }
-.cover { text-align: center; padding: 3.5em 0 1.5em; }
+.cover { text-align: center; padding: 1em 0 1.5em; }
 .cover .kicker { font-family: "Noto Sans TC", sans-serif; font-size: 0.8em; letter-spacing: 0.3em; color: #8a939c; }
 .cover h1 { font-size: 4em; font-weight: 700; letter-spacing: 0.35em; margin: 0.35em 0 0.2em; padding-left: 0.35em; color: #24292e; line-height: 1.1; }
 .cover .sub { font-family: "Noto Sans TC", sans-serif; font-size: 0.9em; color: #6b747d; letter-spacing: 0.08em; }
@@ -143,10 +147,10 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 .proposal { font-family: "Noto Sans TC", sans-serif; font-size: 0.9em; line-height: 1.85; color: #3a4148; }
 .proposal .pt { font-family: "Noto Serif TC", serif; font-size: 1.25em; font-weight: 700; color: #24292e; line-height: 1.5; }
 .proposal .ph { font-weight: 700; color: #c8702a; margin-bottom: 0.2em; }
-.proposal hr { margin: 1.1em 0; }</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="封面" tags="nohud" position="-50,100" size="100,100">&lt;div class=&quot;cover&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;台北，2026 年冬天&lt;/div&gt;&lt;h1&gt;九坪&lt;/h1&gt;&lt;div class=&quot;sub&quot;&gt;房子與孩子：台北年輕人的居住與生育抉擇&lt;/div&gt;&lt;div class=&quot;lede&quot;&gt;一間九坪的套房，一個存了五年的頭期款帳戶，&lt;br&gt;和一個比房子先到的孩子。&lt;/div&gt;&lt;/div&gt;
+.proposal hr { margin: 1.1em 0; }</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="封面" tags="nohud" position="-50,100" size="100,100">&lt;div class=&quot;cover&quot;&gt;&lt;img class=&quot;ill&quot; src=&quot;cover.jpg&quot; alt=&quot;夜裡，小雅和阿哲坐在九坪套房的地板上&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;台北，2026 年冬天&lt;/div&gt;&lt;h1&gt;九坪&lt;/h1&gt;&lt;div class=&quot;sub&quot;&gt;房子與孩子：台北年輕人的居住與生育抉擇&lt;/div&gt;&lt;div class=&quot;lede&quot;&gt;一間九坪的套房，一個存了五年的頭期款帳戶，&lt;br&gt;和一個比房子先到的孩子。&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;startbtn&quot;&gt;[[開始閱讀-&gt;開場-帳單]]&lt;/div&gt;
 &lt;div class=&quot;cover-foot&quot;&gt;十種結局。每一個選擇，都會在後面留下痕跡。&lt;br&gt;故事是虛構的，數據卡都附上資料來源。(if: $endings&#x27;s length &gt; 0)[&lt;br&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。]&lt;br&gt;&lt;br&gt;劉瑾文｜張宗翰&lt;br&gt;《生成式 AI 與資料敘事》期末專題｜指導老師 林懿偉&lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="結局圖鑑" tags="footer" position="1600,100" size="100,100">&lt;div class=&quot;dexbtn&quot;&gt;(link-repeat: &quot;結局圖鑑 &quot; + (str: $endings&#x27;s length) + &quot;／10&quot;)[(dialog: [&lt;div class=&quot;dex-title&quot;&gt;結局圖鑑&lt;/div&gt;&lt;div class=&quot;dex-count&quot;&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。&lt;/div&gt;&lt;div class=&quot;gallery&quot;&gt;(for: each _e, ...$allEndings)[(if: $endings contains _e)[&lt;span class=&quot;got&quot;&gt;_e&lt;/span&gt;](else:)[&lt;span class=&quot;miss&quot;&gt;？？？&lt;/span&gt;]]&lt;/div&gt;&lt;div class=&quot;dex-note&quot;&gt;(if: $endings&#x27;s length &gt;= 4)[隱藏結局已解鎖：走到「三十年後」那一頁，打開記帳 App。](else:)[再看 (print: 4 - $endings&#x27;s length) 個結局，會解鎖一個隱藏結局。]&lt;/div&gt;], &quot;關閉&quot;)]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="初始設定" tags="startup" position="1300,100" size="100,100">(set: $endings to (a:))(set: $allEndings to (a: &quot;永遠的房客&quot;, &quot;通勤的父母&quot;, &quot;五樓沒電梯&quot;, &quot;便宜的房子都有原因&quot;, &quot;遠走他鄉&quot;, &quot;借來的屋簷&quot;, &quot;空著的第二個房間&quot;, &quot;淡藍色的房間&quot;, &quot;兩個人的房子&quot;, &quot;後來的孩子&quot;))(set: $savings to 100)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)</tw-passagedata><tw-passagedata pid="4" name="存款列" tags="header" position="1450,100" size="100,100">(unless: (passage:)&#x27;s tags contains &quot;nohud&quot;)[(after: 0.05s)[&lt;div class=&quot;hud&quot;&gt;(if: $owned)[房貸還有 30 年](else:)[存款 $savings 萬]｜月收入 (print: $income / 10) 萬(if: $time &gt; 0)[｜陪伴 $time 小時／週]｜親密度 (str-repeated: (max: 0, (min: 5, $bond)), &quot;●&quot;)(str-repeated: 5 - (max: 0, (min: 5, $bond)), &quot;○&quot;)&lt;/div&gt;]]</tw-passagedata><tw-passagedata pid="5" name="開場-帳單" tags="nohud" position="100,100" size="100,100">(set: $savings to 100)(set: $friendSeen to false)(set: $parentsRefused to false)(set: $hauntedTried to false)(set: $hid to false)(set: $wedding to false)(set: $ending to &quot;&quot;)(set: $second to &quot;&quot;)(set: $bond to 0)(set: $beach to false)(set: $switched to false)(set: $jiaying to &quot;&quot;)(set: $momTrip to false)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $proposal to false)(set: $leave to &quot;&quot;)(set: $waited to false)(set: $birthGrant to false)(set: $invested to false)(set: $gain to 0)(set: $fight to &quot;&quot;)(set: $wk to 0)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)
-&lt;div class=&quot;date&quot;&gt;2026 年 11 月&lt;/div&gt;月底，小雅把房租轉給房東。一萬八，她和阿哲一人九千，同居第一個月就說定了的。水電另外記，連一包衛生紙是誰買的，App 裡都查得到。朋友笑他們不像情侶，倒像合租的室友。小雅也笑，說這樣才不會吵架。這話是真的，只是她沒有說，有時候她倒寧可吵一架。
+&lt;img class=&quot;ill&quot; src=&quot;bills.jpg&quot; alt=&quot;深夜的餐桌，小雅拿著計算機算帳&quot;&gt;&lt;div class=&quot;date&quot;&gt;2026 年 11 月&lt;/div&gt;月底，小雅把房租轉給房東。一萬八，她和阿哲一人九千，同居第一個月就說定了的。水電另外記，連一包衛生紙是誰買的，App 裡都查得到。朋友笑他們不像情侶，倒像合租的室友。小雅也笑，說這樣才不會吵架。這話是真的，只是她沒有說，有時候她倒寧可吵一架。
 
 轉完帳，手機跳出一則通知：頭期款帳戶，1,000,000 元。
 
@@ -277,7 +281,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 提案拿下來了。慶功宴上，她舉著一杯柳橙汁，終於跟主管說了。主管愣了一下，隨即笑道：「難怪你最近都不喝酒。」一桌人都笑了。年中調薪，她多了三千。後來每個月看到薪資單上那三千塊，她都會想起那一碗熱了三次的粥。
 
-[[週末，第一次產檢-&gt;開場-產檢]]]]]</tw-passagedata><tw-passagedata pid="14" name="A1-找房" tags="" position="150,300" size="100,100">&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 14 + $wk) 週&lt;/div&gt;小雅決定先租。她在租屋網站上把條件設好：兩房、有電梯、離捷運站走路十分鐘以內、月租三萬五以下。跳出來的物件少得可憐，她一間一間地打電話。
+[[週末，第一次產檢-&gt;開場-產檢]]]]]</tw-passagedata><tw-passagedata pid="14" name="A1-找房" tags="" position="150,300" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;rent.jpg&quot; alt=&quot;小雅和阿哲去看一間空房子&quot;&gt;&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 14 + $wk) 週&lt;/div&gt;小雅決定先租。她在租屋網站上把條件設好：兩房、有電梯、離捷運站走路十分鐘以內、月租三萬五以下。跳出來的物件少得可憐，她一間一間地打電話。
 
 第一通，接電話的是位房東太太，聲音很客氣：「你好你好，請問幾個人住？」
 
@@ -452,7 +456,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 [[外縣市的新房，全新三房-&gt;B2-外縣市]]
 
-(if: $wedding and $savings is 75)[小雅想起那十二桌喜酒。差的那五萬，大概就是阿哲媽媽加訂的那三十盒喜餅，再添上幾盤海鮮拼盤。這話到了嘴邊，又嚥了回去。說出來，又是一場架；不說，這五萬塊就只好一直擱在她心裡。]</tw-passagedata><tw-passagedata pid="24" name="B2-老公寓" tags="" position="400,600" size="100,100">(unless: $waited or $switched)[&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 17 + $wk) 週&lt;/div&gt;]老公寓在一條窄巷子裡，一樓是一家機車行，空氣裡飄著機油的味道。樓梯又窄又陡，扶手上的漆剝落了好幾塊，露出底下的鐵鏽。爬到五樓，連阿凱都有點喘。
+(if: $wedding and $savings is 75)[小雅想起那十二桌喜酒。差的那五萬，大概就是阿哲媽媽加訂的那三十盒喜餅，再添上幾盤海鮮拼盤。這話到了嘴邊，又嚥了回去。說出來，又是一場架；不說，這五萬塊就只好一直擱在她心裡。]</tw-passagedata><tw-passagedata pid="24" name="B2-老公寓" tags="" position="400,600" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;stairs.jpg&quot; alt=&quot;沒有電梯的老公寓樓梯間&quot;&gt;(unless: $waited or $switched)[&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 17 + $wk) 週&lt;/div&gt;]老公寓在一條窄巷子裡，一樓是一家機車行，空氣裡飄著機油的味道。樓梯又窄又陡，扶手上的漆剝落了好幾塊，露出底下的鐵鏽。爬到五樓，連阿凱都有點喘。
 
 屋子裡倒比想像中好。兩房一廳，前屋主重新刷過油漆，白得發亮，只是浴室的磁磚還是四十年前流行的那種粉紅色，帶著一點舊式的天真。
 
@@ -812,7 +816,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 現實中的大多數人，不會有一場意外來替他們做決定。他們一年拖過一年，等房子、等存款、等工作穩定。研究發現，生育前就買房的家庭，婚後到生第一胎的時間比較長；在房價高漲時買房，延後得更明顯。也有學者提醒，統計上房價和生育的關聯並不明顯，這件事學界還有爭論。
 
 &lt;div class=&quot;card&quot;&gt;【數據卡】可徵役男 2024 年 97,828 人，首度跌破 10 萬；國防部研判 2027 年約 7.7 萬人。新生兒變少，二十年後的兵源也跟著縮小。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;可徵役男人數&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;97,828&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2027 年（研判）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:78.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;約 7.7 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：內政部役政司（2024）；國防部立法院專案報告（2026 年 7 月）；2027 年為研判值&lt;/small&gt;&lt;/div&gt;
-&lt;div class=&quot;card&quot;&gt;【數據卡】全國房租指數 2023 年上漲 2.16%、2024 年 2.45%、2025 年 2.3%，連三年超過 2%，是 1996 年以來首見；2021 年以前，年增率多在 1% 以下。台北市目前獨立套房開價中位數約 1.6 萬元，兩房約 3.5 萬元。&lt;br&gt;今天一萬八的九坪套房，若房租每年漲 1%，2057 年約 2.5 萬元；若每年漲 2.3%，約 3.6 萬元。故事裡安安的兩萬八，取每年約 1.5% 推估。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;房租指數年增率&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2021 年以前&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:37%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;1% 以下&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2023 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:88%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.16%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.45%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2025 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:94%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.3%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;九坪套房月租，2057 年會是多少（推估）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2026 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:50%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;1.8 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;年漲 1%&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:69%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.5 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;年漲 1.5%（故事採用）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:79%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.85 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;年漲 2.3%&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;3.6 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：主計總處消費者物價指數房租類（經濟日報、住展雜誌整理，2026 年 1 月）；591 租屋網台北市租金行情；2057 年數字依過去漲幅推估，不代表預測&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;【數據卡】全國房租指數 2023 年上漲 2.16%、2024 年 2.45%、2025 年 2.3%，連三年超過 2%，是 1996 年以來首見；2021 年以前，年增率多在 1% 以下。台北市目前獨立套房開價中位數約 1.6 萬元，兩房約 3.5 萬元。&lt;br&gt;今天一萬八的九坪套房，若房租每年漲 1%，2057 年約 2.5 萬元；若每年漲 2.3%，約 3.6 萬元。故事裡安安的兩萬八，取每年約 1.5% 推估。&lt;br&gt;這個漲幅取自臺北市自己的房租指數。臺北漲得比全國慢：2023 到 2025 年依序是 1.79%、1.05%、1.72%，平均約 1.5%；拉長到 2015 到 2025 年，臺北房租指數上漲 11.1%，同期整體物價上漲 16.3%。官方指數裡有許多續租的舊租約，新簽約的開價可能漲得更快，這一點統計本身無法證明。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;房租指數年增率&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2021 年以前&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:37%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;1% 以下&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2023 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:88%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.16%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.45%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2025 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:94%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.3%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;九坪套房月租，2057 年會是多少（推估）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2026 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:50%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;1.8 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;年漲 1%&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:69%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.5 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;年漲 1.5%（故事採用）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:79%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2.85 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;年漲 2.3%&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;3.6 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：主計總處消費者物價指數房租類（經濟日報、住展雜誌整理，2026 年 1 月）；591 租屋網台北市租金行情；臺北市政府主計處〈臺北市消費者物價指數基本分類年指數〉（政府資料開放平臺）；2057 年數字依過去漲幅推估，不代表預測&lt;/small&gt;&lt;/div&gt;
 &lt;div class=&quot;card flo&quot;&gt;【互動圖表】以下三張圖用內政部、主計總處開放資料（CSV）整理，手指或滑鼠移到線上可以看到每一年的數字。&lt;iframe src=&quot;https://flo.uri.sh/visualisation/31119001/embed&quot; title=&quot;新生兒出生數指數&quot; class=&quot;flourish-embed-iframe&quot; frameborder=&quot;0&quot; scrolling=&quot;no&quot; style=&quot;width:100%;height:440px&quot; sandbox=&quot;allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation&quot;&gt;&lt;/iframe&gt;&lt;iframe src=&quot;https://flo.uri.sh/visualisation/31118980/embed&quot; title=&quot;35 歲以上生母占比&quot; class=&quot;flourish-embed-iframe&quot; frameborder=&quot;0&quot; scrolling=&quot;no&quot; style=&quot;width:100%;height:440px&quot; sandbox=&quot;allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation&quot;&gt;&lt;/iframe&gt;&lt;iframe src=&quot;https://flo.uri.sh/visualisation/31119019/embed&quot; title=&quot;臺北房租與物價&quot; class=&quot;flourish-embed-iframe&quot; frameborder=&quot;0&quot; scrolling=&quot;no&quot; style=&quot;width:100%;height:440px&quot; sandbox=&quot;allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation&quot;&gt;&lt;/iframe&gt;&lt;/div&gt;
 (if: $friendSeen)[你也看過佳穎的故事了。她和小雅，誰選錯了？
 
@@ -851,7 +855,9 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 ・已婚婦女因生育離職的比例
 如果這些指標往好的方向走，小雅和阿哲那一年的選擇題，就不必只有二選一。&lt;/div&gt;
 
-[[三十年後-&gt;尾聲-30年後]]</tw-passagedata><tw-passagedata pid="52" name="尾聲-30年後" tags="nohud" position="550,1950" size="100,100">(if: $noKid)[(go-to: &quot;尾聲-30年後B&quot;)]&lt;div class=&quot;date&quot;&gt;2057 年&lt;/div&gt;三十年後。
+[[三十年後-&gt;尾聲-30年後]]
+
+[[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]</tw-passagedata><tw-passagedata pid="52" name="尾聲-30年後" tags="nohud" position="550,1950" size="100,100">(if: $noKid)[(go-to: &quot;尾聲-30年後B&quot;)]&lt;img class=&quot;ill&quot; src=&quot;later.jpg&quot; alt=&quot;三十年後，桌上那台貼著膠帶的計算機&quot;&gt;&lt;div class=&quot;date&quot;&gt;2057 年&lt;/div&gt;三十年後。
 
 安安三十歲了，在台北租了一間九坪的套房，月租兩萬八。三十年前，她爸媽住的那一間也是九坪，一萬八。
 
@@ -891,6 +897,8 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 [[重新開始-&gt;開場-帳單]]
 
+[[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]
+
 (if: $endings&#x27;s length &gt;= 4)[ [[打開媽媽的記帳 App-&gt;隱藏-帳本]] ]</tw-passagedata><tw-passagedata pid="53" name="隱藏-帳本" tags="nohud" position="700,1950" size="100,100">(set: _who to &quot;安安&quot;)(if: $noKid)[(if: $ending is &quot;兩人&quot;)[(set: _who to &quot;小禾&quot;)](else:)[(set: _who to $kidName)]]這是小雅的記帳 App。三十年來，她一筆一筆地記，從來沒有換過。
 
 (print: _who)往下滑。說也奇怪，裡面記著好幾種人生，有些她記得，有些她不記得發生過。
@@ -901,7 +909,9 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 &lt;div class=&quot;ledger&quot;&gt;0 元。分類：(print: _who)。備註：今天你打電話來，問我(if: _who is &quot;小禾&quot;)[們](else:)[]當年是怎麼決定的。&lt;/div&gt;
 
-[[重新開始-&gt;開場-帳單]]</tw-passagedata><tw-passagedata pid="54" name="吵架" tags="" position="300,900" size="100,100">(if: ($fight is not &quot;&quot;) or ($waited is true))[(go-to: $next)](else:)[&lt;div class=&quot;date&quot;&gt;2027 年夏天&lt;/div&gt;安安出生的第十一天，凌晨三點。
+[[重新開始-&gt;開場-帳單]]
+
+[[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]</tw-passagedata><tw-passagedata pid="54" name="吵架" tags="" position="300,900" size="100,100">(if: ($fight is not &quot;&quot;) or ($waited is true))[(go-to: $next)](else:)[&lt;div class=&quot;date&quot;&gt;2027 年夏天&lt;/div&gt;安安出生的第十一天，凌晨三點。
 
 (if: $wedding)[阿哲媽媽搬來坐月子，已經十天了。這十天裡，小雅不准洗頭，不准碰冷水，一天三碗麻油雞，喝到聞見麻油味就想吐。安安一哭，婆婆就把她抱過去，掂一掂，說：「是不是奶不夠？」這句話她一天說三遍，說得很關心，三遍都說在阿哲面前。
 
@@ -1311,7 +1321,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 (if: $kidName is &quot;安安&quot;)[她叫(print: $kidName)，平平安安的安。這個名字在九坪的套房裡就有了，等了六年，才找到一個人來住進去。有時候阿哲叫她，叫到一半會停下來半拍，小雅聽得出來，那半拍裡還住著一個人。](else:)[她叫小晴。小雅很少想起那個沒有用上的名字。只有一次，小晴在幼兒園學寫字，寫了一張紙條回家：「我叫小晴，我很平安。」小雅看著那張紙條，在廚房裡站了很久。]
 
-[[翻到現實中的這一頁-&gt;現實中]]</tw-passagedata><tw-passagedata pid="71" name="尾聲-30年後B" tags="nohud" position="700,2075" size="100,100">&lt;div class=&quot;date&quot;&gt;2057 年&lt;/div&gt;三十年後。
+[[翻到現實中的這一頁-&gt;現實中]]</tw-passagedata><tw-passagedata pid="71" name="尾聲-30年後B" tags="nohud" position="700,2075" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;later.jpg&quot; alt=&quot;三十年後，桌上那台貼著膠帶的計算機&quot;&gt;&lt;div class=&quot;date&quot;&gt;2057 年&lt;/div&gt;三十年後。
 
 小雅六十歲，剛退休，正在陽台上澆花。中和的那間房子，(if: $eFund is &quot;mortgage&quot;)[房貸前年就提前繳完了。](else:)[房貸還剩最後兩年。]水從壺嘴裡流出來，打在葉子上，沙沙地響。
 
@@ -1349,7 +1359,96 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 [[重新開始-&gt;開場-帳單]]
 
-(if: $endings&#x27;s length &gt;= 4)[ [[打開小雅的記帳 App-&gt;隱藏-帳本]] ]</tw-passagedata></tw-storydata>
+[[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]
+
+(if: $endings&#x27;s length &gt;= 4)[ [[打開小雅的記帳 App-&gt;隱藏-帳本]] ]</tw-passagedata><tw-passagedata pid="72" name="Prompt附錄" tags="nohud" position="1000,1950" size="100,100">&lt;div class=&quot;appx&quot;&gt;
+# 本專題 Prompt 附錄與 AI 協同聲明
+
+&lt;small&gt;〈九坪〉｜劉瑾文、張宗翰｜《生成式 AI 與資料敘事》期末專題&lt;/small&gt;
+
+&lt;hr&gt;
+## 一、數據分析 Prompt
+
+使用的 AI：Claude（Anthropic）。原始資料由政府資料開放平臺下載 CSV，AI 只根據 CSV 計算，結果再對照內政部公布的總數。
+
+&lt;div class=&quot;pr&quot;&gt;你是一位嚴謹的數據特助。請讀取內政部「嬰兒出生數按生母年齡及出生身分分（按登記）」107 到 114 年的 CSV，以及臺北市「消費者物價指數基本分類年指數」CSV：
+1、檢查欄位是否一致、有無缺值、非數字或負數，並說明你如何處理。
+2、依年份彙總全國、臺北市、新北市的出生數，並計算「35 歲以上生母」所占比例。
+3、比較臺北市「房租」指數與「總指數」在 104 到 114 年的變化。
+4、請嚴格僅根據 CSV 回答，若無資料請答「未提供」，絕對不要憑空捏造數字。&lt;/div&gt;
+
+清洗紀錄：107、108 年的年齡標籤寫成「15 ~ 19 歲」，109 年起改成「15～19歲」，統一格式後才合併；8 個年度皆無缺值。各年出生總數與內政部公布數字一致（2018 年 181,601 人，2025 年 107,812 人）。
+
+洞察：2025 年臺北市新生兒的媽媽，47.1% 在 35 歲以上，全國是 33.7%；臺北市出生數 2018 到 2025 年少了約 44%。臺北市房租指數十年上漲 11.1%，低於整體物價的 16.3%，和租屋族的感受有落差，CSV 本身無法說明原因。
+
+Flourish 圖表的格式，用 Flourish 內建的 AI Assistant 調整，指令例如：
+
+&lt;div class=&quot;pr&quot;&gt;Set the title to 「台北的媽媽，越來越晚生」, the subtitle to 「35 歲以上生母占當年新生兒的比例（%），2018–2025」. Treat the x axis as categorical years with no decimals. Add a % suffix to y axis values. Use a white background. Line colors: 臺北市 #c8702a, 新北市 #5b646d, 全國 #9fb0c0.&lt;/div&gt;
+
+人工查核：AI 替出生數圖寫的標題是「臺北掉得最快」，與數據不符（2025 年指數：新北市 53.0、臺北市 55.7），已改為「新生兒七年少了四成以上」。
+
+&lt;hr&gt;
+## 二、Twine 邏輯 Prompt
+
+使用的 AI：Claude。以本組的 17 段劇本為起點，AI 依下列要求撰寫 Harlowe 程式與 CSS，組員試玩後再提出修改。以下照錄組員下的指令：
+
+&lt;div class=&quot;pr&quot;&gt;「我是 Twine 新手，請一步一步教我用 Twine 2 網頁版把這 17 段劇本建起來，從開新專案開始。」&lt;/div&gt;
+&lt;div class=&quot;pr&quot;&gt;「房租的年份不會隨時間改變？」「要符合台北的價格」&lt;/div&gt;
+&lt;div class=&quot;pr&quot;&gt;「可以增加一個劇情，知道孩子後，選擇先不要孩子，先買房子」（節錄）&lt;/div&gt;
+&lt;div class=&quot;pr&quot;&gt;「應該隨時都可以開結局圖鑑察看」&lt;/div&gt;
+&lt;div class=&quot;pr&quot;&gt;「美化需要做嗎」「照你建議」，並依課程規範改為白底、冷灰配色。&lt;/div&gt;
+
+AI 依指令寫出的主要語法：
+
+* 開場用 `(set:)` 初始化存款 `$savings`、月收入 `$income`、陪伴時數 `$time`、親密度 `$bond` 等變數，每個選項再加減。
+* `(if:)`、`(else-if:)` 依變數改變劇情：存款不到 80 萬，房仲會直接跳過那間老公寓；親密度 3 以上，結局會多出一段兩人一起撐過去的場景；陪伴時數夠多，三十年後孩子記得的晚餐也不一樣。
+* 親密度用 `(min: 5, it + 1)` 設上限，避免數值破表。
+* 用 `$endings` 陣列記錄看過的結局；看過 4 個以上，才會出現隱藏的記帳本。
+* 結局圖鑑放在 footer 段落，任何時候都能用 `(dialog:)` 打開。
+
+&lt;hr&gt;
+## 三、AI 繪圖 Prompt
+
+使用的 AI：Canva 的 AI 圖像生成。五張插圖都加上同一組風格錨點，讓色彩和筆觸一致。
+
+風格錨點：
+&lt;div class=&quot;pr&quot;&gt;Minimalist flat vector illustration, editorial art style, white and cool gray color palette with a single burnt orange accent (#c8702a), soft lamp light, clean shapes, no text, no logos.&lt;/div&gt;
+
+各張場景：
+
+* 封面：A tiny 9-ping studio apartment in Taipei at night. A young couple sits on the floor with their backs against the bed, a small calculator and a stack of bills between them, a fridge with one photo on it, a window showing dim city lights.
+* 開場：A small kitchen table in a Taipei studio apartment late at night. A young woman sits alone holding a cheap calculator with its battery cover missing; a prenatal ultrasound photo is pinned on the fridge door.
+* 租屋線：A young couple viewing an empty rental apartment in Taipei with a middle-aged landlord holding keys at the door; the woman is in early pregnancy.
+* 買房線：The narrow stairwell of an old five-story walk-up apartment building in Taipei with no elevator; a pregnant woman pauses on the fourth-floor landing, a man carrying grocery bags a few steps below her.
+* 三十年後：An old calculator wrapped with tape sits on a wooden table by a window in a small Taipei apartment; a grown-up young adult&#x27;s hand reaches toward it.
+
+&lt;hr&gt;
+## 四、資料庫來源聲明
+
+開放資料（CSV，用於分析與 Flourish 圖表）：
+
+* 內政部戶政司〈嬰兒出生數按生母年齡及出生身分分（按登記）〉，政府資料開放平臺，民國 107–114 年。
+* 臺北市政府主計處〈臺北市消費者物價指數基本分類年指數〉，政府資料開放平臺。
+
+數據卡引用：
+
+* 內政部：房價負擔能力統計、房屋稅籍住宅資料、戶政司人口統計、役政司。
+* 臺北市政府：地政局（不動產市場動態、友善屋源）、交通局交通民意調查、建築管理工程處。
+* 交通部民眾日常使用運具狀況調查；衛生福利部婦女生活狀況調查；勞動部育嬰留職停薪統計；國民健康署；行政院主計總處消費者物價指數；國防部立法院專案報告。
+* 金融聯合徵信中心資料；591 租屋網租金行情。
+* 學術研究：林佩萱、張金鶚（2016），《臺灣社會學刊》；Lin, Chang &amp; Sing（2016）。
+* 新聞報導：中央社、聯合報、經濟日報、天下雜誌、公視新聞、TVBS、住展雜誌。
+
+&lt;hr&gt;
+## 五、AI 協同聲明
+
+* 故事、人物與情節為虛構；數據卡都附上來源。數據只說明「延後」與「關聯」，不表示房價就是少子化的原因。
+* 故事文字由組員決定方向與取捨，例如不寫暴力、吵架時不互吼、加入墮胎與晚生的支線，再由 Claude 協助寫作與修改。
+* AI 給的數字都經過查證；查不到官方統計的地方（例如拒租育兒家庭的比例），數據卡直接寫明「沒有官方統計」。
+* 2027 年以後的情節與 2057 年的房租都是推估，不代表預測。
+
+[[重新開始-&gt;開場-帳單]]
+&lt;/div&gt;</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
