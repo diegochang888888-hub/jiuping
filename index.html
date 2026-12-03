@@ -369,7 +369,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 (link: &quot;什麼都不說，早點睡&quot;)[(replace: ?a3)[她什麼也沒說。兩個人都沒有再提這件事，都盼著它就這樣過去。窗外有人在收衣服，衣架碰得叮叮噹噹的，響了很久。
 
 (link: &quot;繼續&quot;)[(set: $next to &quot;結局1-永遠的房客&quot;)(go-to: &quot;搬家&quot;)]]]]</tw-passagedata><tw-passagedata pid="20" name="結局1-永遠的房客" tags="" position="200,750" size="100,100">(set: $ending to &quot;房客&quot;)(set: $savings to it - 8)(set: $time to 18)(unless: $endings contains &quot;永遠的房客&quot;)[(set: $endings to it + (a: &quot;永遠的房客&quot;))]
-(if: $hid)[租約快到期的時候，房東太太傳來一則訊息：她兒子要從國外回來住，房子不續租了，請他們兩個月內搬走。訊息最後附了一個笑臉。
+&lt;img class=&quot;ill&quot; src=&quot;moving.jpg&quot; alt=&quot;又一次搬家，紙箱和收起來的推車&quot;&gt;(if: $hid)[租約快到期的時候，房東太太傳來一則訊息：她兒子要從國外回來住，房子不續租了，請他們兩個月內搬走。訊息最後附了一個笑臉。
 
 小雅回了一句「好的，謝謝您」，再加上一張鞠躬的貼圖。兩邊都知道，那個兒子是不會回來的。這樣的客氣，是兩個人合力替彼此留的一點臉面。](else:)[簽約那天，小雅摸著肚子想：明年這個時候，我們又要再找一次。
 
@@ -392,7 +392,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 (if: $switched is false)[(link: &quot;兩年後，他們又打開了房仲 App&quot;)[(set: $switched to true)(go-to: &quot;B1-看屋&quot;)]
 
 ][[翻到現實中的這一頁-&gt;現實中]]</tw-passagedata><tw-passagedata pid="21" name="結局2-通勤的父母" tags="" position="50,750" size="100,100">(set: $ending to &quot;通勤&quot;)(set: $commute to 57)(set: $savings to it - 5)(set: $time to 9)(unless: $endings contains &quot;通勤的父母&quot;)[(set: $endings to it + (a: &quot;通勤的父母&quot;))]
-新北山邊的兩房，房租比他們在台北的套房還便宜。搬進去那天，房東太太送來一張舊嬰兒床，說是孫子睡過的，「還很新，丟掉可惜」。小雅後來想想，那大概是她那一年收過最貼心的一份禮，因為送的人一點也沒打算讓她回禮。
+&lt;img class=&quot;ill&quot; src=&quot;mrt.jpg&quot; alt=&quot;擁擠的捷運上，阿哲看著手機裡安安的影片&quot;&gt;新北山邊的兩房，房租比他們在台北的套房還便宜。搬進去那天，房東太太送來一張舊嬰兒床，說是孫子睡過的，「還很新，丟掉可惜」。小雅後來想想，那大概是她那一年收過最貼心的一份禮，因為送的人一點也沒打算讓她回禮。
 
 安安滿四個月，小雅回去上班，孩子交給社區裡的保母。從此兩個人每天早上六點半出門，晚上八點才進家門。到家的時候，安安多半已經睡了，兩隻小拳頭舉在耳朵旁邊。只有週末，他們才看得到她醒著的樣子。
 
@@ -540,7 +540,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 (link: &quot;買下外縣市的新房&quot;)[(set: $next to &quot;結局5-遠走他鄉&quot;)(go-to: &quot;搬家&quot;)]
 
 [[回去重新挑-&gt;B1-看屋]]</tw-passagedata><tw-passagedata pid="30" name="結局5-遠走他鄉" tags="" position="700,750" size="100,100">(set: $ending to &quot;他鄉&quot;)(set: $savings to 0)(set: $owned to true)(set: $time to 18)(set: $income to it - 12)(unless: $endings contains &quot;遠走他鄉&quot;)[(set: $endings to it + (a: &quot;遠走他鄉&quot;))]
-他們在外縣市買下了那間三房的新成屋。小雅辭掉台北的工作，在當地一家公司找到行銷的缺，職稱一樣，薪水少了一截。鋼琴當然沒有買，兒童床倒是買了。
+&lt;img class=&quot;ill&quot; src=&quot;faraway.jpg&quot; alt=&quot;外縣市新房子寬敞的客廳&quot;&gt;他們在外縣市買下了那間三房的新成屋。小雅辭掉台北的工作，在當地一家公司找到行銷的缺，職稱一樣，薪水少了一截。鋼琴當然沒有買，兒童床倒是買了。
 
 (if: $switched or $waited)[進公司半年，她第一次因為安安生病請了三天假。回來以後，](else:)[安安出生後，產假結束，她回到公司。]主管很客氣地說：「你先緩一緩，新專案先交給別人跟，等你狀況穩定一點再說。」他說得那樣體貼，體貼到小雅找不出一句話來頂回去。(if: $proposal)[第二天，她把當年拿下大客戶提案的那份簡報，印出來放在主管桌上。主管翻了兩頁，說做得真好，然後把它還給她，還是那一句：「先緩一緩。」那份簡報，是她懷孕三個月時，一邊吐一邊改出來的。]
 
@@ -575,7 +575,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 (link: &quot;接受&quot;)[(set: $next to &quot;結局6-借來的屋簷&quot;)(go-to: &quot;搬家&quot;)]
 
 (link: &quot;拒絕，自己想辦法&quot;)[(set: $parentsRefused to true)(go-to: &quot;開場-算數&quot;)]</tw-passagedata><tw-passagedata pid="33" name="結局6-借來的屋簷" tags="" position="850,600" size="100,100">(set: $ending to &quot;屋簷&quot;)(set: $savings to 0)(set: $owned to true)(set: $time to 20)(unless: $endings contains &quot;借來的屋簷&quot;)[(set: $endings to it + (a: &quot;借來的屋簷&quot;))]
-有了爸媽的兩百萬，他們在台北買下一間兩房，離娘家三站捷運。這個距離是媽媽挑的，她說這樣過來幫忙帶孩子比較方便。
+&lt;img class=&quot;ill&quot; src=&quot;parents.jpg&quot; alt=&quot;媽媽在廚房裡把剩菜一盒一盒打包&quot;&gt;有了爸媽的兩百萬，他們在台北買下一間兩房，離娘家三站捷運。這個距離是媽媽挑的，她說這樣過來幫忙帶孩子比較方便。
 
 安安滿月那天，一家人擠在新家吃飯。爸爸喝了點酒，臉紅紅的，一直誇這間房子格局好、採光好，說得像是他自己挑中的。吃完飯，小雅看見媽媽在廚房裡，把剩菜一盒一盒地打包起來，說要帶回去吃三天。她想說謝謝，話到了嘴邊，變成一句：「媽，你多吃一點啦。」
 
@@ -661,7 +661,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 [[「那就現在吧。」-&gt;結局8-淡藍色的房間]]
 
 [[「再等等，等房貸再穩一點。」-&gt;結局7-空著的第二個房間]]</tw-passagedata><tw-passagedata pid="39" name="結局7-空著的第二個房間" tags="nohud" position="975,750" size="100,100">(set: $ending to &quot;空房&quot;)(set: $jiaying to &quot;等&quot;)(unless: $endings contains &quot;空著的第二個房間&quot;)[(set: $endings to it + (a: &quot;空著的第二個房間&quot;))]
-&lt;div class=&quot;date&quot;&gt;2031 年－2037 年&lt;/div&gt;一年、三年、五年。房貸還在繳，壁紙還很新。
+&lt;img class=&quot;ill&quot; src=&quot;blueroom.jpg&quot; alt=&quot;改成書房的第二個房間，下著雨&quot;&gt;&lt;div class=&quot;date&quot;&gt;2031 年－2037 年&lt;/div&gt;一年、三年、五年。房貸還在繳，壁紙還很新。
 
 佳穎升了主管，阿德也升了。他們養了一隻柴犬，每年出國一次，週末睡到中午，晚上在陽台喝一點酒。日子過得很好，好到她有時候會疑心，自己是不是根本就不想要孩子。這個疑心，她從來沒有跟阿德說過。
 
@@ -976,7 +976,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 那一夜，客廳的燈亮到天亮。第二天早上，阿哲照常去上班，出門前替她熱好了一碗粥。兩個人都很客氣，客氣得像兩個剛搬進來的房客。那句話，誰也沒有再提。可是它一直在那裡，像牆上一根拔掉了的釘子留下的洞。
 
-(link: &quot;天亮了&quot;)[(go-to: $next)]]]]]</tw-passagedata><tw-passagedata pid="55" name="開場-產檢" tags="" position="1150,250" size="100,100">&lt;div class=&quot;date&quot;&gt;2026 年 12 月｜懷孕第 12 週&lt;/div&gt;第一次產檢，是在家附近一間婦產科診所。候診室裡坐滿了人，大多是一對一對的，也有幾個女人自己來，低著頭滑手機。牆上的電視在播一齣早就看過的韓劇，聲音關掉了，只剩字幕一行一行地跑。
+(link: &quot;天亮了&quot;)[(go-to: $next)]]]]]</tw-passagedata><tw-passagedata pid="55" name="開場-產檢" tags="" position="1150,250" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;clinic.jpg&quot; alt=&quot;第一次產檢，螢幕上的一個小光點&quot;&gt;&lt;div class=&quot;date&quot;&gt;2026 年 12 月｜懷孕第 12 週&lt;/div&gt;第一次產檢，是在家附近一間婦產科診所。候診室裡坐滿了人，大多是一對一對的，也有幾個女人自己來，低著頭滑手機。牆上的電視在播一齣早就看過的韓劇，聲音關掉了，只剩字幕一行一行地跑。
 
 叫到號碼，護理師讓小雅躺上診療床，把冰涼的凝膠擠在她的肚子上。燈關了，診間暗下來，只剩螢幕的光。
 
@@ -1010,7 +1010,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 窗外有一輛機車經過，車燈從窗簾縫裡掃進來，在天花板上劃了一道，很快又暗下去。
 
-(link: &quot;五個禮拜後&quot;)[(go-to: &quot;吵架&quot;)]]</tw-passagedata><tw-passagedata pid="57" name="開場-崩潰" tags="" position="1150,25" size="100,100">&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 12 + $wk) 週&lt;/div&gt;過了十二點，誰也沒有去睡。
+(link: &quot;五個禮拜後&quot;)[(go-to: &quot;吵架&quot;)]]</tw-passagedata><tw-passagedata pid="57" name="開場-崩潰" tags="" position="1150,25" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;collapse.jpg&quot; alt=&quot;深夜，小雅抱著舊計算機，和阿哲坐在地板上&quot;&gt;&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 12 + $wk) 週&lt;/div&gt;過了十二點，誰也沒有去睡。
 
 小雅不肯再信手機，從抽屜底下翻出阿哲大學時代的工程計算機，灰色的，按鍵上的字都磨淡了。她照著那張單子從頭按一遍，按到最後一格，螢幕上跳出那個數字。她按了歸零，重新再按。第三次按完，數字還是一樣，一塊錢也沒有少。
 
@@ -1128,7 +1128,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 他說：「好。我陪你去。」
 
-(link: &quot;去診所的那一天&quot;)[(go-to: &quot;E2-同意書&quot;)]]]]</tw-passagedata><tw-passagedata pid="61" name="E2-同意書" tags="" position="1300,525" size="100,100">&lt;div class=&quot;date&quot;&gt;懷孕第 (if: $wedding)[9](else:)[8] 週&lt;/div&gt;診所在一棟商業大樓的七樓，電梯裡貼著醫美和英文補習班的廣告。候診室很安靜，牆上的電視播著購物台，聲音關掉了，一個女人無聲地切著一顆番茄，切得又快又齊。
+(link: &quot;去診所的那一天&quot;)[(go-to: &quot;E2-同意書&quot;)]]]]</tw-passagedata><tw-passagedata pid="61" name="E2-同意書" tags="" position="1300,525" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;form.jpg&quot; alt=&quot;候診室裡，夾在板子上的表格&quot;&gt;&lt;div class=&quot;date&quot;&gt;懷孕第 (if: $wedding)[9](else:)[8] 週&lt;/div&gt;診所在一棟商業大樓的七樓，電梯裡貼著醫美和英文補習班的廣告。候診室很安靜，牆上的電視播著購物台，聲音關掉了，一個女人無聲地切著一顆番茄，切得又快又齊。
 
 護理師遞來一疊表格，夾在板子上。小雅一頁一頁地填，姓名、生日、最後一次月經的日期。翻到最後一頁，護理師伸手指了指最底下那一格：「已婚的話，先生要在這裡簽名。」
 
@@ -1298,7 +1298,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 (link: &quot;先把房貸提前還一些&quot;)[(replace: ?e8c)[(set: $eFund to &quot;mortgage&quot;)分類取名叫「提前還款」。阿哲說，房貸早一年繳完，(print: $kidName)上大學那年，家裡就少一筆壓在頭上的債。小雅覺得也對。只是那個分類的名字，每回打開 App 看見，總覺得冷冰冰的。
 
 (link: &quot;翻到後來&quot;)[(go-to: &quot;結局10-後來的孩子&quot;)]]]]</tw-passagedata><tw-passagedata pid="69" name="結局9-兩個人的房子" tags="nohud" position="1250,1150" size="100,100">(set: $ending to &quot;兩人&quot;)(unless: $endings contains &quot;兩個人的房子&quot;)[(set: $endings to it + (a: &quot;兩個人的房子&quot;))]
-&lt;div class=&quot;date&quot;&gt;2032 年－2040 年&lt;/div&gt;驗孕棒最後還是留下來了，收在一個餅乾鐵盒裡，鐵盒擱在臥室衣櫃的最上層。
+&lt;img class=&quot;ill&quot; src=&quot;twohouse.jpg&quot; alt=&quot;半夜的走廊，浴室的燈亮著&quot;&gt;&lt;div class=&quot;date&quot;&gt;2032 年－2040 年&lt;/div&gt;驗孕棒最後還是留下來了，收在一個餅乾鐵盒裡，鐵盒擱在臥室衣櫃的最上層。
 
 第二個房間一直租著。房客來來去去，有剛畢業的，有上夜班的，有一個在補習班教英文的女生，住得最久，住了三年。小雅定了幾條規矩：每一個房客都可以設籍，可以開伙，冰箱分一層給他們用。
 
@@ -1409,7 +1409,7 @@ AI 依指令寫出的主要語法：
 &lt;hr&gt;
 ## 三、AI 繪圖 Prompt
 
-使用的 AI：Canva 的 AI 圖像生成。五張插圖都加上同一組風格錨點，讓色彩和筆觸一致。
+使用的 AI：Canva 的 AI 圖像生成（6 張）、ChatGPT（5 張）、Google Gemini（3 張）。Canva 的額度用完後，改用另外兩個工具，並上傳封面插圖當風格參考。每一張都加上同一組風格錨點，讓色彩和筆觸一致。
 
 風格錨點：
 &lt;div class=&quot;pr&quot;&gt;Minimalist flat vector illustration, editorial art style, white and cool gray color palette with a single burnt orange accent (#c8702a), soft lamp light, clean shapes, no text, no logos.&lt;/div&gt;
@@ -1421,6 +1421,18 @@ AI 依指令寫出的主要語法：
 * 租屋線：A young couple viewing an empty rental apartment in Taipei with a middle-aged landlord holding keys at the door; the woman is in early pregnancy.
 * 買房線：The narrow stairwell of an old five-story walk-up apartment building in Taipei with no elevator; a pregnant woman pauses on the fourth-floor landing, a man carrying grocery bags a few steps below her.
 * 三十年後：An old calculator wrapped with tape sits on a wooden table by a window in a small Taipei apartment; a grown-up young adult&#x27;s hand reaches toward it.
+* 崩潰那一夜（Canva）：Past midnight in a tiny Taipei studio apartment. A young woman sits on the floor holding an old gray engineering calculator; a young man sits beside her; a single photo has fallen from the fridge door onto the floor.
+
+後續插圖另加一句參考圖指令：「Use the attached image as the style reference: keep the same flat vector style, palette, lighting and the same young couple&#x27;s character design.」
+
+* 產檢（Gemini）：A dim ultrasound examination room in a small clinic; the young woman lies on the exam bed, the young man beside her, both looking at a monitor where a tiny bright dot glows.
+* 搬家（ChatGPT）：Moving day in a small Taipei rental apartment; cardboard boxes, a folded baby stroller, the couple taping a box shut while their toddler sits nearby.
+* 通勤（ChatGPT）：A crowded metro carriage in the evening; the young man holds the strap, watching a short video of a baby on his phone.
+* 外縣市（ChatGPT）：A spacious new three-bedroom living room in a quiet small city; the young woman sits alone on a big sofa with a laptop.
+* 借來的屋簷（ChatGPT）：A small kitchen after a family dinner; the mother packs leftovers into containers while the young woman holds a newborn in the doorway.
+* 第二個房間（ChatGPT）：A small room with pale blue wallpaper on a rainy afternoon turned into a study, an armchair with an open book, a shiba inu asleep on the rug.
+* 同意書（Gemini）：A quiet clinic waiting room; close-up of a clipboard with a blank form on the young woman&#x27;s knees, a pen paused above the last line.
+* 兩個人的房子（Gemini）：Night in a two-bedroom apartment hallway; the woman in her late thirties holds a glass of water, looking at a closed bathroom door with light under it.
 
 &lt;hr&gt;
 ## 四、資料庫來源聲明
