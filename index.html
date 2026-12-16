@@ -55,10 +55,40 @@ tw-sidebar {
 }
 .delta {
   font-family: "Noto Sans TC", sans-serif;
-  font-size: 0.8em;
+  font-size: 0.9em;
   color: #c8702a;
-  margin: 0.2em 0;
+  font-weight: 600;
+  margin-left: 0.6em;
+  display: inline-block;
+  animation: dpop 2.4s ease-out forwards;
 }
+.delta.neg { color: #b5453a; }
+@keyframes dpop {
+  0% { opacity: 0; transform: translateY(-4px); }
+  12% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+.warn {
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0 0.45em;
+  border-radius: 4px;
+  background: #fbeae8;
+  color: #b5453a;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+.locked {
+  display: block;
+  color: #a3abb3;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 0.9em;
+  margin: 0.6em 0;
+  text-decoration: line-through;
+  text-decoration-color: rgba(163,171,179,0.6);
+}
+.locked small { text-decoration: none; display: inline-block; margin-left: 0.4em; }
 .date {
   font-family: "Noto Sans TC", sans-serif;
   font-size: 0.78em;
@@ -149,7 +179,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 .proposal .ph { font-weight: 700; color: #c8702a; margin-bottom: 0.2em; }
 .proposal hr { margin: 1.1em 0; }</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="封面" tags="nohud" position="-50,100" size="100,100">&lt;div class=&quot;cover&quot;&gt;&lt;img class=&quot;ill&quot; src=&quot;cover.jpg&quot; alt=&quot;夜裡，小雅和阿哲坐在九坪套房的地板上&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;台北，2026 年冬天&lt;/div&gt;&lt;h1&gt;九坪&lt;/h1&gt;&lt;div class=&quot;sub&quot;&gt;房子與孩子：台北年輕人的居住與生育抉擇&lt;/div&gt;&lt;div class=&quot;lede&quot;&gt;一間九坪的套房，一個存了五年的頭期款帳戶，&lt;br&gt;和一個比房子先到的孩子。&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;startbtn&quot;&gt;[[開始閱讀-&gt;開場-帳單]]&lt;/div&gt;
-&lt;div class=&quot;cover-foot&quot;&gt;十種結局。每一個選擇，都會在後面留下痕跡。&lt;br&gt;故事是虛構的，數據卡都附上資料來源。(if: $endings&#x27;s length &gt; 0)[&lt;br&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。]&lt;br&gt;&lt;br&gt;劉瑾文｜張宗翰&lt;br&gt;《生成式 AI 與資料敘事》期末專題｜指導老師 林懿偉&lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="結局圖鑑" tags="footer" position="1600,100" size="100,100">&lt;div class=&quot;dexbtn&quot;&gt;(link-repeat: &quot;結局圖鑑 &quot; + (str: $endings&#x27;s length) + &quot;／10&quot;)[(dialog: [&lt;div class=&quot;dex-title&quot;&gt;結局圖鑑&lt;/div&gt;&lt;div class=&quot;dex-count&quot;&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。&lt;/div&gt;&lt;div class=&quot;gallery&quot;&gt;(for: each _e, ...$allEndings)[(if: $endings contains _e)[&lt;span class=&quot;got&quot;&gt;_e&lt;/span&gt;](else:)[&lt;span class=&quot;miss&quot;&gt;？？？&lt;/span&gt;]]&lt;/div&gt;&lt;div class=&quot;dex-note&quot;&gt;(if: $endings&#x27;s length &gt;= 4)[隱藏結局已解鎖：走到「三十年後」那一頁，打開記帳 App。](else:)[再看 (print: 4 - $endings&#x27;s length) 個結局，會解鎖一個隱藏結局。]&lt;/div&gt;], &quot;關閉&quot;)]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="初始設定" tags="startup" position="1300,100" size="100,100">(set: $endings to (a:))(set: $allEndings to (a: &quot;永遠的房客&quot;, &quot;通勤的父母&quot;, &quot;五樓沒電梯&quot;, &quot;便宜的房子都有原因&quot;, &quot;遠走他鄉&quot;, &quot;借來的屋簷&quot;, &quot;空著的第二個房間&quot;, &quot;淡藍色的房間&quot;, &quot;兩個人的房子&quot;, &quot;後來的孩子&quot;))(set: $savings to 100)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)</tw-passagedata><tw-passagedata pid="4" name="存款列" tags="header" position="1450,100" size="100,100">(unless: (passage:)&#x27;s tags contains &quot;nohud&quot;)[(after: 0.05s)[&lt;div class=&quot;hud&quot;&gt;(if: $owned)[房貸還有 30 年](else:)[存款 $savings 萬]｜月收入 (print: $income / 10) 萬(if: $time &gt; 0)[｜陪伴 $time 小時／週]｜親密度 (str-repeated: (max: 0, (min: 5, $bond)), &quot;●&quot;)(str-repeated: 5 - (max: 0, (min: 5, $bond)), &quot;○&quot;)&lt;/div&gt;]]</tw-passagedata><tw-passagedata pid="5" name="開場-帳單" tags="nohud" position="100,100" size="100,100">(set: $savings to 100)(set: $friendSeen to false)(set: $parentsRefused to false)(set: $hauntedTried to false)(set: $hid to false)(set: $wedding to false)(set: $ending to &quot;&quot;)(set: $second to &quot;&quot;)(set: $bond to 0)(set: $beach to false)(set: $switched to false)(set: $jiaying to &quot;&quot;)(set: $momTrip to false)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $proposal to false)(set: $leave to &quot;&quot;)(set: $waited to false)(set: $birthGrant to false)(set: $invested to false)(set: $gain to 0)(set: $fight to &quot;&quot;)(set: $wk to 0)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)
+&lt;div class=&quot;cover-foot&quot;&gt;十種結局。每一個選擇，都會在後面留下痕跡。&lt;br&gt;故事是虛構的，數據卡都附上資料來源。(if: $endings&#x27;s length &gt; 0)[&lt;br&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。]&lt;br&gt;&lt;br&gt;劉瑾文｜張宗翰&lt;br&gt;《生成式 AI 與資料敘事》期末專題｜指導老師 林懿偉&lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="結局圖鑑" tags="footer" position="1600,100" size="100,100">&lt;div class=&quot;dexbtn&quot;&gt;(link-repeat: &quot;結局圖鑑 &quot; + (str: $endings&#x27;s length) + &quot;／10&quot;)[(dialog: [&lt;div class=&quot;dex-title&quot;&gt;結局圖鑑&lt;/div&gt;&lt;div class=&quot;dex-count&quot;&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。&lt;/div&gt;&lt;div class=&quot;gallery&quot;&gt;(for: each _e, ...$allEndings)[(if: $endings contains _e)[&lt;span class=&quot;got&quot;&gt;_e&lt;/span&gt;](else:)[&lt;span class=&quot;miss&quot;&gt;？？？&lt;/span&gt;]]&lt;/div&gt;&lt;div class=&quot;dex-note&quot;&gt;(if: $endings&#x27;s length &gt;= 4)[隱藏結局已解鎖：走到「三十年後」那一頁，打開記帳 App。](else:)[再看 (print: 4 - $endings&#x27;s length) 個結局，會解鎖一個隱藏結局。]&lt;/div&gt;], &quot;關閉&quot;)]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="初始設定" tags="startup" position="1300,100" size="100,100">(set: $endings to (a:))(set: $allEndings to (a: &quot;永遠的房客&quot;, &quot;通勤的父母&quot;, &quot;五樓沒電梯&quot;, &quot;便宜的房子都有原因&quot;, &quot;遠走他鄉&quot;, &quot;借來的屋簷&quot;, &quot;空著的第二個房間&quot;, &quot;淡藍色的房間&quot;, &quot;兩個人的房子&quot;, &quot;後來的孩子&quot;))(set: $savings to 100)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)(set: $pS to 100, $pI to 115, $pB to 1, $pT to 0)(set: $gear to &quot;&quot;)(set: $art to &quot;&quot;)</tw-passagedata><tw-passagedata pid="4" name="存款列" tags="header" position="1450,100" size="100,100">(unless: (passage:)&#x27;s tags contains &quot;nohud&quot;)[(after: 0.05s)[&lt;div class=&quot;hud&quot;&gt;(if: $owned)[房貸還有 30 年](else:)[存款 $savings 萬]｜月收入 (print: $income / 10) 萬(if: $time &gt; 0)[｜陪伴 $time 小時／週]｜親密度 (str-repeated: (max: 0, (min: 5, $bond)), &quot;●&quot;)(str-repeated: 5 - (max: 0, (min: 5, $bond)), &quot;○&quot;)(if: (not $owned) and ($savings is not $pS))[(if: $savings &gt; $pS)[&lt;span class=&quot;delta&quot;&gt;存款 +(print: $savings - $pS) 萬&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;存款 −(print: $pS - $savings) 萬&lt;/span&gt;]](if: $income is not $pI)[(if: $income &gt; $pI)[&lt;span class=&quot;delta&quot;&gt;月收入 +(print: ($income - $pI) / 10) 萬&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;月收入 −(print: ($pI - $income) / 10) 萬&lt;/span&gt;]](if: $time is not $pT and $pT &gt; 0)[(if: $time &gt; $pT)[&lt;span class=&quot;delta&quot;&gt;陪伴 +(print: $time - $pT) 小時&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;陪伴 −(print: $pT - $time) 小時&lt;/span&gt;]](if: (min: 5, $bond) is not (min: 5, $pB))[(if: $bond &gt; $pB)[&lt;span class=&quot;delta&quot;&gt;親密度 +(print: (min: 5, $bond) - (min: 5, $pB))&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;親密度 −(print: $pB - $bond)&lt;/span&gt;]](if: (not $owned) and $savings &lt; 30)[&lt;span class=&quot;warn&quot;&gt;存款警戒&lt;/span&gt;](if: $bond &lt;= 0)[&lt;span class=&quot;warn&quot;&gt;關係警戒&lt;/span&gt;]&lt;/div&gt;(set: $pS to $savings, $pI to $income, $pB to $bond, $pT to $time)]]</tw-passagedata><tw-passagedata pid="5" name="開場-帳單" tags="nohud" position="100,100" size="100,100">(set: $savings to 100)(set: $friendSeen to false)(set: $parentsRefused to false)(set: $hauntedTried to false)(set: $hid to false)(set: $wedding to false)(set: $ending to &quot;&quot;)(set: $second to &quot;&quot;)(set: $bond to 0)(set: $beach to false)(set: $switched to false)(set: $jiaying to &quot;&quot;)(set: $momTrip to false)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $proposal to false)(set: $leave to &quot;&quot;)(set: $waited to false)(set: $birthGrant to false)(set: $invested to false)(set: $gain to 0)(set: $fight to &quot;&quot;)(set: $wk to 0)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)(set: $pS to 100, $pI to 115, $pB to 1, $pT to 0)(set: $gear to &quot;&quot;)(set: $art to &quot;&quot;)
 &lt;img class=&quot;ill&quot; src=&quot;bills.jpg&quot; alt=&quot;深夜的餐桌，小雅拿著計算機算帳&quot;&gt;&lt;div class=&quot;date&quot;&gt;2026 年 11 月&lt;/div&gt;月底，小雅把房租轉給房東。一萬八，她和阿哲一人九千，同居第一個月就說定了的。水電另外記，連一包衛生紙是誰買的，App 裡都查得到。朋友笑他們不像情侶，倒像合租的室友。小雅也笑，說這樣才不會吵架。這話是真的，只是她沒有說，有時候她倒寧可吵一架。
 
 轉完帳，手機跳出一則通知：頭期款帳戶，1,000,000 元。
@@ -190,7 +220,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 小雅知道，再說下去就是吵架。她也知道，自己這樣死守著要租，有一半的理由是說不出口的。
 
-[[把心裡的害怕說出來-&gt;開場-心裡話]]
+[[把心裡的害怕說出來（親密度 +1）-&gt;開場-心裡話]]
 
 [[算了，這件事先不談-&gt;開場-冷戰]]</tw-passagedata><tw-passagedata pid="7" name="開場-心裡話" tags="" position="550,25" size="100,100">(set: $bond to (min: 5, it + 1))
 「其實我怕的不是房貸。」小雅說。聲音很小，小到她自己都有點意外。「我怕生完以後，公司就不要我了。到時候只剩你一份薪水，還要繳三十年，我們會被那間房子拴住，哪裡都去不了。」
@@ -221,9 +251,9 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 您大概也聽過這種「都可以」。說的人自以為大方，聽的人卻知道，裡頭早有了答案，只等著你去猜中它。
 
-[[辦婚宴，讓阿哲媽媽來坐月子-&gt;開場-婚宴]]
+[[辦婚宴，讓阿哲媽媽來坐月子（存款 −25 萬）-&gt;開場-婚宴]]
 
-[[去戶政事務所登記就好，月子自己訂-&gt;開場-登記]]</tw-passagedata><tw-passagedata pid="10" name="開場-婚宴" tags="" position="850,25" size="100,100">(set: $savings to it - 25)(set: $wedding to true)
+[[去戶政事務所登記就好，月子自己訂（存款 −20 萬）-&gt;開場-登記]]</tw-passagedata><tw-passagedata pid="10" name="開場-婚宴" tags="" position="850,25" size="100,100">(set: $savings to it - 25)(set: $wedding to true)
 &lt;div class=&quot;date&quot;&gt;懷孕第 8 週&lt;/div&gt;婚宴訂在阿哲老家附近的一家海鮮餐廳，十二桌。菜單是阿哲媽媽挑的，小雅只管喜餅，挑了最便宜的那一款，盒子上燙著一對金色的鴛鴦。過了兩天，阿哲媽媽又加訂三十盒，說是要送牌友和以前的同事。那三十盒算在誰的帳上，沒有人提起。
 
 婚禮那天，小雅穿著租來的白紗，一桌一桌地敬酒。白紗的腰身放過一次，還是有點緊。很多長輩她是頭一回見，每個人都說她好福氣，說完，眼睛都順道往她的肚子上落一落。
@@ -271,13 +301,13 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 散了會，她在主管辦公室門口站了很久。門上貼著一張便利貼，寫著「敲門請進」，字是主管自己寫的，圓圓的，很和氣。
 
-|boss&gt;[(link: &quot;現在就告訴主管&quot;)[(replace: ?boss)[(set: $proposal to false)主管聽完，先說了恭喜。那笑容是真誠的，誰也挑不出錯。過了兩天，提案改交給隔壁組的同事。主管特地把她叫進去解釋：「你現在身體要緊，這種案子太操了。而且新聞說產假可能要變十二週，到時候你一請就是三個月……」話說到一半，他自己笑了一下，沒有說完。
+|boss&gt;[(link: &quot;現在就告訴主管（提案可能被拿走）&quot;)[(replace: ?boss)[(set: $proposal to false)主管聽完，先說了恭喜。那笑容是真誠的，誰也挑不出錯。過了兩天，提案改交給隔壁組的同事。主管特地把她叫進去解釋：「你現在身體要緊，這種案子太操了。而且新聞說產假可能要變十二週，到時候你一請就是三個月……」話說到一半，他自己笑了一下，沒有說完。
 
 小雅說謝謝。她知道他是好意，也知道這個案子，從此不會再回到她手上。好意的難處就在這裡，連生氣都沒有立場。
 
 [[週末，第一次產檢-&gt;開場-產檢]]]]
 
-(link: &quot;等滿三個月再說&quot;)[(replace: ?boss)[(set: $proposal to true)(set: $income to it + 3)她什麼也沒說。那一個月，她天天加班到十點，回家吐完了再改簡報。阿哲每晚替她煮一碗白粥，擱在電腦旁邊，粥涼了就端去再熱，熱到第三次，她才想起來要喝。
+(link: &quot;等滿三個月再說（月收入 +0.3 萬）&quot;)[(replace: ?boss)[(set: $proposal to true)(set: $income to it + 3)她什麼也沒說。那一個月，她天天加班到十點，回家吐完了再改簡報。阿哲每晚替她煮一碗白粥，擱在電腦旁邊，粥涼了就端去再熱，熱到第三次，她才想起來要喝。
 
 提案拿下來了。慶功宴上，她舉著一杯柳橙汁，終於跟主管說了。主管愣了一下，隨即笑道：「難怪你最近都不喝酒。」一桌人都笑了。年中調薪，她多了三千。後來每個月看到薪資單上那三千塊，她都會想起那一碗熱了三次的粥。
 
@@ -301,7 +331,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 晚上，阿哲替她揉肩膀，揉著揉著，忽然問：「是不是我們要求太多了？」
 
-|a2&gt;[(link: &quot;「我們要的，只是一個可以說實話的地方。」&quot;)[(replace: ?a2)[(set: $bond to (min: 5, it + 1))「我們要的，只是一個可以說實話的地方。」
+|a2&gt;[(link: &quot;「我們要的，只是一個可以說實話的地方。」（親密度 +1）&quot;)[(replace: ?a2)[(set: $bond to (min: 5, it + 1))「我們要的，只是一個可以說實話的地方。」
 
 話一說完，眼淚就下來了。她原以為自己不在乎，原來那二十一通電話，每一通她都記得：記得對方停頓了幾秒，記得是誰先掛斷的。阿哲沒有作聲，手一直沒停，揉到她睡著。
 
@@ -358,7 +388,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 那天晚上，小雅跟阿哲說，房東人好像還不錯。阿哲說那就好。可是她一直想著樓梯間那一眼，和燈熄掉的那兩秒鐘。
 
-|a3&gt;[(link: &quot;「我覺得好丟臉，好像做了什麼壞事。」&quot;)[(replace: ?a3)[(set: $bond to (min: 5, it + 1))「我覺得好丟臉，好像做了什麼壞事。」
+|a3&gt;[(link: &quot;「我覺得好丟臉，好像做了什麼壞事。」（親密度 +1）&quot;)[(replace: ?a3)[(set: $bond to (min: 5, it + 1))「我覺得好丟臉，好像做了什麼壞事。」
 
 阿哲放下手機，把她拉過來抱著。「你沒有做錯事。」他說，「要說錯，也是我們兩個一起錯。下次找房子，電話我來打。」
 
@@ -423,7 +453,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 阿哲說：「她只是照規定問。」
 
-|b0&gt;[(link: &quot;「我知道。可是我有點怕。」&quot;)[(replace: ?b0)[(set: $bond to (min: 5, it + 1))「我知道。可是我有點怕。」
+|b0&gt;[(link: &quot;「我知道。可是我有點怕。」（親密度 +1）&quot;)[(replace: ?b0)[(set: $bond to (min: 5, it + 1))「我知道。可是我有點怕。」
 
 話一出口，小雅自己也愣住了。阿哲停下腳步，站在騎樓底下看了她很久，說：「如果真的到那一步，育嬰假我來請。」
 
@@ -434,7 +464,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 [[趁補貼還多，去找房仲-&gt;B1-看屋]]
 
-(unless: $waited or $switched)[ [[房價在盤整，再等一年看看-&gt;B-觀望]] ]]]
+(unless: $waited or $switched)[ [[房價在盤整，再等一年看看（多存一年，補貼變少）-&gt;B-觀望]] ]]]
 
 (link: &quot;「我知道，所以才更不舒服。」&quot;)[(replace: ?b0)[「我知道，所以才更不舒服。」
 
@@ -442,7 +472,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 [[趁補貼還多，去找房仲-&gt;B1-看屋]]
 
-(unless: $waited or $switched)[ [[房價在盤整，再等一年看看-&gt;B-觀望]] ]]]]</tw-passagedata><tw-passagedata pid="23" name="B1-看屋" tags="" position="550,450" size="100,100">(if: $waited)[一年後，他們又坐到了阿凱面前。安安躺在推車裡睡得很熟，阿凱說話的聲音，也不自覺地放輕了。
+(unless: $waited or $switched)[ [[房價在盤整，再等一年看看（多存一年，補貼變少）-&gt;B-觀望]] ]]]]</tw-passagedata><tw-passagedata pid="23" name="B1-看屋" tags="" position="550,450" size="100,100">(if: $waited)[一年後，他們又坐到了阿凱面前。安安躺在推車裡睡得很熟，阿凱說話的聲音，也不自覺地放輕了。
 
 ](if: $switched)[兩年後，他們又坐進了房仲的店裡。安安已經會走路了，在店裡東跑西跑，阿哲一直起身去追。
 
@@ -450,7 +480,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 他在平板上滑開幾個物件，一邊滑一邊介紹，每一間都先講優點。講著講著，優點越來越少，句子也越來越短，到後來只剩下價錢和地址。
 
-(if: $savings &gt;= 80)[ [[四十年的老公寓，五樓，沒電梯-&gt;B2-老公寓]] ](else:)[四十年的老公寓，五樓，沒電梯。（頭期還差 (print: 80 - $savings) 萬，阿凱直接跳過了這一間。）]
+(if: $savings &gt;= 80)[ [[四十年的老公寓，五樓，沒電梯（頭期 80 萬）-&gt;B2-老公寓]] ](else:)[四十年的老公寓，五樓，沒電梯。（頭期還差 (print: 80 - $savings) 萬，阿凱直接跳過了這一間。）]
 
 [[兩間價格低得不太對勁的-&gt;B2-撿便宜]]
 
@@ -700,13 +730,21 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 [[三年後-&gt;二胎-抉擇]]]]
 
-(link: &quot;「加班吧，下次再去。」&quot;)[(replace: ?sum)[(set: $time to it - 4)(set: $income to it + 5)「加班吧，下次再去。」
+(link: &quot;「加班吧，下次再去。」（月收入 +0.5 萬，陪伴 −4 小時）&quot;)[(replace: ?sum)[(set: $time to it - 4)(set: $income to it + 5)「加班吧，下次再去。」
 
 阿哲去加班了。小雅帶安安去公園，在溜滑梯旁邊的沙坑裡，用小水桶一桶一桶地裝水，倒在沙子上，跟她說：「你看，這就是海。」安安蹲在那一小攤濕沙前面，玩得很開心，弄得滿身都是沙。
 
 那筆加班費，後來成了那個月的保母費。他們說好下次再去。後來的每一次，都有比海更要緊的事。
 
-[[三年後-&gt;二胎-抉擇]]]]]</tw-passagedata><tw-passagedata pid="43" name="二胎-抉擇" tags="" position="550,1350" size="100,100">&lt;div class=&quot;date&quot;&gt;2030 年&lt;/div&gt;三年後，安安上幼兒園了。有一天她帶回一張畫，老師出的題目是「我的家」。
+[[三年後-&gt;二胎-抉擇]]]]]</tw-passagedata><tw-passagedata pid="43" name="二胎-抉擇" tags="" position="550,1350" size="100,100">&lt;div class=&quot;date&quot;&gt;2030 年&lt;/div&gt;三年後，安安上幼兒園了。開學第一週，老師發下一張才藝班的報名單：美術、律動、英文，週六上午上課，一學期一萬兩千。小雅看了看單子，又看了看行事曆上的週六。
+
+|art&gt;[(if: $owned or $savings &lt; 4)[&lt;span class=&quot;locked&quot;&gt;報名美術班，上三年&lt;small&gt;存款 (if: $owned)[都在房子裡](else:)[只剩 $savings 萬]，拿不出這筆錢。&lt;/small&gt;&lt;/span&gt;](else:)[(link: &quot;報名美術班，上三年（存款 −4 萬）&quot;)[(replace: ?art)[(set: $art to &quot;class&quot;)(set: $savings to it - 4)她在報名單上勾了美術。每個週六早上，她把安安送到教室門口，自己在樓下的便利商店坐兩個鐘頭，回工作訊息。安安下課出來，手上總是黏著顏料，一見她就舉起來給她看。
+(show: ?rest)]]]
+
+(link: &quot;週六自己帶她畫（陪伴 +3 小時）&quot;)[(replace: ?art)[(set: $art to &quot;home&quot;)(set: $time to it + 3)她把報名單收進抽屜。週六早上，她在客廳地板上鋪開一大張舊月曆，背面朝上，和安安一人一盒蠟筆，從早上畫到中午。畫得滿地都是，阿哲起床，只能踮著腳走路。
+(show: ?rest)]]]
+
+|rest)[有一天她帶回一張畫，老師出的題目是「我的家」。
 
 (if: $ending is &quot;房客&quot;)[畫裡有好幾間房子排成一排，每一間的牆上，都貼著一張小小的畫。安安說：「這些都是我們住過的家。」](else-if: $ending is &quot;通勤&quot;)[畫裡有一列很長的捷運，其中一節車廂裡坐著一隻熊。安安說：「爸爸在車上講故事。」](else-if: $ending is &quot;五樓&quot;)[畫裡是一道很高的樓梯，樓梯中間坐著兩個人。安安說：「這是媽媽跟我在三樓休息。」](else-if: $ending is &quot;便宜&quot;)[畫裡有兩間房子，一間很小，裡面有三個人；一間很大，裡面是空的。安安說：「那間大的也是我們家，可是我們不能住。」](else-if: $ending is &quot;他鄉&quot;)[畫裡有一個很大的陽台，上面有很多紅紅的點點。安安說：「這是媽媽種的番茄。」](else-if: $ending is &quot;屋簷&quot;)[畫裡有四個人在包水餃，最矮的是安安，最高的那一個，安安說是阿嬤。]
 
@@ -723,19 +761,19 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 [[……-&gt;二胎-等]]](else:)[小雅沒有馬上回答。她看著冰箱上那張畫，想了想房子、存款、自己的工作，還有安安一個人蹲在地上堆積木的背影。
 
-|q2&gt;[(link: &quot;「你先說，你自己想不想？」&quot;)[(replace: ?q2)[(set: $bond to (min: 5, it + 1))「你先說，你自己想不想？」
+|q2&gt;[(link: &quot;「你先說，你自己想不想？」（親密度 +1）&quot;)[(replace: ?q2)[(set: $bond to (min: 5, it + 1))「你先說，你自己想不想？」
 
 阿哲愣了一下，像是沒料到她會這樣問。「想。」他說，「可是我更怕你為了我說好。生孩子的是你，被主管叫去『緩一緩』的，也是你。」
 
 小雅看著他。結婚這幾年，她第一次覺得，這個問題不是她一個人的。
 
-[[再生一個-&gt;二胎-生]]
+(if: $income &gt;= 120 or ((not $owned) and $savings &gt;= 50) or $bond &gt;= 4)[ [[再生一個-&gt;二胎-生]] ](else:)[&lt;span class=&quot;locked&quot;&gt;再生一個&lt;small&gt;月收入 (print: $income / 10) 萬(unless: $owned)[、存款 $savings 萬]。保母費每月再多兩萬，這筆帳怎麼算都算不過來。要月收入 12 萬、存款 50 萬，或是親密度 ●●●●，兩個人說好一起扛。&lt;/small&gt;&lt;/span&gt;]
 
 [[再等等吧-&gt;二胎-等]]]]
 
-(link: &quot;直接回答&quot;)[(replace: ?q2)[ [[再生一個-&gt;二胎-生]]
+(link: &quot;直接回答&quot;)[(replace: ?q2)[ (if: $income &gt;= 120 or ((not $owned) and $savings &gt;= 50) or $bond &gt;= 4)[ [[再生一個-&gt;二胎-生]] ](else:)[&lt;span class=&quot;locked&quot;&gt;再生一個&lt;small&gt;月收入 (print: $income / 10) 萬(unless: $owned)[、存款 $savings 萬]。保母費每月再多兩萬，這筆帳怎麼算都算不過來。要月收入 12 萬、存款 50 萬，或是親密度 ●●●●，兩個人說好一起扛。&lt;/small&gt;&lt;/span&gt;]
 
-[[再等等吧-&gt;二胎-等]] ]]]]</tw-passagedata><tw-passagedata pid="44" name="二胎-生" tags="" position="425,1500" size="100,100">(set: $second to &quot;生&quot;)
+[[再等等吧-&gt;二胎-等]] ]]]]]</tw-passagedata><tw-passagedata pid="44" name="二胎-生" tags="" position="425,1500" size="100,100">(set: $second to &quot;生&quot;)
 (if: $ending is &quot;房客&quot;)[這一次，他們連第一通電話都不敢打。小雅在租屋網站的篩選條件裡找了很久，沒有「可養小孩」這一格，倒是有「可養寵物」。](else-if: $ending is &quot;通勤&quot;)[兩個孩子，就是兩份保母費。阿哲算過，保母費加起來，比住在台北要多付的房租還多。他們又開始看台北的房子，看了三個月，又不看了。小熊的故事，從那時候起多了一隻小小熊。](else-if: $ending is &quot;五樓&quot;)[第二個孩子出生後，小雅一手抱一個，推車只好擱在一樓。阿嬤會幫她看著，順便告訴每一個經過的人，這是五樓那家的。安安現在爬到三樓，會先停下來，對著妹妹說：「休息。」](else-if: $ending is &quot;他鄉&quot;)[第二胎的產假結束，主管換了一個人，說的話卻一模一樣。只有陽台上的番茄，多了一個人每天去數。](else-if: $ending is &quot;屋簷&quot;)[第二個孩子來得很順。外婆變成每個禮拜來五天，退休以後反而比上班時還忙。(if: $momTrip)[那趟日本，只好又往後延了一年。媽媽說沒關係，日本又不會跑掉。](else:)[她從來不抱怨，只有一次說溜了嘴：「我這輩子還沒自己出國玩過。」]]
 
 他們終究多了一個孩子。日子過得擠了一點，好在擠慣了的人，也就不太覺得。
@@ -755,7 +793,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 
 他想起小雅第一次產假結束的那個晚上。她坐在沙發上，什麼也沒說，把一整盤芭樂吃完，吃到最後一塊，才開口：「我明天要早點出門。」
 
-|leave&gt;[(link: &quot;敲主管的門&quot;)[(replace: ?leave)[(set: $leave to &quot;阿哲&quot;)(set: $time to it + 6)(set: $bond to (min: 5, it + 1))主管看了申請表很久，說：「你確定？這樣考績會很難打喔。」阿哲說確定。說完，他才發現自己的手心全是汗。
+|leave&gt;[(link: &quot;敲主管的門（陪伴 +6 小時，親密度 +1）&quot;)[(replace: ?leave)[(set: $leave to &quot;阿哲&quot;)(set: $time to it + 6)(set: $bond to (min: 5, it + 1))主管看了申請表很久，說：「你確定？這樣考績會很難打喔。」阿哲說確定。說完，他才發現自己的手心全是汗。
 
 那半年，家裡的月收入少了三萬多。阿哲學會了單手泡奶，學會一邊抱孩子一邊回工作訊息，也學會在公園裡，被一群媽媽好奇地打量。晚上他常常累得在嬰兒床旁邊睡著。
 
@@ -950,7 +988,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 小雅張開嘴。她心裡有好幾句話擠在一起，每一句都想先出來。
 
-|fight&gt;[(link: &quot;說出心裡真正害怕的事&quot;)[(replace: ?fight)[(set: $fight to &quot;talk&quot;)(set: $bond to (min: 5, it + 1))「我好怕。」
+|fight&gt;[(if: $bond &gt;= 2)[(link: &quot;說出心裡真正害怕的事（親密度 +1）&quot;)[(replace: ?fight)[(set: $fight to &quot;talk&quot;)(set: $bond to (min: 5, it + 1))「我好怕。」
 
 她說完這三個字，就再也說不下去了，整個人蹲在床邊，抱著安安一起哭。哭了一會兒，才斷斷續續地說：「我怕我當不好媽媽。我怕我回公司，位子已經沒有了。我怕我以後，就只剩下這樣了。」
 
@@ -958,7 +996,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 那一夜，小雅躺在床上，聽見阿哲抱著安安在客廳裡來回地走，一邊走，一邊低低地哼歌。是那首走了調的歌，他洗澡時常哼的那一首。哼到天快亮，安安睡著了，小雅也睡著了。
 
-(link: &quot;天亮了&quot;)[(go-to: $next)]]]
+(link: &quot;天亮了&quot;)[(go-to: $next)]]]](else:)[&lt;span class=&quot;locked&quot;&gt;說出心裡真正害怕的事&lt;small&gt;需要親密度 ●●。這些話，她從來沒有對他說過，現在也說不出口。&lt;/small&gt;&lt;/span&gt;]
 
 (link: &quot;先把她哄睡，明天再說&quot;)[(replace: ?fight)[(set: $fight to &quot;later&quot;)「先不要說了。」小雅說，「先把她哄睡。」
 
@@ -968,7 +1006,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 (link: &quot;天亮了&quot;)[(go-to: $next)]]]
 
-(link: &quot;把最傷人的那句話說出口&quot;)[(replace: ?fight)[(set: $fight to &quot;wound&quot;)(set: $bond to (max: 0, it - 1))「早知道就不要生了。」
+(link: &quot;把最傷人的那句話說出口（親密度 −1）&quot;)[(replace: ?fight)[(set: $fight to &quot;wound&quot;)(set: $bond to (max: 0, it - 1))「早知道就不要生了。」
 
 話一出口，小雅自己先怔住了。
 
@@ -996,7 +1034,15 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 回到家，她把那張照片用磁鐵貼在冰箱上。冰箱門上原本就貼著一張房仲塞進信箱的廣告單，印著幾間房子的格局圖，每一間後面都有好幾個零。兩張紙並排貼著，一張是黑的，一張是白的。
 
-[[回家坐下來算錢-&gt;開場-算數]]</tw-passagedata><tw-passagedata pid="56" name="搬家" tags="" position="300,825" size="100,100">(if: ($fight is not &quot;&quot;) or ($waited is true) or ($hid is true))[(go-to: &quot;吵架&quot;)](else:)[&lt;div class=&quot;date&quot;&gt;2027 年 6 月｜懷孕第 34 週&lt;/div&gt;搬家那天，小雅不能搬重物，只能坐在一個寫著「廚房」的紙箱上指揮。肚子大得看不見自己的腳，她指著一個箱子說放那裡，阿哲就把它搬到那裡。
+回家路上經過一間嬰兒用品店，櫥窗裡擺著一張白色的嬰兒床，旁邊是一台推車，標價牌翻在背面。阿哲停下來看，小雅也停下來。
+
+|gear&gt;[(link: &quot;進去，買新的（存款 −6 萬）&quot;)[(replace: ?gear)[(set: $gear to &quot;new&quot;)(set: $savings to it - 6)店員是個年輕媽媽，一樣一樣介紹得很仔細：床墊要防蟎，汽座要認證，推車要能單手收。每一樣都有它非買不可的理由。結帳的時候，阿哲刷了卡，刷完把收據折了兩折，收進皮夾最裡面。小雅看見了，沒有問是多少。
+
+[[回家坐下來算錢-&gt;開場-算數]]]]
+
+(link: &quot;回家，到社區的媽媽社團收二手（存款不動）&quot;)[(replace: ?gear)[(set: $gear to &quot;used&quot;)那個週末，小雅在社團裡貼了一則徵求。不到一個鐘頭，就有七個人私訊她，嬰兒床、推車、澡盆，連小襪子都有，說是孩子一下子就長大了，放著也是佔地方。阿哲騎著機車，一趟一趟去載。最後一趟，一位媽媽多塞給他一袋包巾，說：「不用錢，送你們。」
+
+[[回家坐下來算錢-&gt;開場-算數]]]]]</tw-passagedata><tw-passagedata pid="56" name="搬家" tags="" position="300,825" size="100,100">(if: ($fight is not &quot;&quot;) or ($waited is true) or ($hid is true))[(go-to: &quot;吵架&quot;)](else:)[&lt;div class=&quot;date&quot;&gt;2027 年 6 月｜懷孕第 34 週&lt;/div&gt;搬家那天，小雅不能搬重物，只能坐在一個寫著「廚房」的紙箱上指揮。肚子大得看不見自己的腳，她指著一個箱子說放那裡，阿哲就把它搬到那裡。
 
 (if: $next is &quot;結局1-永遠的房客&quot;)[萬華那棟三十年的電梯大樓，電梯小得只塞得進兩個紙箱和一個人。阿哲上上下下跑了二十幾趟，T 恤濕透了貼在背上。房東趿著拖鞋來點交，看了一眼她的肚子，又看了一眼租約上「不得設籍」那一行，什麼也沒說，把鑰匙放在鞋櫃上就走了。](else-if: $next is &quot;結局2-通勤的父母&quot;)[搬家公司的貨車在山路上轉了好幾個彎，小雅坐在副駕駛座，一手扶著肚子，一手抓著車頂的把手。到了社區門口，房東太太已經站在那裡等，手裡提著一袋自己種的地瓜葉，說是給孕婦吃的，「顧胃」。](else-if: $next is &quot;結局3-五樓沒電梯&quot;)[五樓。搬家工人扛著冰箱爬樓梯，爬到三樓，停下來喘氣，正好停在那位阿嬤家門口。小雅扶著扶手，一階一階往上挪，挪到三樓，也停了。阿嬤開了門，端出一張小板凳：「欸，坐一下再走啦。」小雅坐下來，三樓樓梯間那扇壓花玻璃小窗外頭，天是淡淡的橘色。](else-if: $next is &quot;結局4-便宜的房子都有原因&quot;)[電梯大樓很新，至少看起來很新。屋主留下了窗簾桿，窗簾卻拆走了，下午的太陽直直照進客廳，照在剛刷過漆的天花板上，白得發亮，一條縫也看不見。阿哲站在客廳中央，張開手臂轉了一圈：「我們的。」](else-if: $next is &quot;結局5-遠走他鄉&quot;)[外縣市的新家要開一個半小時的車。小雅坐在副駕駛座，一路上看著高速公路旁的綠色路牌，台北的地名一個一個往後退，退到最後，一個也不認得了。新房子裡還有油漆和新地板的味道，她打開窗戶，外頭很安靜，聽得見遠遠的高鐵開過去的聲音。](else-if: $next is &quot;結局6-借來的屋簷&quot;)[爸爸找了兩個以前的老同事來幫忙搬，三個退休的男人扛著沙發上樓，一路上互相指揮，誰也不聽誰的。媽媽在新家的廚房裡煮了一大鍋綠豆湯，說搬家流汗要退火。爸爸站在客廳中央，指著牆壁說電視要掛這裡，那個樣子，比阿哲還像這個家的主人。]
 
@@ -1050,7 +1096,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 誰也沒有去把它扶正。
 
-|night&gt;[(link: &quot;先開口說對不起&quot;)[(replace: ?night)[(set: $broke to &quot;sorry&quot;)(set: $bond to (min: 5, it + 1))是小雅先開口的，聲音已經啞了：「對不起。我剛剛哭成那樣，嚇到你了。」
+|night&gt;[(link: &quot;先開口說對不起（親密度 +1）&quot;)[(replace: ?night)[(set: $broke to &quot;sorry&quot;)(set: $bond to (min: 5, it + 1))是小雅先開口的，聲音已經啞了：「對不起。我剛剛哭成那樣，嚇到你了。」
 
 阿哲搖搖頭，說：「是我先嚇到你的。」過了一會兒，他吸了吸鼻子，啞著嗓子說：「隔壁明天在電梯碰到我們，大概會以為我們分手了。」
 
@@ -1068,7 +1114,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 (link: &quot;凌晨兩點&quot;)[(go-to: &quot;開場-凌晨&quot;)]]]
 
-(link: &quot;阿哲一個人出門&quot;)[(replace: ?night)[(set: $broke to &quot;out&quot;)(set: $bond to (max: 0, it - 1))阿哲站起來，背過身去，用袖子抹了一把臉。他不想讓她再看見自己這個樣子。他從桌上拿起鑰匙，聲音還是啞的：「我出去走走。」
+(link: &quot;阿哲一個人出門（親密度 −1）&quot;)[(replace: ?night)[(set: $broke to &quot;out&quot;)(set: $bond to (max: 0, it - 1))阿哲站起來，背過身去，用袖子抹了一把臉。他不想讓她再看見自己這個樣子。他從桌上拿起鑰匙，聲音還是啞的：「我出去走走。」
 
 他把門帶上，關得很輕，輕得她差點沒有聽見。樓梯間的感應燈一層一層亮起來，又一層一層暗下去。小雅坐在床沿上聽著。機車沒有發動，他沒有騎車走，她聽得出來。
 
@@ -1092,7 +1138,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 [[咬牙買房-&gt;B0-銀行]]
 
-(unless: $invested)[ [[先拿一半去買 ETF，等漲了再說-&gt;投資-ETF]] ]
+(unless: $invested)[ [[先拿一半去買 ETF，等漲了再說（存款一半，漲跌看運氣）-&gt;投資-ETF]] ]
 
 (if: $parentsRefused is false)[ [[打電話給爸媽-&gt;C1-電話]] ]
 
@@ -1118,7 +1164,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 (link: &quot;去診所的那一天&quot;)[(go-to: &quot;E2-同意書&quot;)]]]
 
-(link: &quot;阿哲說：「我也怕。不管怎麼決定，不能只有你一個人扛。」&quot;)[(replace: ?e1)[(set: $eSay to &quot;together&quot;)(set: $bond to (min: 5, it + 1))阿哲在黑暗裡摸到她的手，握住了。
+(link: &quot;阿哲說：「我也怕。不管怎麼決定，不能只有你一個人扛。」（親密度 +1）&quot;)[(replace: ?e1)[(set: $eSay to &quot;together&quot;)(set: $bond to (min: 5, it + 1))阿哲在黑暗裡摸到她的手，握住了。
 
 「我也算過。」他說，「算了好幾次，每次都不敢算到最後一行。」他停了一下，「身體是你的，最後怎麼決定，你說了算。可是不管怎麼決定，這件事不能只有你一個人扛。」
 
@@ -1273,19 +1319,19 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 房貸一個月三萬四，還要再繳二十七年。保母費、尿布、奶粉，都是新的數字。小雅的產假快放完了，接下來誰在家，誰去上班，得先說定。
 
-|e8&gt;[(link: &quot;阿哲請半年育嬰假&quot;)[(replace: ?e8)[(set: $eLeave to &quot;阿哲&quot;)(set: $time to 22)阿哲去跟主管提的時候，主管笑著問他：「你太太呢？」他說：「她剛升資深，案子走不開。」主管愣了一下，說好，你自己想清楚。
+|e8&gt;[(if: $bond &gt;= 2)[(link: &quot;阿哲請半年育嬰假（陪伴 22 小時）&quot;)[(replace: ?e8)[(set: $eLeave to &quot;阿哲&quot;)(set: $time to 22)阿哲去跟主管提的時候，主管笑著問他：「你太太呢？」他說：「她剛升資深，案子走不開。」主管愣了一下，說好，你自己想清楚。
 
 那半年，阿哲學會了單手泡奶，學會了用手背試洗澡水的溫度。他在家族群組裡貼了一張自己揹著(print: $kidName)買菜的照片，婆婆回了一個問號，過了一會兒，又回了一個讚。
 
-|e8b&gt;[(link: &quot;接下來，錢怎麼分&quot;)[(replace: ?e8b)[(display: &quot;E8-錢&quot;)]]]]]
+|e8b&gt;[(link: &quot;接下來，錢怎麼分&quot;)[(replace: ?e8b)[(display: &quot;E8-錢&quot;)]]]]]](else:)[&lt;span class=&quot;locked&quot;&gt;阿哲請半年育嬰假&lt;small&gt;需要親密度 ●●。這個口，他在主管面前開不了，在她面前也開不了。&lt;/small&gt;&lt;/span&gt;]
 
-(link: &quot;阿哲以日申請，請三十天；小雅請一年&quot;)[(replace: ?e8)[(set: $eLeave to &quot;days&quot;)(set: $time to 14)新制上路以後，育嬰假可以一天一天地請。阿哲算了算，請了三十天，分散在(print: $kidName)打預防針、發燒、保母臨時請假的那些日子。小雅請了整整一年。
+(link: &quot;阿哲以日申請，請三十天；小雅請一年（陪伴 14 小時）&quot;)[(replace: ?e8)[(set: $eLeave to &quot;days&quot;)(set: $time to 14)新制上路以後，育嬰假可以一天一天地請。阿哲算了算，請了三十天，分散在(print: $kidName)打預防針、發燒、保母臨時請假的那些日子。小雅請了整整一年。
 
 三十天和一年，攤在同一張表格上，看起來都叫育嬰假。阿哲每請一天，同事都說他是好爸爸。小雅請了一年，沒有人說什麼，好像本來就該這樣。
 
 |e8b&gt;[(link: &quot;接下來，錢怎麼分&quot;)[(replace: ?e8b)[(display: &quot;E8-錢&quot;)]]]]]
 
-(link: &quot;小雅請一年育嬰假&quot;)[(replace: ?e8)[(set: $eLeave to &quot;小雅&quot;)(set: $time to 16)(set: $income to it - 5)小雅請了一年。主管說沒關係，位子幫你留著。位子是留著了，回去的時候，手上的案子已經分給了兩個新人。
+(link: &quot;小雅請一年育嬰假（月收入 −0.5 萬，陪伴 16 小時）&quot;)[(replace: ?e8)[(set: $eLeave to &quot;小雅&quot;)(set: $time to 16)(set: $income to it - 5)小雅請了一年。主管說沒關係，位子幫你留著。位子是留著了，回去的時候，手上的案子已經分給了兩個新人。
 
 那一年，她把(print: $kidName)的每一次翻身、每一顆新長的牙都記在手機裡。阿哲下班回家，她把手機遞給他，他一張一張地滑，滑得很仔細，好像在補一門缺了的課。
 
@@ -1401,7 +1447,7 @@ Flourish 圖表的格式，用 Flourish 內建的 AI Assistant 調整，指令�
 AI 依指令寫出的主要語法：
 
 * 開場用 `(set:)` 初始化存款 `$savings`、月收入 `$income`、陪伴時數 `$time`、親密度 `$bond` 等變數，每個選項再加減。
-* `(if:)`、`(else-if:)` 依變數改變劇情：存款不到 80 萬，房仲會直接跳過那間老公寓；親密度 3 以上，結局會多出一段兩人一起撐過去的場景；陪伴時數夠多，三十年後孩子記得的晚餐也不一樣。
+* `(if:)`、`(else-if:)` 依變數改變劇情：存款不到 80 萬，房仲會直接跳過那間老公寓；親密度 3 以上，結局會多出一段兩人一起撐過去的場景；陪伴時數夠多，三十年後孩子記得的晚餐也不一樣。另外有三道門檻直接擋住選項：親密度不到 2，吵架時說不出真心話，阿哲也開不了口請半年育嬰假；月收入不到 12 萬、存款不到 50 萬、親密度也不到 4，就生不了第二胎。選項旁邊會標出它的代價，數字變動時上方列會跳出增減，存款低於 30 萬或親密度歸零時出現紅色警戒。
 * 親密度用 `(min: 5, it + 1)` 設上限，避免數值破表。
 * 用 `$endings` 陣列記錄看過的結局；看過 4 個以上，才會出現隱藏的記帳本。
 * 結局圖鑑放在 footer 段落，任何時候都能用 `(dialog:)` 打開。
