@@ -177,8 +177,42 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 .proposal { font-family: "Noto Sans TC", sans-serif; font-size: 0.9em; line-height: 1.85; color: #3a4148; }
 .proposal .pt { font-family: "Noto Serif TC", serif; font-size: 1.25em; font-weight: 700; color: #24292e; line-height: 1.5; }
 .proposal .ph { font-weight: 700; color: #c8702a; margin-bottom: 0.2em; }
-.proposal hr { margin: 1.1em 0; }</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="封面" tags="nohud" position="-50,100" size="100,100">&lt;div class=&quot;cover&quot;&gt;&lt;img class=&quot;ill&quot; src=&quot;cover.jpg&quot; alt=&quot;夜裡，小雅和阿哲坐在九坪套房的地板上&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;台北，2026 年冬天&lt;/div&gt;&lt;h1&gt;九坪&lt;/h1&gt;&lt;div class=&quot;sub&quot;&gt;房子與孩子：台北年輕人的居住與生育抉擇&lt;/div&gt;&lt;div class=&quot;lede&quot;&gt;一間九坪的套房，一個存了五年的頭期款帳戶，&lt;br&gt;和一個比房子先到的孩子。&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;startbtn&quot;&gt;[[開始閱讀-&gt;開場-帳單]]&lt;/div&gt;
+.proposal hr { margin: 1.1em 0; }
+.jpbox { margin: 1.6em 0 1.2em; padding: 1em 1.1em; border: 1px solid #e3e6ea; border-left: 4px solid #c8702a; border-radius: 8px; background: #f6f7f9; font-family: "Noto Sans TC", sans-serif; }
+.jp-start { display: inline-block; padding: 0.55em 1.4em; border-radius: 999px; background: #c8702a; color: #fff; font-family: "Noto Sans TC", sans-serif; font-weight: 700; cursor: pointer; line-height: 1.5; }
+.jp-start:hover { background: #a4541a; }
+.jpbox small { display: block; margin-top: 0.6em; font-size: 0.82em; color: #6b747d; line-height: 1.6; }
+.jp-ret { display: none; }
+.jpfree { text-align: center; margin: -1.4em 0 2.2em; }
+.jpfree .jp-start { background: #fff; color: #c8702a; border: 1.5px solid #e2c3a4; font-weight: 600; font-size: 0.95em; }
+.jpfree .jp-start:hover { background: #fbe9d6; }
+.jpfree small { display: block; margin-top: 0.4em; font-family: "Noto Sans TC", sans-serif; font-size: 0.75em; color: #8a939c; }
+#jp-ov { position: fixed; inset: 0; z-index: 100000; background: #1d2024; display: flex; flex-direction: column; }
+#jp-ov .jp-bar { display: flex; align-items: center; gap: 0.8em; padding: 0.4em 0.8em; background: #24292e; color: #e3e6ea; font: 500 14px/1.4 "Noto Sans TC", sans-serif; }
+#jp-ov .jp-bar span { flex: 1; }
+#jp-ov .jp-bar button { font: inherit; font-weight: 700; padding: 0.35em 1em; border-radius: 999px; border: 1px solid #6b747d; background: transparent; color: #fff; cursor: pointer; }
+#jp-ov .jp-bar button.go { background: #c8702a; border-color: #c8702a; }
+#jp-ov iframe { flex: 1; width: 100%; border: 0; background: #000; }
+#jp-ov .jp-miss { margin: auto; color: #e3e6ea; font: 16px/1.8 "Noto Sans TC", sans-serif; padding: 2em; text-align: center; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function(){
+if(window.__jpInit)return;window.__jpInit=1;
+var url=null,cur=null;
+function gameURL(){if(url)return url;var el=document.getElementById('jp-game-src');if(!el){return /github\.io$/.test(location.hostname)?'jiuping-game/index.html':null;}try{url=URL.createObjectURL(new Blob([JSON.parse(el.textContent)],{type:'text/html'}));}catch(e){url=null;}return url;}
+function shut(){if(!cur)return;var c=cur;cur=null;c.ov.remove();document.documentElement.style.overflow='';
+ if(c.mode==='story'&&c.res){var k=c.res.fail?'jp-1':(c.res.stars>=2?'jp+1':'jp0');var ls=document.querySelectorAll('.jp-ret tw-link, .jp-ret .enchantment-link');for(var i=0;i<ls.length;i++){if(ls[i].textContent.trim()===k){ls[i].click();break;}}}}
+window.jpOpen=function(mode){if(cur)return;var u=gameURL();var ov=document.createElement('div');ov.id='jp-ov';
+ var bar=document.createElement('div');bar.className='jp-bar';var msg=document.createElement('span');var btn=document.createElement('button');
+ msg.textContent=mode==='story'?'小遊戲〈保母請假〉：玩完一局，再按右邊回到故事。':'小遊戲〈保母請假〉';
+ btn.textContent=mode==='story'?'先不玩，回到故事':'關閉';btn.onclick=shut;
+ bar.appendChild(msg);bar.appendChild(btn);ov.appendChild(bar);
+ if(u){var f=document.createElement('iframe');f.src=u;f.setAttribute('allow','autoplay; fullscreen');f.title='小遊戲 保母請假';ov.appendChild(f);setTimeout(function(){try{f.focus();}catch(e){}},400);}
+ else{var p=document.createElement('div');p.className='jp-miss';p.textContent='小遊戲只放在發布的 .html 檔裡，在 Twine 編輯器裡看不到。';ov.appendChild(p);}
+ document.body.appendChild(ov);document.documentElement.style.overflow='hidden';cur={ov:ov,mode:mode,res:null,msg:msg,btn:btn};};
+window.addEventListener('message',function(e){var d=e.data;if(!cur||!d||d.type!=='jp-result')return;
+ if(cur.mode==='story'){if(cur.res)return;cur.res=d;var t=d.fail?'親密度 −1':(d.stars>=2?'親密度 +1':'親密度不變');cur.msg.textContent='這一天過完了：'+(d.title||'')+'（'+t+'）';cur.btn.textContent='回到故事';cur.btn.className='go';}
+ else{cur.msg.textContent='這一局：'+(d.title||'')+'，'+d.score+' 分';}});
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('.jp-start'):null;if(!t)return;e.preventDefault();e.stopPropagation();window.jpOpen(t.getAttribute('data-mode')||'free');},true);
+})();</script><tw-passagedata pid="1" name="封面" tags="nohud" position="-50,100" size="100,100">&lt;div class=&quot;cover&quot;&gt;&lt;img class=&quot;ill&quot; src=&quot;cover.jpg&quot; alt=&quot;夜裡，小雅和阿哲坐在九坪套房的地板上&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;台北，2026 年冬天&lt;/div&gt;&lt;h1&gt;九坪&lt;/h1&gt;&lt;div class=&quot;sub&quot;&gt;房子與孩子：台北年輕人的居住與生育抉擇&lt;/div&gt;&lt;div class=&quot;lede&quot;&gt;一間九坪的套房，一個存了五年的頭期款帳戶，&lt;br&gt;和一個比房子先到的孩子。&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;startbtn&quot;&gt;[[開始閱讀-&gt;開場-帳單]]&lt;/div&gt;(if: $endings&#x27;s length &gt; 0)[&lt;div class=&quot;jpfree&quot;&gt;&lt;span class=&quot;jp-start&quot; data-mode=&quot;free&quot; role=&quot;button&quot;&gt;小遊戲：保母請假&lt;/span&gt;&lt;small&gt;不影響故事，可以一直重玩&lt;/small&gt;&lt;/div&gt;]
 &lt;div class=&quot;cover-foot&quot;&gt;十種結局。每一個選擇，都會在後面留下痕跡。&lt;br&gt;故事是虛構的，數據卡都附上資料來源。(if: $endings&#x27;s length &gt; 0)[&lt;br&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。]&lt;br&gt;&lt;br&gt;劉瑾文｜張宗翰&lt;br&gt;《生成式 AI 與資料敘事》期末專題｜指導老師 林懿偉&lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="結局圖鑑" tags="footer" position="1600,100" size="100,100">&lt;div class=&quot;dexbtn&quot;&gt;(link-repeat: &quot;結局圖鑑 &quot; + (str: $endings&#x27;s length) + &quot;／10&quot;)[(dialog: [&lt;div class=&quot;dex-title&quot;&gt;結局圖鑑&lt;/div&gt;&lt;div class=&quot;dex-count&quot;&gt;你已經看過 (print: $endings&#x27;s length)／10 種人生。&lt;/div&gt;&lt;div class=&quot;gallery&quot;&gt;(for: each _e, ...$allEndings)[(if: $endings contains _e)[&lt;span class=&quot;got&quot;&gt;_e&lt;/span&gt;](else:)[&lt;span class=&quot;miss&quot;&gt;？？？&lt;/span&gt;]]&lt;/div&gt;&lt;div class=&quot;dex-note&quot;&gt;(if: $endings&#x27;s length &gt;= 4)[隱藏結局已解鎖：走到「三十年後」那一頁，打開記帳 App。](else:)[再看 (print: 4 - $endings&#x27;s length) 個結局，會解鎖一個隱藏結局。]&lt;/div&gt;], &quot;關閉&quot;)]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="初始設定" tags="startup" position="1300,100" size="100,100">(set: $endings to (a:))(set: $allEndings to (a: &quot;永遠的房客&quot;, &quot;通勤的父母&quot;, &quot;五樓沒電梯&quot;, &quot;便宜的房子都有原因&quot;, &quot;遠走他鄉&quot;, &quot;借來的屋簷&quot;, &quot;空著的第二個房間&quot;, &quot;淡藍色的房間&quot;, &quot;兩個人的房子&quot;, &quot;後來的孩子&quot;))(set: $savings to 100)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)(set: $pS to 100, $pI to 115, $pB to 1, $pT to 0)(set: $gear to &quot;&quot;)(set: $art to &quot;&quot;)(set: $debt to 0)(set: $debtTo to &quot;&quot;)(set: $aid to false)(set: $gap to 0)(set: $winter to false)(set: $events to (a:))(set: $slot to 0)</tw-passagedata><tw-passagedata pid="4" name="存款列" tags="header" position="1450,100" size="100,100">(unless: (passage:)&#x27;s tags contains &quot;nohud&quot;)[(after: 0.05s)[&lt;div class=&quot;hud&quot;&gt;(if: $owned)[房貸還有 30 年｜](if: $savings &lt; 0)[存款 −(print: 0 - $savings) 萬](else:)[存款 $savings 萬]｜月收入 (print: $income / 10) 萬(if: $time &gt; 0)[｜陪伴 $time 小時／週](if: $debt &gt; 0)[｜欠款 $debt 萬]｜親密度 (str-repeated: (max: 0, (min: 5, $bond)), &quot;●&quot;)(str-repeated: 5 - (max: 0, (min: 5, $bond)), &quot;○&quot;)(if: $savings is not $pS)[(if: $savings &gt; $pS)[&lt;span class=&quot;delta&quot;&gt;存款 +(print: $savings - $pS) 萬&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;存款 −(print: $pS - $savings) 萬&lt;/span&gt;]](if: $income is not $pI)[(if: $income &gt; $pI)[&lt;span class=&quot;delta&quot;&gt;月收入 +(print: ($income - $pI) / 10) 萬&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;月收入 −(print: ($pI - $income) / 10) 萬&lt;/span&gt;]](if: $time is not $pT and $pT &gt; 0)[(if: $time &gt; $pT)[&lt;span class=&quot;delta&quot;&gt;陪伴 +(print: $time - $pT) 小時&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;陪伴 −(print: $pT - $time) 小時&lt;/span&gt;]](if: (min: 5, $bond) is not (min: 5, $pB))[(if: $bond &gt; $pB)[&lt;span class=&quot;delta&quot;&gt;親密度 +(print: (min: 5, $bond) - (min: 5, $pB))&lt;/span&gt;](else:)[&lt;span class=&quot;delta neg&quot;&gt;親密度 −(print: $pB - $bond)&lt;/span&gt;]](if: $savings &lt; 30)[&lt;span class=&quot;warn&quot;&gt;存款警戒&lt;/span&gt;](if: $bond &lt;= 0)[&lt;span class=&quot;warn&quot;&gt;關係警戒&lt;/span&gt;]&lt;/div&gt;(set: $pS to $savings, $pI to $income, $pB to $bond, $pT to $time)]]</tw-passagedata><tw-passagedata pid="5" name="開場-帳單" tags="nohud" position="100,100" size="100,100">(set: $savings to 100)(set: $friendSeen to false)(set: $parentsRefused to false)(set: $hauntedTried to false)(set: $hid to false)(set: $wedding to false)(set: $ending to &quot;&quot;)(set: $second to &quot;&quot;)(set: $bond to 0)(set: $beach to false)(set: $switched to false)(set: $jiaying to &quot;&quot;)(set: $momTrip to false)(set: $income to 115)(set: $time to 0)(set: $bond to 1)(set: $owned to false)(set: $proposal to false)(set: $leave to &quot;&quot;)(set: $waited to false)(set: $birthGrant to false)(set: $invested to false)(set: $gain to 0)(set: $fight to &quot;&quot;)(set: $wk to 0)(set: $broke to &quot;&quot;)(set: $noKid to false)(set: $told to &quot;&quot;)(set: $eSay to &quot;&quot;)(set: $kidName to &quot;&quot;)(set: $eLeave to &quot;&quot;)(set: $eFund to &quot;&quot;)(set: $pS to 100, $pI to 115, $pB to 1, $pT to 0)(set: $gear to &quot;&quot;)(set: $art to &quot;&quot;)(set: $debt to 0)(set: $debtTo to &quot;&quot;)(set: $aid to false)(set: $gap to 0)(set: $winter to false)(set: $events to (a:))(set: $slot to 0)
 &lt;img class=&quot;ill&quot; src=&quot;bills.jpg&quot; alt=&quot;深夜的餐桌，小雅拿著計算機算帳&quot;&gt;&lt;div class=&quot;date&quot;&gt;2026 年 11 月&lt;/div&gt;月底，小雅把房租轉給房東。一萬八，她和阿哲一人九千，同居第一個月就說定了的。水電另外記，連一包衛生紙是誰買的，App 裡都查得到。朋友笑他們不像情侶，倒像合租的室友。小雅也笑，說這樣才不會吵架。這話是真的，只是她沒有說，有時候她倒寧可吵一架。
 
@@ -737,6 +771,8 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 那筆加班費，後來成了那個月的保母費。他們說好下次再去。後來的每一次，都有比海更要緊的事。
 
 [[那年冬天-&gt;那年冬天]]]]]</tw-passagedata><tw-passagedata pid="43" name="時事1" tags="" position="400,1200" size="100,100">(set: $slot to 1)&lt;div class=&quot;date&quot;&gt;2028 年&lt;/div&gt;(display: &quot;時事內容&quot;)
+[[插曲：保母臨時請假的那一天-&gt;插曲]]
+
 [[那年夏天-&gt;那年夏天]]</tw-passagedata><tw-passagedata pid="44" name="時事2" tags="" position="400,1500" size="100,100">(set: $slot to 2)&lt;div class=&quot;date&quot;&gt;2033 年&lt;/div&gt;(display: &quot;時事內容&quot;)
 [[十年後-&gt;重逢]]</tw-passagedata><tw-passagedata pid="45" name="時事內容" tags="" position="250,1350" size="100,100">(set: _pool to (a: &quot;普發現金&quot;, &quot;台股大漲&quot;, &quot;金融風暴&quot;, &quot;央行升息&quot;, &quot;熱錢狙擊台幣&quot;) - $events)(set: $ev to (either: ..._pool))(set: $events to it + (a: $ev))(set: _kids to (cond: $second is &quot;生&quot; and $slot is 2, 2, 1))(if: $ev is &quot;普發現金&quot;)[&lt;img class=&quot;ill&quot; src=&quot;cash.jpg&quot; alt=&quot;郵局門口的提款機前排著隊，阿哲抱著孩子在隊伍裡&quot;&gt;(set: $savings to it + 2 + _kids)晚間新聞說，政府要普發現金，每人一萬。小雅把家裡的人頭點了一遍：她、阿哲，(if: _kids is 2)[安安和弟弟，](else:)[安安，]一共 (print: 2 + _kids) 萬。
 
@@ -1028,7 +1064,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 輪到你選了。
 
-[[重新開始-&gt;開場-帳單]]
+[[重新開始-&gt;封面]]
 
 [[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]
 
@@ -1042,7 +1078,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 &lt;div class=&quot;ledger&quot;&gt;0 元。分類：(print: _who)。備註：今天你打電話來，問我(if: _who is &quot;小禾&quot;)[們](else:)[]當年是怎麼決定的。&lt;/div&gt;
 
-[[重新開始-&gt;開場-帳單]]
+[[重新開始-&gt;封面]]
 
 [[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]</tw-passagedata><tw-passagedata pid="62" name="吵架" tags="" position="300,900" size="100,100">(if: ($fight is not &quot;&quot;) or ($waited is true))[(go-to: $next)](else:)[&lt;div class=&quot;date&quot;&gt;2027 年夏天&lt;/div&gt;安安出生的第十一天，凌晨三點。
 
@@ -1498,7 +1534,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 輪到你選了。
 
-[[重新開始-&gt;開場-帳單]]
+[[重新開始-&gt;封面]]
 
 [[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]
 
@@ -1615,8 +1651,37 @@ Claude 說明並提供範例的主要語法（組員照著在 Twine 中操作）
 * AI 給的數字都經過查證；查不到官方統計的地方（例如拒租育兒家庭的比例），數據卡直接寫明「沒有官方統計」。
 * 2027 年以後的情節與 2057 年的房租都是推估，不代表預測。
 
-[[重新開始-&gt;開場-帳單]]
-&lt;/div&gt;</tw-passagedata></tw-storydata>
+&lt;hr&gt;
+## 六、小遊戲〈保母請假〉
+
+2028 年的插曲；看過任一結局後，也可以從封面直接玩。
+
+* 程式：Claude 依組員的玩法要求撰寫並反覆修改，包括規則、畫面、操作與音效。組員提出的方向例如：照顧小孩、做家事、在家上班的時間管理；做法參考《55男》加 Overcooked；可以拿東西丟人、鄰居會上門；家長講髒話會被另一半罰錢；阿哲要主動做家事。
+* 美術：人物動作、家具與道具由 ChatGPT 圖像生成，附本作封面插圖當風格參考。
+* 配音：電腦語音合成，使用 ZipVoice 與 Kokoro-82M（皆為 Apache 2.0 開源模型）。
+* 配樂：Tanner Helland〈Home〉〈Hidden Tears〉，CC BY 4.0。
+* 音效：ESC-50 資料集（所選片段為 CC0）、Kenney 介面音效（CC0）；垃圾車〈少女的祈禱〉取自網路錄音（上傳者 Kobayashi，「第五代垃圾車音樂 單音版」）。
+* 結果帶回故事：結算失敗，親密度 −1；兩顆星以上，親密度 +1；其他不變。
+
+[[重新開始-&gt;封面]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="81" name="插曲" tags="" position="250,1200" size="100,100">&lt;div class=&quot;date&quot;&gt;2028 年｜安安一歲多&lt;/div&gt;星期二早上七點四十分，保母傳來一則訊息：「不好意思，我今天發燒，沒辦法過去。」後面跟著三張鞠躬的貼圖。
+
+小雅和阿哲同時看完，同時抬起頭。兩個人今天都在家上班，小雅傍晚前要交報告，阿哲十點有一場會。安安坐在餐椅上，拿湯匙敲著托盤，敲得很有節奏，好像早就知道今天是她的日子。
+
+「我先開會，」阿哲說，「開完換我。」
+「你的會什麼時候準時開完過？」
+
+&lt;div class=&quot;jpbox&quot;&gt;&lt;span class=&quot;jp-start&quot; data-mode=&quot;story&quot; role=&quot;button&quot;&gt;開始這一天（小遊戲，約 4 分鐘）&lt;/span&gt;&lt;small&gt;用電腦玩，或把手機橫拿。玩完的結果會影響兩人的親密度：失敗 −1，兩顆星以上 +1。&lt;/small&gt;&lt;/div&gt;
+[[不玩，直接到那年夏天-&gt;那年夏天]]
+&lt;div class=&quot;jp-ret&quot;&gt;(link: &quot;jp+1&quot;)[(set: $jp to 1)(set: $bond to (min: 5, it + 1))(go-to: &quot;插曲-回來&quot;)](link: &quot;jp0&quot;)[(set: $jp to 0)(go-to: &quot;插曲-回來&quot;)](link: &quot;jp-1&quot;)[(set: $jp to -1)(set: $bond to (max: 0, it - 1))(go-to: &quot;插曲-回來&quot;)]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="82" name="插曲-回來" tags="" position="250,1275" size="100,100">&lt;div class=&quot;date&quot;&gt;2028 年｜那天夜裡&lt;/div&gt;(if: $jp is 1)[晚上十一點，安安終於睡了。流理台上還擱著兩個奶瓶，阿哲捲起袖子去洗，小雅坐在床沿，把報告的檔名改了第三次。
+
+保母又傳訊息來，說明天大概也沒辦法過去。兩個人看完，對看一眼。阿哲說：「明天換我先顧早上。」這句話說得很平常，小雅卻記了很久。](else-if: $jp is -1)[安安睡了。兩個人背對背躺著，誰也沒有先開口。白天那些「你可不可以幫我一下」，說到後來，口氣一句比一句硬。
+
+保母又傳訊息來，說明天大概也沒辦法過去。小雅看完，把手機蓋在床頭櫃上，沒有回。](else:)[安安睡了，屋裡一下子靜下來，靜得叫人不習慣。這一天是怎麼撐過去的，誰撐得多一點，兩個人都說不上來，也都沒有問。
+
+保母又傳訊息來，說明天大概也沒辦法過去。阿哲把手機遞給小雅，小雅看了一眼，說：「明天再說。」]
+
+[[那年夏天-&gt;那年夏天]]</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
