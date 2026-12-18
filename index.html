@@ -196,7 +196,7 @@ hr { border: 0; border-top: 1px solid #e3e6ea; margin: 1.6em 0; }
 #jp-ov .jp-miss { margin: auto; color: #e3e6ea; font: 16px/1.8 "Noto Sans TC", sans-serif; padding: 2em; text-align: center; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">(function(){
 if(window.__jpInit)return;window.__jpInit=1;
 var url=null,cur=null;
-function gameURL(){if(url)return url;var el=document.getElementById('jp-game-src');if(!el){return /github\.io$/.test(location.hostname)?'jiuping-game/index.html':null;}try{url=URL.createObjectURL(new Blob([JSON.parse(el.textContent)],{type:'text/html'}));}catch(e){url=null;}return url;}
+function gameURL(){if(url)return url;var el=document.getElementById('jp-game-src');if(!el){return (/^https?:$/.test(location.protocol)&&!/twinery\.org$/.test(location.hostname))?'jiuping-game/index.html':null;}try{url=URL.createObjectURL(new Blob([JSON.parse(el.textContent)],{type:'text/html'}));}catch(e){url=null;}return url;}
 function shut(){if(!cur)return;var c=cur;cur=null;c.ov.remove();document.documentElement.style.overflow='';
  if(c.mode==='story'&&c.res){var k=c.res.fail?'jp-1':(c.res.stars>=2?'jp+1':'jp0');var ls=document.querySelectorAll('.jp-ret tw-link, .jp-ret .enchantment-link');for(var i=0;i<ls.length;i++){if(ls[i].textContent.trim()===k){ls[i].click();break;}}}}
 window.jpOpen=function(mode){if(cur)return;var u=gameURL();var ov=document.createElement('div');ov.id='jp-ov';
