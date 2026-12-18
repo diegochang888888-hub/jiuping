@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>保母請假</title>
+<meta name="claude:search" content="九坪的一天：俯視角度的 2D 插畫小遊戲，橫式畫面，一局 3 分鐘。保母請假，你操控小雅在九坪套房裡跑來跑去，泡奶、餵粥、哄安安、洗碗、接主管點名、應付門口的郵差、瓦斯行和鄰居，阿哲在旁邊滑手機，可以叫他幫忙，也可以拿東西丟他。電腦與手機都能玩。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#24292e;--or:#c8702a;--serif:"Noto Serif TC","Songti TC",serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:#2b2622;color:var(--ink);font:500 15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}
+kbd{font:700 13px/1 "Noto Sans TC",sans-serif;background:#24292e;color:#fff;border-radius:5px;padding:4px 7px;display:inline-block;min-width:22px;text-align:center}
+#cv{position:fixed;inset:0;display:block}
+.go{display:block;width:100%;min-height:52px;border-radius:14px;background:var(--or);color:#fff;font-weight:700;font-size:18px}.go:disabled{opacity:.6}
+#title{position:fixed;inset:0;z-index:20;display:grid;align-content:center;justify-items:start;padding:4vh clamp(24px,6vw,96px);background:linear-gradient(90deg,#fffaf3 0,#fffaf3ee 36%,#fffaf380 56%,#fffaf300 72%)}
+#title h1{font:900 clamp(46px,8vw,116px)/1 var(--serif);margin:0}#title h1 small{display:block;font-size:.32em;letter-spacing:.1em;color:var(--or);margin-bottom:.4em}
+#tag{font-size:clamp(16px,1.9vw,23px);margin:14px 0 22px;color:#4a4f54;max-width:560px}#title .go{width:auto;padding:0 48px}
+.how{margin-top:18px;display:grid;gap:7px;font-size:14px;color:#4a4f54;max-width:min(560px,46vw);line-height:1.5}.how div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#top{position:absolute;left:14px;right:14px;top:10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;color:#fff}
+.card{background:#1d1916b0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:7px 14px}
+.sc{display:inline-flex;gap:10px;align-items:baseline}#score{font:900 30px/1 var(--serif);font-variant-numeric:tabular-nums}#combo{font:900 24px/1 var(--serif);color:#ffd23f}
+.ck{text-align:center;padding:8px 20px}#clk{font:900 30px/1 var(--serif);font-variant-numeric:tabular-nums}#clk.hot{color:#ff8a70}#tmb{height:5px;border-radius:5px;background:#ffffff33;margin-top:6px;overflow:hidden;width:110px}#tm{display:block;height:100%;width:0;background:#f6b77d}
+.rt{display:flex;gap:8px;justify-content:flex-end}.wk{font-weight:700;font-size:13px;width:150px}.wk .bar{height:7px;border-radius:7px;background:#ffffff33;overflow:hidden;margin-top:4px}#wk{display:block;height:100%;width:0;background:#f6b77d}.sta{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;margin-top:4px}.sta span{width:26px}.sta .bar{flex:1;margin:0;height:5px}#smo{display:block;height:100%;width:100%;background:#f2b6c8;transition:background .3s}#smo.low{background:#e7765f}#sme,#sze{display:block;height:100%;width:100%;background:#8fd19e;transition:background .3s}#sme.low,#sze.low{background:#e7765f}#jar{font-size:12px;color:#ffc9bf}
+#gear{width:44px;height:44px;display:grid;place-items:center}#gear::before{content:"";width:12px;height:16px;border:solid #fff;border-width:0 5px}
+#low{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:min(760px,64vw);display:grid;gap:6px;justify-items:center}
+#hint{background:#fffffff2;border-radius:14px;padding:6px 16px;font-weight:700;font-size:17px;box-shadow:0 3px 12px #0005}
+#sub{display:grid;gap:4px;justify-items:center}#sub p{margin:0;background:#1d1916e0;color:#fff;border-radius:12px;padding:5px 14px;font-size:16px;animation:up .16s}#sub b{color:#f7c08e;margin-right:8px}#sub .me b{color:#bcd3e6}#sub .boss b{color:#9fd3a8}@keyframes up{from{translate:0 8px;opacity:0}}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fffffff2;border-radius:12px;padding:6px 16px;font-weight:700;opacity:0;transition:opacity .2s}#toast.on{opacity:1}#toast.bad{background:#9e2c22;color:#fff}
+#talk{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:min(400px,40vw);background:#fffffff6;border-radius:18px;padding:12px;box-shadow:0 12px 36px #0007;pointer-events:auto;display:grid;gap:7px}
+#talk .q{margin:0 0 4px;font-size:15px;color:#4a4f54}#talk h3{margin:0 0 2px;font:700 18px var(--serif);color:var(--or)}#talk button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:7px 12px;border-radius:12px;background:#f1f3f5;font-weight:700;font-size:16px}#talk button:hover{background:#ffe7cf}
+#talk.wait,#talk.wait button{pointer-events:none!important}
+.keys{position:absolute;right:16px;bottom:64px;display:grid;gap:8px;justify-items:end}.keys button{min-height:44px;padding:0 14px;border-radius:14px;background:#fffffff0;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 10px #0005}.keys .off{opacity:.5}
+#bAct{display:none}#joy{display:none}
+body:not(.desk) .keys kbd{display:none}body:not(.desk) .keys button{min-height:52px;min-width:84px;justify-content:center}
+body:not(.desk) #low{width:min(480px,46vw);top:auto;bottom:6px}body:not(.desk) #sub p{font-size:13px;padding:3px 10px}body:not(.desk) #hint{font-size:14px;padding:4px 12px}body:not(.desk) #toast{bottom:auto;top:62px}
+#bug{position:absolute;left:50%;top:48%;width:min(90vh,62vw);aspect-ratio:1;background:url(art/bug.webp) 0 0/200% 100% no-repeat;animation:kick .42s steps(1) infinite;transform:translate(-50%,-50%)}@keyframes kick{50%{background-position:100% 0}}
+#bugt{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:#9e2c22;color:#fff;border-radius:12px;padding:8px 18px;font-weight:700;font-size:20px;white-space:nowrap}
+#slap{position:fixed;left:50%;top:50%;width:min(70vh,60vw);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-12deg);background:url(art/sole.webp) center/contain no-repeat;pointer-events:none}
+#splat{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#f1e3b0ee 0 18%,#f1e3b088 26%,transparent 42%)}
+.cover{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#19141088;overflow:auto;padding:14px;touch-action:auto}
+.box{background:#fff;border-radius:22px;padding:22px;max-width:440px;width:100%;box-shadow:0 12px 40px #0008;text-align:center}.box h2{font:900 30px/1.2 var(--serif);margin:4px 0}
+.stars{font-size:44px;color:#f2b630;letter-spacing:6px}.stars i{font-style:normal;color:#ddd}.big{font:900 54px/1.1 var(--serif);color:var(--or);margin:4px 0 10px}.big small{font-size:20px;color:#888}
+.lb{background:#f3efe9;border-radius:12px;padding:10px 12px;margin:8px 0;text-align:left}.lb h4{margin:0 0 6px;font-size:15px}.lbin{display:flex;gap:6px}.lbin input{flex:1;min-width:0;font:inherit;padding:6px 10px;border-radius:9px;border:1px solid #cfc6ba}.lbin button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:6px 12px;background:#d9773c;color:#fff;cursor:pointer}.lbin button:disabled{opacity:.6}.lbnote{font-size:13px;color:#7a6f66;margin:6px 0}.lbrow{display:flex;justify-content:space-between;font-size:14px;padding:3px 2px;border-top:1px solid #e4ddd3}.lbrow.me{background:#ffe9cf;border-radius:6px}.endpic{display:block;margin:4px auto 8px;height:120px}#lbclist{max-height:60vh;overflow:auto;min-width:min(380px,80vw)}
+.kv2{display:grid;grid-template-columns:1fr 64px 64px;gap:4px;border-top:1px solid #e5e8eb;padding:5px 0;font-size:14px;align-items:center}.kv2 b{text-align:right}.kv2.hd{border:0;font-size:12px;color:#888;padding:0}
+.inv{background:#f6f1e8;border-radius:12px;padding:10px 12px;margin:8px 0}.inv h4{margin:0 0 4px;font-size:15px}.inv h4 small{font-weight:400;color:#888;font-size:12px}.inv .ze{margin:8px 0 0;font-size:15px;color:#5a4a40}.why{margin:-6px 0 8px;color:#777;font-size:14px}
+#endbox{max-height:92vh;overflow:auto}#again{position:sticky;bottom:0;box-shadow:0 -8px 16px #fff}
+#outro{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(10,12,24,.55);transition:background 1.4s}
+#outro .ph{width:min(300px,70vw);background:#111;border-radius:30px;padding:46px 14px 60px;box-shadow:0 10px 40px #000a;transform:translateY(30px);opacity:0;transition:.6s}
+#outro.phone .ph{transform:none;opacity:1}#outro .lock{color:#ddd;text-align:center;font:300 44px sans-serif;margin-bottom:20px}
+#outro .n{background:#ffffffe8;border-radius:14px;padding:10px 12px;font-size:15px;color:#222;opacity:0;transform:scale(.9);transition:.4s}#outro .n small{display:block;color:#888;font-size:12px;margin-bottom:2px}
+#outro.msg .n{opacity:1;transform:none}#outro.black{background:#000}#outro.black .ph{opacity:0;transition:1.2s}
+.kv{display:flex;justify-content:space-between;border-top:1px solid #e5e8eb;padding:6px 0;font-size:15px}.kv span:last-child{font-weight:700}.kv span:first-child{white-space:nowrap;margin-right:10px}.kv span:last-child{text-align:right}#again{margin-top:12px}
+.split{display:flex;height:32px;border-radius:10px;overflow:hidden;margin:4px 0 10px;background:#7aa38f;color:#fff;font-size:14px;font-weight:700}.split div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}.split div:first-child{background:var(--or)}.split div:last-child{flex:1;justify-content:flex-end}
+.pair{margin-top:9px}
+#rot{display:none}@media(orientation:portrait) and (max-width:700px){#rot{display:grid;position:fixed;inset:0;z-index:40;place-content:center;gap:12px;background:#fffaf3;text-align:center;font-size:18px;font-weight:700}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="套房俯視圖"></canvas>
+<section id="title"><h1><small>小雅與阿哲的一天</small>保母請假</h1><p id="tag">兩個人都在家上班，安安在餐椅上等。四分鐘內至少交出一份報告，最多五份（500%），多交的算加分。安安的情緒條歸零，也算失敗。</p>
+<button class="go" id="go" disabled>載入中…</button> <button class="go" id="lbopen" style="background:#eee;color:#333">排行榜</button>
+<div class="how"><div>點東西，小雅就自己走過去做；可以連點好幾樣，她會照順序做。橘色箭頭指的是現在最急的事</div><div>點小雅自己＝把手上的東西放下；點阿哲＝叫他幫忙（<kbd>F</kbd>），拿著奶或粥點他＝交給他餵</div><div><kbd>右鍵</kbd>點人或<kbd>Q</kbd>再點人＝丟過去（手機按「丟」）　<kbd>C</kbd>清除排隊　<kbd>1</kbd><kbd>2</kbd>選回話</div><div>目標：四分鐘內至少交出 1 份報告（打滿一份會自動寄出），一份都沒交就算失敗；第 2 到 5 份是加分，排行榜會寫出報告 %。打報告時跳出「校準」圈圈，指針轉到亮的地方按空白鍵（手機點一下），按歪會吵醒安安。主管點名點筆電回話；阿哲開會佔走書桌時，就躲去浴室接。累了點床躺一下，或泡咖啡。有空做家事（掃地、倒垃圾、洗衣、澆花、收玩具）可以加分</div></div></section>
+<div id="hud" hidden>
+<div id="top"><div><div class="card sc"><span id="score">0</span><span id="combo"></span></div></div>
+<div class="card ck"><div id="clk">3:00</div><div id="tmb"><i id="tm"></i></div></div>
+<div class="rt"><div class="card wk">報告 <b id="repn">0%</b><div class="bar"><i id="wk"></i></div><div class="sta"><span>小雅</span><div class="bar"><i id="sme"></i></div></div><div class="sta"><span>阿哲</span><div class="bar"><i id="sze"></i></div></div><div class="sta"><span>安安</span><div class="bar"><i id="smo"></i></div></div><div id="jar"></div></div><button id="gear" aria-label="暫停"></button></div></div>
+<div id="toast"></div><div id="talk" hidden></div>
+<div id="bug" hidden></div><div id="bugt" hidden>蟑螂在臉上！連點畫面（或空白鍵）</div><div id="slap" hidden></div><div id="splat"></div>
+<div id="low"><b id="hint"></b><div id="sub" aria-live="polite"></div></div>
+<div class="keys"><button id="bCall"><kbd>F</kbd>叫阿哲</button><button id="bToss"><kbd>Q</kbd>丟</button><button id="bClear"><kbd>C</kbd>清除排隊</button></div>
+</div>
+<div class="cover" id="pause" hidden><div class="box"><h2>先停一下</h2><button class="go" id="resume">繼續</button><div class="pair"><button class="go" style="background:#eee;color:#333" id="quit">回主畫面</button></div></div></div>
+<div class="cover" id="lbc" hidden><div class="box"><h2>排行榜</h2><div id="lbclist" class="lb"></div><button class="go" id="lbclose">關閉</button></div></div>
+<div id="outro" hidden><div class="ph"><div class="lock" id="olock">23:58</div><div class="n"><small id="ofrom">保母　現在</small><span id="omsg">不好意思，我明天可能也沒辦法過去。</span></div></div></div>
+<div class="cover" id="end" hidden><div class="box" id="endbox"></div></div>
+<div id="rot">把手機轉成橫的</div>
+<script src="voice.js"></script><script src="audio.js"></script><script src="rules.js"></script><script src="main.js"></script>
+<script>(function(){
+function chk(){var e=document.getElementById('end');if(!e||e.hidden)return;var s=e.querySelector('.stars');if(!s)return;
+var all=(s.textContent.match(/★/g)||[]).length,i=s.querySelector('i'),off=i?(i.textContent.match(/★/g)||[]).length:0;
+var big=e.querySelector('.big'),h=e.querySelector('h2');
+try{parent.postMessage({type:'jp-result',stars:all-off,fail:/任務失敗/.test(e.textContent),title:h?h.textContent:'',score:parseInt(big?big.textContent:'0',10)||0},'*');}catch(x){}}
+new MutationObserver(chk).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+})();</script>
+</body>
+</html>
