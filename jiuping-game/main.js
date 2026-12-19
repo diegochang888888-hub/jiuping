@@ -595,21 +595,27 @@
   // Google 試算表排行榜（HTML 檔、GitHub Pages、Claude 連結共用）。網址空白時只用 Claude 的共用資料。
   const GS_URL = 'https://script.google.com/macros/s/AKfycbw-kMWAXKcDxgMYg-nu2hLlTPP8_CLjakTTXw1zGr90H-8mSiKboo9RY_D6NZ57JB6h/exec';
   const myId = () => { try { let i = localStorage.getItem('jp_id'); if (!i) { i = 'p' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('jp_id', i); } return i; } catch (e) { return 'anon'; } };
-  async function gsTop() { if (!GS_URL) return null; const r = await withTimeout(fetch(GS_URL, { method: 'GET' }), 12000); const j = await r.json(); if (!j || !j.ok) throw new Error('gs'); return j.rows; }
-  async function gsSend(nm, sc, rep, fail) { const r = await withTimeout(fetch(GS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: nm, score: sc, rep: rep || 0, fail: !!fail, id: myId() }) }), 15000); const j = await r.json(); if (!j || !j.ok) throw new Error('gs'); return { rows: j.rows, mine: j.mine }; }
+  async function gsTop() { if (!GS_URL) return null; const r = await withTimeout(fetch(GS_URL, { method: 'GET' }), 12000); const j = await r.json(); if (!j || !j.ok) throw new Error('gs'); LB.total = j.total; return j.rows; }
+  async function gsSend(nm, sc, rep, fail) { const r = await withTimeout(fetch(GS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: nm, score: sc, rep: rep || 0, fail: !!fail, id: myId() }) }), 15000); const j = await r.json(); if (!j || !j.ok) throw new Error('gs'); return { rows: j.rows, mine: j.mine, rank: j.rank, total: j.total }; }
   (async () => { try { if (!window.claude || !window.claude.use) return; LB.db = await window.claude.use('db'); if (LB.db) LB.user = await window.claude.use('user'); } catch (e) { } })();
   const withTimeout = (p, ms = 10000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
   const localLB = () => { try { return JSON.parse(localStorage.getItem('jp_lb') || '[]'); } catch (e) { return []; } };
-  const saveLocal = (name, score, fail, rep) => { try { const l = localLB(); l.push({ name, score, rep: rep || 0, fail: !!fail, at: Date.now() }); l.sort((a, b) => b.score - a.score); localStorage.setItem('jp_lb', JSON.stringify(l.slice(0, 20))); } catch (e) { } };
-  async function lbTop() { if (GS_URL) { try { return await gsTop(); } catch (e) { } } return dbTop(); }
-  async function dbTop() { if (!LB.db) return null; const q = await withTimeout(LB.db.collection('scores').orderBy('score', 'desc').limit(20).get()); return q.docs.flatMap(d => { const v = d.data(); return (Array.isArray(v.runs) && v.runs.length ? v.runs : [v]).map(r => ({ id: d.id, k: d.id + ':' + (r.at || 0), name: r.name, score: r.score, rep: r.rep, fail: r.fail })); }).sort((a, b) => b.score - a.score).slice(0, 20); }
+  const LBN = 50; // 排行榜顯示幾名
+  const saveLocal = (name, score, fail, rep) => { try { const l = localLB(); l.push({ name, score, rep: rep || 0, fail: !!fail, at: Date.now() }); l.sort((a, b) => b.score - a.score); localStorage.setItem('jp_lb', JSON.stringify(l.slice(0, LBN))); } catch (e) { } };
+  async function lbTop() { LB.total = null; if (GS_URL) { try { return await gsTop(); } catch (e) { } } return dbTop(); }
+  // Claude 共用資料：每人一份文件、存這人前 20 局；取前 200 份攤開排序，算名次，列前 LBN 名
+  async function dbAll() { if (!LB.db) return null; const q = await withTimeout(LB.db.collection('scores').orderBy('score', 'desc').limit(200).get()); return q.docs.flatMap(d => { const v = d.data(); return (Array.isArray(v.runs) && v.runs.length ? v.runs : [v]).map(r => ({ id: d.id, k: d.id + ':' + (r.at || 0), name: r.name, score: r.score, rep: r.rep, fail: r.fail })); }).sort((a, b) => b.score - a.score); }
+  async function dbTop() { const all = await dbAll(); if (!all) return null; LB.total = all.length; return all.slice(0, LBN); }
   function lbRender(el, rows, myId, note, mine) {
     el.textContent = ''; const h = document.createElement('div'); h.className = 'lbnote'; h.textContent = note || ''; if (note) el.appendChild(h);
     if (!rows || !rows.length) { const p = document.createElement('div'); p.className = 'lbnote'; p.textContent = '還沒有人上榜。'; el.appendChild(p); return; }
-    rows.forEach((r, i) => { const d = document.createElement('div'); d.className = 'lbrow' + ((mine != null ? r.k === mine : myId && r.id === myId) ? ' me' : ''); const a = document.createElement('span'); a.textContent = (i + 1) + '. ' + (r.name || '無名氏'); const b = document.createElement('b'); b.textContent = r.score + ' 分' + (r.rep != null ? `　報告 ${r.rep}%` : '') + (r.fail ? '（失敗）' : ''); d.append(a, b); el.appendChild(d); });
+    let hit = null; rows.forEach((r, i) => { const d = document.createElement('div'); const me = mine != null ? r.k === mine : myId && r.id === myId; d.className = 'lbrow' + (me ? ' me' : ''); if (me && !hit) hit = d; const a = document.createElement('span'); a.textContent = (i + 1) + '. ' + (r.name || '無名氏'); const b = document.createElement('b'); b.textContent = r.score + ' 分' + (r.rep != null ? `　報告 ${r.rep}%` : '') + (r.fail ? '（失敗）' : ''); d.append(a, b); el.appendChild(d); });
+    if (hit) requestAnimationFrame(() => { el.scrollTop = Math.max(0, hit.offsetTop - (el.clientHeight - hit.offsetHeight) / 2); });
   }
+  const lbHead = () => '排行榜（前 ' + LBN + ' 名' + (LB.total ? '，共 ' + LB.total + ' 局' : '') + '）';
+  function lbRankMsg(at, rank, total, rows) { if (at >= 0) return '上榜了！這一局排第 ' + (at + 1) + ' 名' + (total ? '（共 ' + total + ' 局）' : '') + '。'; if (rank) return '這一局排第 ' + rank + ' 名' + (total ? '（共 ' + total + ' 局）' : '') + (rows && rows.length >= LBN ? '。擠進前 ' + LBN + ' 名要 ' + rows[rows.length - 1].score + ' 分以上。' : '。'); return '已送出，這一局沒有擠進前 ' + LBN + ' 名。'; }
   async function lbLoad(el) {
-    try { const rows = await lbTop(); if (rows) { const me = rows.some(r => r.id === myId()) ? myId() : LB.user ? await LB.user.id().catch(() => null) : null; lbRender(el, rows, me, '排行榜（前 20 名）'); return; } } catch (e) { }
+    try { const rows = await lbTop(); if (rows) { const me = rows.some(r => r.id === myId()) ? myId() : LB.user ? await LB.user.id().catch(() => null) : null; lbRender(el, rows, me, lbHead()); return; } } catch (e) { }
     lbRender(el, localLB(), null, '連不上共用排行榜，先顯示這台電腦的紀錄。');
   }
   function lbShow(sc, fail, rep) {
@@ -621,16 +627,16 @@
         const nm = (name.value || '').trim().slice(0, 12); if (!nm) { msg.textContent = '先輸入暱稱'; name.focus(); return; }
         try { localStorage.setItem('jp_name', nm); } catch (e) { }
         btn.disabled = true; btn.textContent = '送出中…';
-        if (GS_URL) { try { const o = await gsSend(nm, sc, rep, fail), at = o.rows.findIndex(r => o.mine != null ? r.k === o.mine : r.id === myId() && r.score === sc); btn.textContent = '已送出'; msg.textContent = at >= 0 ? `上榜了！這一局排第 ${at + 1} 名。` : '已送出，這一局沒有擠進前 20 名。'; lbRender(list, o.rows, myId(), '排行榜（前 20 名）', o.mine != null ? o.mine : undefined); return; } catch (e) { } }
+        if (GS_URL) { try { const o = await gsSend(nm, sc, rep, fail), at = o.rows.findIndex(r => o.mine != null ? r.k === o.mine : r.id === myId() && r.score === sc); btn.textContent = '已送出'; LB.total = o.total; msg.textContent = lbRankMsg(at, o.rank, o.total, o.rows); lbRender(list, o.rows, myId(), lbHead(), o.mine != null ? o.mine : undefined); return; } catch (e) { } }
         try {
           if (!LB.db || !LB.user) throw new Error('nodb');
           const id = await withTimeout(LB.user.id()); const ref = LB.db.doc('scores/' + id); const old = await withTimeout(ref.get()); const prev = old.exists ? old.data() : null;
           const now = Date.now(), run1 = { name: nm, score: sc, rep: rep || 0, fail: !!fail, at: now };
           const runs = (prev ? (Array.isArray(prev.runs) && prev.runs.length ? prev.runs : [{ name: prev.name, score: prev.score, rep: prev.rep || 0, fail: !!prev.fail, at: prev.at || 0 }]) : []).concat([run1]).sort((a, b) => b.score - a.score).slice(0, 20);
           await withTimeout(ref.set({ ...runs[0], runs }));
-          const rows = await dbTop(), k = id + ':' + now, at = rows ? rows.findIndex(r => r.k === k) : -1;
-          msg.textContent = at >= 0 ? `上榜了！這一局排第 ${at + 1} 名。` : '已送出，這一局沒有擠進前 20 名。';
-          btn.textContent = '已送出'; lbRender(list, rows, null, '排行榜（前 20 名）', k);
+          const all = await dbAll(), k = id + ':' + now, ri = all ? all.findIndex(r => r.k === k) : -1, rows = all ? all.slice(0, LBN) : null, at = rows ? rows.findIndex(r => r.k === k) : -1; LB.total = all ? all.length : null;
+          msg.textContent = lbRankMsg(at, ri >= 0 ? ri + 1 : 0, LB.total, rows);
+          btn.textContent = '已送出'; lbRender(list, rows, null, lbHead(), k);
         } catch (e) {
           saveLocal(nm, sc, fail, rep); btn.textContent = '送出分數'; btn.disabled = false;
           msg.textContent = '沒能連上排行榜（可能沒有網路）。這次的分數先記在這台電腦。'; lbRender(list, localLB(), null, '這台電腦的紀錄');
