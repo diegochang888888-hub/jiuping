@@ -4,7 +4,7 @@
   const cv = $('cv'), cx = cv.getContext('2d'), WW = 1600, WH = 900;
   // ---- 圖
   const IMG = {}, load = n => new Promise(r => { const i = new Image(); i.onload = () => r(IMG[n] = i); i.onerror = () => r(null); i.src = (window.ART && ART[n]) || 'art/' + n + '.webp'; });
-  const ARTS = ['room', 'p1_sweep', 'p1_water', 'p1_wipe', 'p1_pick', 'p1_hang', 'p1_fold', 'p1_trashwalk', 'p1_carryclothes', 'p1_traywipe', 'p0_traywipe', 'p0_laptop', 'p0_laptoptired', 'p0_laptopwalk', 'p0_laptopstretch', 'gr_takebaby', 'p0_despair', 'p1_phonecall', 'p0_cryingbaby', 'p0_rest', 'p0_sweep', 'p0_hang', 'p0_trashwalk', 'p0_carryclothes', 'p0_water', 'p0_pick', 'p0_fold', 'pr_washer', 'pr_washer_on', 'pr_basket_full', 'pr_basket', 'pr_rack', 'pr_rack_full', 'pr_bin', 'it_trash', 'door_jamb', 'door_leaf', 'bath_leaf', 'tray', 'p0_chair', 'p0_sitdown', 'p0_stretch', 'p0_yawn', 'p0_neck', 'p0_scratch', 'p0_drink', 'p0_chairstretch', 'p1_chair', 'p1_bedsit', 'p1_liedown', 'p1_stretch', 'p1_yawn', 'p1_neck', 'p1_drink', 'p1_sitdown', 'p0_sit', 'p0_diaper', 'p0_feed', 'p0_wipe', 'p0_give', 'p0_ouch', 'p0_wash', 'p0_blow', 'p1_sitphone', 'p1_meet', 'p1_wave', 'p1_take', 'p1_ouch', 'p1_rock2', 'p1_lie', 'p1_fridge', ...[0, 1, 2, 3].flatMap(i => ['p0_w' + i, 'p0_v' + i, 'p1_w' + i, 'p1_v' + i]), 'p0_bstand', 'p0_bwalk', 'p0_bwork', 'p0_rock', 'p1_bstand', 'p1_bwalk', 'p1_bwork', 'p1_rock', 'p0_stand', 'p0_walk', 'p0_carry', 'p0_throw', 'p1_stand', 'p1_walk', 'p1_carry', 'p1_throw', 'baby_ok', 'baby_cry', 'baby_eat', 'baby_sleep', 'mail', 'gas', 'down', 'next', 'it_bottle0', 'it_bottle1', 'it_bottle2', 'it_bowl0', 'it_bowl1', 'it_diaper', 'it_cash', 'it_slipper', 'it_pot', 'it_roach', 'it_diapers', 'it_dishes'];
+  const ARTS = ['room', 'p0_bedsitdown', 'p1_bedsitdown', 'p1_sweep', 'p1_water', 'p1_wipe', 'p1_pick', 'p1_hang', 'p1_fold', 'p1_trashwalk', 'p1_carryclothes', 'p1_traywipe', 'p0_traywipe', 'p0_laptop', 'p0_laptoptired', 'p0_laptopwalk', 'p0_laptopstretch', 'gr_takebaby', 'p0_despair', 'p1_phonecall', 'p0_cryingbaby', 'p0_rest', 'p0_sweep', 'p0_hang', 'p0_trashwalk', 'p0_carryclothes', 'p0_water', 'p0_pick', 'p0_fold', 'pr_washer', 'pr_washer_on', 'pr_basket_full', 'pr_basket', 'pr_rack', 'pr_rack_full', 'pr_bin', 'it_trash', 'door_jamb', 'door_leaf', 'bath_leaf', 'tray', 'p0_chair', 'p0_sitdown', 'p0_stretch', 'p0_yawn', 'p0_neck', 'p0_scratch', 'p0_drink', 'p0_chairstretch', 'p1_chair', 'p1_bedsit', 'p1_liedown', 'p1_stretch', 'p1_yawn', 'p1_neck', 'p1_drink', 'p1_sitdown', 'p0_sit', 'p0_diaper', 'p0_feed', 'p0_wipe', 'p0_give', 'p0_ouch', 'p0_wash', 'p0_blow', 'p1_sitphone', 'p1_meet', 'p1_wave', 'p1_take', 'p1_ouch', 'p1_rock2', 'p1_lie', 'p1_fridge', ...[0, 1, 2, 3].flatMap(i => ['p0_w' + i, 'p0_v' + i, 'p1_w' + i, 'p1_v' + i]), 'p0_bstand', 'p0_bwalk', 'p0_bwork', 'p0_rock', 'p1_bstand', 'p1_bwalk', 'p1_bwork', 'p1_rock', 'p0_stand', 'p0_walk', 'p0_carry', 'p0_throw', 'p1_stand', 'p1_walk', 'p1_carry', 'p1_throw', 'baby_ok', 'baby_cry', 'baby_eat', 'baby_sleep', 'mail', 'gas', 'down', 'next', 'it_bottle0', 'it_bottle1', 'it_bottle2', 'it_bowl0', 'it_bowl1', 'it_diaper', 'it_cash', 'it_slipper', 'it_pot', 'it_roach', 'it_diapers', 'it_dishes'];
   // ---- 地圖：腳底座標
   const ST = {
     sink: { at: [285, 215], s: [290, 378], n: '洗碗槽' }, kettle: { at: [393, 195], s: [395, 378], n: '熱水壺' }, cooker: { at: [478, 192], s: [482, 378], n: '電鍋' },
@@ -57,6 +57,12 @@
     if ((toyT -= dt) <= 0) { toyT = 24 + Math.random() * 10; if (toys.length < 3 && !g.baby.need) { if (spawnFloor(toys, BABY, 150)) { g.say('p1', '安安又把玩具丟下去了。'); } } }
     // 踩到積木
     if (P.moving) for (const t of toys) if (!t.stepped && Math.hypot(P.x - t.x, P.y - t.y) < 18 && !(cur && cur.it === t)) { t.stepped = 1; P.stun = .7; g.say('p0', '啊！誰的積木！'); g.toast('踩到積木', 1); shake = 6; }
+  }
+  // 摺好的衣服留在床上：一疊五件
+  function drawFolded() {
+    const x = 1258, y = 640, cs = ['#9fc3dc', '#a8d4c0', '#f1dd9a', '#f3ead8', '#f2b8c0'];
+    cx.fillStyle = 'rgba(40,40,50,.18)'; cx.beginPath(); cx.ellipse(x + 3, y + 3, 40, 12, 0, 0, 7); cx.fill();
+    cs.forEach((c, i) => { const yy = y - i * 9; cx.fillStyle = c; rr(x - 34, yy - 10, 68, 12, 4); cx.fill(); cx.strokeStyle = 'rgba(0,0,0,.18)'; cx.lineWidth = 1.2; cx.stroke(); cx.fillStyle = 'rgba(255,255,255,.35)'; cx.fillRect(x - 28, yy - 8, 50, 2); });
   }
   function drawCrumbs() { for (const c of crumbs) { cx.fillStyle = 'rgba(120,90,60,.55)'; for (let i = 0; i < 7; i++) { const a = i * 2.4 + c.r, d = 6 + (i * 5) % 14; cx.beginPath(); cx.ellipse(c.x + Math.cos(a) * d, c.y + Math.sin(a) * d * .5, 2.2, 1.5, 0, 0, 7); cx.fill(); } cx.fillStyle = 'rgba(210,190,160,.6)'; cx.beginPath(); cx.ellipse(c.x + 4, c.y - 1, 5, 2.5, .3, 0, 7); cx.fill(); } }
   function drawToy(t) { const col = ['#e2574c', '#4f8fd0', '#f2c14e', '#6dbf73'][t.c]; cx.fillStyle = 'rgba(0,0,0,.18)'; cx.beginPath(); cx.ellipse(t.x, t.y + 2, 13, 5, 0, 0, 7); cx.fill(); if (t.c === 2) { cx.fillStyle = col; cx.beginPath(); cx.ellipse(t.x, t.y - 8, 12, 9, 0, 0, 7); cx.fill(); cx.beginPath(); cx.arc(t.x + 9, t.y - 18, 7, 0, 7); cx.fill(); cx.fillStyle = '#f08a2c'; cx.beginPath(); cx.moveTo(t.x + 15, t.y - 18); cx.lineTo(t.x + 22, t.y - 16); cx.lineTo(t.x + 15, t.y - 14); cx.fill(); cx.fillStyle = '#222'; cx.beginPath(); cx.arc(t.x + 10, t.y - 20, 1.4, 0, 7); cx.fill(); } else { cx.fillStyle = col; cx.fillRect(t.x - 10, t.y - 16, 20, 14); cx.fillStyle = 'rgba(255,255,255,.35)'; cx.fillRect(t.x - 10, t.y - 16, 20, 4); for (const dx of [-5, 5]) { cx.fillStyle = col; cx.beginPath(); cx.ellipse(t.x + dx, t.y - 17, 3.5, 2, 0, 0, 7); cx.fill(); } cx.strokeStyle = 'rgba(0,0,0,.3)'; cx.lineWidth = 1; cx.strokeRect(t.x - 10, t.y - 16, 20, 14); } }
@@ -258,8 +264,8 @@
     idleT = !cur && !QU.length && !g.talk && !g.boss.q && !P.stun && $('talk').hidden ? idleT + dt : 0; if (idleT > 5 && (g.baby.need || g.door[0])) { g.meIdle(); idleT = -20; }
     g.update(dt); fx(dt); if (pendOpen) { const f = pendOpen; pendOpen = null; f(); }
     // 阿哲
-    const zs = g.ze, tgt = Array.isArray(zs.spot) ? zs.spot : SPOT[zs.spot] || SPOT.bed, dx = tgt[0] - Z.x, dy = tgt[1] - Z.y, zl = Math.hypot(dx, dy);
-    if (Z.goal !== zs.spot) { Z.goal = zs.spot; Z.path = findPath([Z.x, Z.y], tgt); } const zw = Z.path && Z.path[0];
+    const zs = g.ze, zSpot = zs.st === 'idle' && P.seatTo && zs.spot === 'bedside' ? 'fridge' : zs.spot, tgt = Array.isArray(zSpot) ? zSpot : SPOT[zSpot] || SPOT.bed, dx = tgt[0] - Z.x, dy = tgt[1] - Z.y, zl = Math.hypot(dx, dy);
+    if (Z.goal !== zSpot) { Z.goal = zSpot; Z.path = findPath([Z.x, Z.y], tgt); } const zw = Z.path && Z.path[0];
     const waitMe = cur && cur.id === 'ze' && g.held && zs.st === 'idle';
     if (waitMe && !Z.waitSaid) { Z.waitSaid = 1; Z.face = P.x > Z.x ? 1 : -1; } if (!waitMe) Z.waitSaid = 0;
     if (Z.lockT > 0) Z.lockT -= dt;
@@ -269,7 +275,7 @@
     // 坐下、在床邊待多久
     const pSit = !!(cur && cur.work === 'desk'), zDesk = zs.st === 'meet' && NEAR(Z, SPOT.desk, 30) && !Z.moving, zSit = zDesk || (zs.st === 'idle' && NEAR(Z, SPOT.bedside) && !Z.moving);
     for (const [E, on] of [[P, pSit], [Z, zDesk]]) { if (on && !E.chairOn) { E.chairOn = 1; E.leaveT = null; E.face = 1; } else if (!on && E.chairOn) { E.chairOn = 0; E.leaveT = 0; E.lockT = .7; } }
-    P.sitT = pSit ? (P.sitT || 0) + dt : 0; Z.sitT = zSit ? (Z.sitT || 0) + dt : 0; chairTick(dt); propsTick(dt);
+    P.sitT = pSit ? (P.sitT || 0) + dt : 0; Z.sitT = zSit ? (Z.sitT || 0) + dt : 0; chairTick(dt); seatTick(dt); propsTick(dt);
     // 沒事做的小動作：伸懶腰、打哈欠、揉脖子、喝水
     const pBed = !!(cur && cur.work === 'bedtype'); fidget(P, dt, pSit || pBed || (!cur && !QU.length && !g.held && !P.stun), pSit || pBed ? ['chairstretch'] : ['stretch', 'yawn', 'neck', 'scratch', 'drink'], pSit || pBed);
     fidget(Z, dt, zs.st === 'idle' && !Z.moving && !NEAR(Z, SPOT.bedside) && !NEAR(Z, SPOT.bed) && !zs.gest, ['stretch', 'yawn', 'neck', 'drink', 'phonecall'], false);
@@ -432,6 +438,17 @@
   // 坐下的過程：拉開椅子（0–.5 秒）→ 坐下（.5–.85）→ 往前挪（.85–1.15）；起身：站起來、推回去
   const SEQ = { pull: .5, down: .85, scoot: 1.15 }, HIP = 52;
   const seatPos = () => { const s = CHP(0, DD / 2 + 4, 0, CH.out); return [s[0], s[1] + 6]; };
+  // 坐到床邊或躺上床（摺衣服、在床上打報告、休息）：先播「正要坐下」滑過去，起身時再滑回來，不要瞬間移動
+  const SEAT = new Set(['fold', 'laptop', 'laptoptired', 'laptopstretch', 'bedsit', 'liedown', 'lie', 'rest']);
+  function seatTick(dt) {
+    for (const [who, E] of [['p0', P], ['p1', Z]]) {
+      const p = poseOf(who, E);
+      if (SEAT.has(p)) { if (!E.seatTo || E.seatUp) { if (!E.seatTo) E.seatK = 0; E.seatUp = 0; } E.seatTo = OFF[p]; E.seatK = Math.min(1, E.seatK + dt / .4); }
+      else if (E.seatTo) { E.seatUp = 1; E.seatK = Math.max(0, E.seatK - dt / .35); if (E.seatK <= 0) { E.seatTo = null; E.seatUp = 0; } }
+    }
+  }
+  const seatMid = E => !!(E.seatTo && E.seatK < 1);
+  function seatPosOf(E) { const k = E.seatK * E.seatK * (3 - 2 * E.seatK); return [E.x + (E.seatTo[0] - E.x) * k, E.y + (E.seatTo[1] - E.y) * k]; }
   function chairTick(dt) {
     const sitter = P.chairOn ? P : Z.chairOn ? Z : null; let o = 0;
     if (sitter) { const t = sitter.sitT; o = t < SEQ.pull ? t / SEQ.pull : t < SEQ.down ? 1 : t < SEQ.scoot ? 1 - (t - SEQ.down) / (SEQ.scoot - SEQ.down) * .7 : .3; }
@@ -440,24 +457,24 @@
   }
   // 有些姿勢要畫在別的位置：躺到床上
   const OFF = { lie: [1300, 600], liedown: [1180, 640], bedsit: [1160, 648], rest: [1285, 640], fold: [1160, 712], laptop: [1160, 712], laptoptired: [1160, 712], laptopstretch: [1160, 712] };
-  function spotOf(who, E) { const p = poseOf(who, E); const sp = seatPos(); if (E.chairOn && p === 'sitdown') { const k = Math.min(1, (E.sitT - SEQ.pull) / (SEQ.down - SEQ.pull)); return [E.x + (sp[0] - E.x) * k, E.y + (sp[1] - E.y) * k]; } if (E.chairOn && (p === 'chair' || p === 'chairstretch')) return sp; if (E.leaveT != null && E.leaveT < .2 && p === 'sitdown') return sp; return OFF[p] ? OFF[p] : [E.x, E.y]; }
+  function spotOf(who, E) { if (seatMid(E)) return seatPosOf(E); const p = poseOf(who, E); const sp = seatPos(); if (E.chairOn && p === 'sitdown') { const k = Math.min(1, (E.sitT - SEQ.pull) / (SEQ.down - SEQ.pull)); return [E.x + (sp[0] - E.x) * k, E.y + (sp[1] - E.y) * k]; } if (E.chairOn && (p === 'chair' || p === 'chairstretch')) return sp; if (E.leaveT != null && E.leaveT < .2 && p === 'sitdown') return sp; return OFF[p] ? OFF[p] : [E.x, E.y]; }
   const BACK = new Set(['bstand', 'bwalk', 'bwork']), HAS = new Set(['laptop', 'laptoptired', 'laptopstretch', 'laptopwalk', 'cryingbaby', 'feed', 'blow', 'diaper', 'wipe', 'give', 'take', 'rock', 'ouch', 'trashwalk', 'carryclothes', 'hang', 'fold', 'sweep', 'water', 'pick', 'traywipe']);
   function person(who, E, now) {
-    const pose = poseOf(who, E), held = who === 'p0' && !HAS.has(pose) ? g.held : null, [ex, ey] = spotOf(who, E);
+    const pose = seatMid(E) ? (IMG[who + '_bedsitdown'] ? 'bedsitdown' : 'sitdown') : poseOf(who, E), held = who === 'p0' && !HAS.has(pose) && !seatMid(E) ? g.held : null, [ex, ey] = spotOf(who, E);
     E.fx = (E.fx ?? E.face) + (E.face - (E.fx ?? E.face)) * .45; const fx = Math.sign(E.fx || 1) * Math.max(.7, Math.abs(E.fx));
     const mv = Math.hypot(E.x - (E.px ?? E.x), E.y - (E.py ?? E.y)); E.px = E.x; E.py = E.y; E.dist = (E.dist || 0) + mv;
     const fr = Math.floor(E.dist / 34) % 4, bob = E.moving ? 0 : Math.sin(now * 2) * 1.2, sway = 0, j = E.jolt > 0 ? Math.sin(E.jolt * 30) * .08 : 0;
     const work = (pose === 'bwork' && !(E.chairOn || E.leaveT < .7)) || pose === 'wash' || pose === 'wipe' || pose === 'sit' || pose === 'chair' ? Math.sin(now * 14) * (pose === 'sit' || pose === 'chair' ? .8 : 2) : 0, rock = pose === 'rock' ? Math.sin(now * 3) * .06 : 0;
     const cyc = pose === 'walk' || (pose === 'carry' && E.moving) ? IMG[who + '_w' + fr] : pose === 'bwalk' ? IMG[who + '_v' + fr] : null;
     if (!['lie', 'chair', 'chairstretch', 'rest', 'fold', 'laptop', 'laptoptired', 'laptopstretch'].includes(pose)) shadow(ex, ey); const im = pose === 'rest' ? (IMG.p0_rest || IMG.p0_sit) : (pose === 'carry' && !E.moving ? IMG[who + '_carry'] : cyc) || (pose === 'rock' && IMG[who + '_rock2']) || IMG[who + '_' + pose] || IMG[who + '_' + (BACK.has(pose) ? pose.slice(1) : pose === 'rock' ? 'carry' : 'stand')];
-    const back = BACK.has(pose), ff = ['laptop', 'laptoptired', 'laptopstretch'].includes(pose) ? -1 : ['chair', 'chairstretch', 'sitdown', 'bedsit', 'liedown', 'fold'].includes(pose) || (pose === 'bwork' && (E.chairOn || E.leaveT < .7)) ? 1 : pose === 'lie' || pose === 'rest' ? -1 : fx, br = pose === 'sitphone' || pose === 'lie' ? Math.sin(now * 1.5) * 1.2 : 0;
+    const back = BACK.has(pose), ff = ['laptop', 'laptoptired', 'laptopstretch'].includes(pose) ? -1 : ['chair', 'chairstretch', 'sitdown', 'bedsitdown', 'bedsit', 'liedown', 'fold'].includes(pose) || (pose === 'bwork' && (E.chairOn || E.leaveT < .7)) ? 1 : pose === 'lie' || pose === 'rest' ? -1 : fx, br = pose === 'sitphone' || pose === 'lie' ? Math.sin(now * 1.5) * 1.2 : 0;
     if (held && back) drawItem(held, ex + fx * 30, ey - 118 + bob, .55);
     sprite(im, ex + work, ey + br + (pose === 'chair' || pose === 'chairstretch' ? HIP - 52 : 0), ff, SC, { bob, sq: E.squash || 0, rot: sway + j + (pose === 'rock' ? rock : 0), c: who === 'p0' ? '#e8d8c4' : '#454648' });
     if (held && !back) drawItem(held, ex + fx * 46, ey - 96 + bob, .6);
     if (pose === 'rest') { cx.fillStyle = '#ffffffd8'; cx.font = '900 22px sans-serif'; cx.textAlign = 'center'; const z = (now * .7) % 1; cx.globalAlpha = 1 - z; cx.fillText('z', ex + 50 + z * 14, ey - 70 - z * 26); cx.globalAlpha = 1; }
     if (E.jolt > 0 || (who === 'p0' && P.stun > 0 && !P.slump)) for (let i = 0; i < 3; i++) { const a = now * 6 + i * 2.1; cx.fillStyle = '#ffd23f'; cx.font = '900 22px sans-serif'; cx.textAlign = 'center'; cx.fillText('★', ex + Math.cos(a) * 34, ey - 178 + Math.sin(a) * 10); }
     if (pose === 'sitphone' || pose === 'lie' || pose === 'wave' || pose === 'bedsit') { const gp = pose === 'sitphone' ? [ex + fx * 28, ey - 85] : pose === 'lie' ? [ex - 25, ey - 55] : pose === 'bedsit' ? [ex - 30, ey - 110] : [ex + fx * 38, ey - 140]; const gr = cx.createRadialGradient(gp[0], gp[1], 2, gp[0], gp[1], 40); gr.addColorStop(0, `rgba(190,225,255,${.5 + Math.sin(now * 3) * .1})`); gr.addColorStop(1, 'rgba(190,225,255,0)'); cx.fillStyle = gr; cx.beginPath(); cx.arc(gp[0], gp[1], 40, 0, 7); cx.fill(); }
-    if (who === 'p1' && g.ze.carry && g.ze.st === 'job' && !HAS.has(pose)) drawItem({ k: g.ze.carry, n: g.ze.n }, E.x + fx * 30, E.y - 110 + bob, .55);
+    if (who === 'p1' && g.ze.carry && g.ze.st === 'job' && !HAS.has(pose) && !seatMid(E)) drawItem({ k: g.ze.carry, n: g.ze.n }, E.x + fx * 30, E.y - 110 + bob, .55);
     if (who === 'p1' && g.ze.st === 'steal') drawItem({ k: 'bowl1', hot: 1 }, E.x + fx * 30, E.y - 110 + bob, .55);
   }
   function ring(x, y, pct, text, hot) {
@@ -507,6 +524,7 @@
       list.push({ y: 400, f: () => { const hang = c.wash === 'hanging' || c.wash === 'dry'; prop(hang ? 'pr_rack_full' : 'pr_rack', 1050, 402); if (c.wash === 'hanging') { tag(1050, 250, '晾乾中 ' + Math.ceil(c.washT)); if (Math.random() < .3) decals.push({ x: 1005 + Math.random() * 70, y: 396, c: 'rgba(120,160,200,.35)', t: 1.2, fp: 1 }); } if (c.wash === 'dry') tag(1050, 250, '乾了', '#d6f2c8'); } });
       [[0, 'plantA'], [1, 'plantB']].forEach(([i, id]) => { if (c.plants[i] >= .5) { const a = ST[id].at; list.push({ y: 9000, f: () => { const b = (performance.now() / 400) % 1; cx.fillStyle = '#ffffffe8'; rr(a[0] - 22, a[1] - 74 - b * 3, 44, 30, 14); cx.fill(); cx.fillStyle = '#5aa0e0'; cx.beginPath(); cx.moveTo(a[0], a[1] - 70 - b * 3); cx.quadraticCurveTo(a[0] + 9, a[1] - 56 - b * 3, a[0], a[1] - 50 - b * 3); cx.quadraticCurveTo(a[0] - 9, a[1] - 56 - b * 3, a[0], a[1] - 70 - b * 3); cx.fill(); } }); } });
       if (c.tray) list.push({ y: BABY[1] + .6, f: () => { cx.fillStyle = 'rgba(205,180,120,.7)'; for (let i = 0; i < 5; i++) { cx.beginPath(); cx.ellipse(430 + i * 13, 444 + (i % 2) * 6, 6, 3, i, 0, 7); cx.fill(); } } });
+      if (c.wash === 'done') list.push({ y: 690, f: drawFolded });
       list.push({ y: 0, f: drawCrumbs }); for (const t of toys) list.push({ y: t.y, f: () => drawToy(t) });
     }
     list.push({ y: CH.y + CH.out * 40 - 80, f: chairBase }, { y: CH.y + CH.out * 40, f: chairFront }, { y: 860, f: drawDoor }, { y: 699, f: drawBathDoor }, { y: 330, f: drawFridge }, { y: 200, f: drawLid });
