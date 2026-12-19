@@ -222,7 +222,9 @@
   function openBoss() { const q = g.boss.q; if (!q) return; const b = $('talk'); b.innerHTML = `<h3>主管點名中</h3><p class="q">「${BOSS[q].q}」</p>`; BOSS[q].o.forEach((o, i) => { const e = document.createElement('button'); e.innerHTML = `<kbd>${i + 1}</kbd>${o[0]}`; e.onclick = () => { b.hidden = true; g.answer(i); }; b.appendChild(e); }); b.hidden = false; guard(b); }
 
   // ---- 聲音、字幕
-  let musicOn = 0; function startMusic() { if (musicOn) return; musicOn = 1; setTimeout(() => SFX.music('day'), 600); }
+  let musicOn = 0; function startMusic() { if (musicOn) return; musicOn = 1; setTimeout(() => { if (musicOn && run) SFX.music('day'); }, 600); }
+  // 一局結束或放棄時把配樂收掉，下一局才會重新開始
+  function stopMusic() { musicOn = 0; SFX.music(''); }
   let subs = [], queue = [], talkQ = [], speakT = 0; const lastSaid = {};
   const IDLE = new Set([...KG.ZE.idle, KG.ZE.cry, KG.ZE.seeIdle, ...KG.ZE.flinch]);
   // 一次只講一句：排隊輪流講，阿哲的閒聊在忙的時候就省略
@@ -585,7 +587,7 @@
       return { mine(...ids) { return [cur, ...QU].some(q => q && ids.includes(q.id)); }, pick() { let best = null, bd = 1e9; for (const [k, L] of lists()) for (const o of L) { if (taken(o)) continue; const d = Math.hypot(o.x - Z.x, o.y - Z.y); if (d < bd) { bd = d; const px = o.x + (k === 'pud' ? 60 : 34), py = o.y + 6; best = { k, o, pos: walk(px, py) ? [px, py] : [o.x, o.y + 6] }; } } return best; },
         has(o) { return lists().some(([k, L]) => L.indexOf(o) >= 0); },
         take(o) { for (const [k, L] of lists()) { const i = L.indexOf(o); if (i >= 0) { L.splice(i, 1); if (k === 'pud') g.spill = puds.length; return k; } } return null; } }; })(); ended = false; paused = false; Object.assign(P, { x: 800, y: 560, face: 1, stun: 0 }); Object.assign(Z, { x: 905, y: 330 }); shots.length = floor.length = pops.length = parts.length = decals.length = puds.length = crumbs.length = toys.length = 0; qte = null; qteT = 0; crumbT = 14; toyT = 26; P.slump = 0; idleT = 0; $('outro').hidden = true; $('outro').className = ''; QU.length = 0; cur = null; aim = 0;
-    subs.forEach(s => s.e.remove()); subs = []; queue = []; talkQ = []; speakT = 0; $('title').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('talk').hidden = true; run = true; SFX.init(); startMusic(); ['p0', 'p1', 'boss', 'next', 'down', 'gas', 'mail'].forEach(VOX.load);
+    subs.forEach(s => s.e.remove()); subs = []; queue = []; talkQ = []; speakT = 0; $('title').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('talk').hidden = true; run = true; VOX.stopAll(); SFX.init(); startMusic(); ['p0', 'p1', 'boss', 'next', 'down', 'gas', 'mail'].forEach(VOX.load);
     window.__g = { g, P, Z, floor, shots, ST, QU, cur: () => cur, toss, walk, hitAt, puds, spill, qte: () => qte, crumbs, toys, CH };
   }
   // ---- 排行榜：大家共用，每一局都能上榜（同一人可以佔好幾名）
@@ -639,7 +641,7 @@
   $('lbopen') && ($('lbopen').onclick = () => { $('lbc').hidden = false; lbLoad($('lbclist')); });
   $('lbclose') && ($('lbclose').onclick = () => { $('lbc').hidden = true; });
   function outro() {
-    ended = true; $('talk').hidden = true; SFX.ambient({}); SFX.music(''); const o = $('outro'); o.hidden = false; o.className = 'phone';
+    ended = true; $('talk').hidden = true; SFX.ambient({}); stopMusic(); const o = $('outro'); o.hidden = false; o.className = 'phone';
     const bf = g.over && g.over.fail === 'baby'; $('olock').textContent = bf ? $('clk').textContent.replace(/^(\d+):(\d+)$/, (s, a, b) => (17 - +a) + ':' + b) : '23:58'; $('ofrom').textContent = bf ? '媽　現在' : '保母　現在'; $('omsg').textContent = bf ? '樓下說安安哭了一整個下午。我現在過去，安安先跟我回台中顧幾天。' : '不好意思，我明天可能也沒辦法過去。';
     setTimeout(() => { SFX.play('ui_msg', { g: .8 }); o.className = 'phone msg'; }, 900);
     setTimeout(() => { o.className = 'phone msg black'; }, 5200);
@@ -664,9 +666,9 @@
 <div class="kv"><span>安安哭了</span><span>${Math.round(g.cryT)} 秒</span></div><div class="kv"><span>失誤</span><span>${g.fails} 次</span></div><div class="kv"><span>丟中阿哲</span><span>${g.hitZe} 次</span></div>${g.jar ? `<div class="kv"><span>髒話罐</span><span>$${g.jar}</span></div>` : ''}<div class="kv"><span>最高分</span><span>${best}</span></div>
       <button class="go" id="again">再來一晚</button>`;
     { const lb = $('lbbox'), eb = $('endbox'), rp = eb.querySelector('.kv'); if (lb && rp) eb.insertBefore(lb, rp); }
-    lbShow(sc, o.fail, g.repPct()); $('end').hidden = false; $('end').scrollTop = 0; $('endbox').scrollTop = 0; $('again').onclick = start; SFX.ambient({}); setTimeout(() => VOX.say('p1', KG.ZE.sum, {}), 900);
+    lbShow(sc, o.fail, g.repPct()); $('end').hidden = false; $('end').scrollTop = 0; $('endbox').scrollTop = 0; $('again').onclick = start; SFX.ambient({}); setTimeout(() => { if (ended && !$('end').hidden) VOX.say('p1', KG.ZE.sum, {}); }, 900);
   }
-  $('go').onclick = start; $('resume').onclick = togglePause; $('gear').onclick = togglePause; $('quit').onclick = () => { paused = false; run = false; g = null; $('pause').hidden = true; $('hud').hidden = true; $('title').hidden = false; SFX.ambient({}); };
+  $('go').onclick = start; $('resume').onclick = togglePause; $('gear').onclick = togglePause; $('quit').onclick = () => { paused = false; run = false; g = null; $('pause').hidden = true; $('hud').hidden = true; $('title').hidden = false; SFX.ambient({}); stopMusic(); VOX.stopAll(); };
   const amb = () => { const o = {}; if (!g || g.phase === 2) return o; if (g.baby.cry) o.cry = { n: 'cry', g: .32, pan: -.4 }; if (g.drill > 0) o.drill = { n: 'drill', g: .2, pan: -.3 }; if (g.roach) o.fly = { n: 'fly', g: .3 }; const w = cur && cur.work; if (w === 'kettle') o.w = { n: 'water', g: .5, rate: 1.2 }; if (w === 'sink') o.w = { n: 'wash', g: .5 }; if (w === 'desk') o.t = { n: 'type', g: .5, pan: .5 }; if (g.truckOn()) o.maiden = { n: 'maiden', g: .5, pan: .6 }; return o; };
   let last = performance.now(), ambT = 0;
   function tick() { requestAnimationFrame(tick); const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; try { if (g && run && !paused && !g.over) { frame(dt); if ((ambT -= dt) <= 0) { ambT = .2; SFX.ambient(amb()); } } if (!window.__nr) draw(); } catch (e) { if (!window.__tickErr) { window.__tickErr = 1; console.error(e); } } }
