@@ -359,13 +359,13 @@
       if (g.phase === 2) { if (g.t >= DUR) g.over = { score: g.score, fail: !g.rep.sent }; return; }
       g.comboT = Math.max(0, g.comboT - dt); if (g.flags.eatT > 0) g.flags.eatT -= dt; if (!g.comboT) g.combo = 0;
       if (!b.need) { b.next -= dt; if (b.next <= 0) babyNeed(NEEDS[ni++ % NEEDS.length]); }
-      else { b.pat -= dt * (1 + g.t / 300) * (g.drill > 0 ? 1.3 : 1); b.cry = b.pat < b.mp * .5 ? 1 : 0; if (b.cry) g.cryT += dt; if (b.pat <= 0) { fail(150, 'baby', '安安等太久，崩潰大哭'); g.mood -= 22; b.need = null; b.cry = 0; b.next = 6; } }
-      if (g.phase < 2) { g.mood = Math.min(100, g.mood + dt * (b.cry ? -2.2 : b.need ? -.25 : .6)); if (g.mood < 30 && !g.flags.moodWarn) { g.flags.moodWarn = 1; toast('安安快崩潰了！再不顧她，阿嬤會來把她帶走', 1); say('down', '樓上的，囡仔哭成這樣，你們是在做啥？'); } if (g.mood > 45) g.flags.moodWarn = 0; if (g.mood <= 0) { g.mood = 0; g.over = { score: g.score, fail: 'baby' }; return; } }
+      else { if (!g.flags.tending) b.pat -= dt * (1 + g.t / 300) * (g.drill > 0 ? 1.3 : 1); b.cry = b.pat < b.mp * .5 ? 1 : 0; if (b.cry) g.cryT += dt; if (b.pat <= 0) { fail(150, 'baby', '安安等太久，崩潰大哭'); g.mood -= 22; b.need = null; b.cry = 0; b.next = 6; } }
+      if (g.phase < 2) { g.mood = Math.min(100, g.mood + dt * (g.flags.tending ? 0 : b.cry ? -2.2 : b.need ? -.25 : .6)); if (g.mood < 30 && !g.flags.moodWarn) { g.flags.moodWarn = 1; toast('安安快崩潰了！再不顧她，阿嬤會來把她帶走', 1); say('down', '樓上的，囡仔哭成這樣，你們是在做啥？'); } if (g.mood > 45) g.flags.moodWarn = 0; if (g.mood <= 0) { g.mood = 0; g.over = { score: g.score, fail: 'baby' }; return; } }
       if (B.q) { if (!g.talk && !g.flags.dlg) B.t -= dt; if (B.t <= 0) { say('boss', BOSS.skip); B.q = null; fail(40, 'desk', '漏接點名'); g.st.bossMiss++; B.next = 20 + R() * 8; } } else { B.next -= dt; if (B.next <= 0) { if (g.roach || g.talk || g.flags.dlg || (g.door[0] && g.door[0].st !== 'knock')) B.next = 5; else bossAsk(); } }
       if (g.doorPlan.length && g.t > g.doorPlan[0].at && (g.door.length || B.q || g.roach)) g.doorPlan[0].at = g.t + 6;
       while (g.doorPlan.length && g.t > g.doorPlan[0].at) { const w = g.doorPlan.shift().who; g.door.push({ who: w, pat: 34, mp: 34, st: 'knock', id: g.nid++ }); sfx('knock', { g: .8 }); interrupt(); }
       // 連鎖：安安哭太久，樓下阿嬤上來敲門
-      b.cryRun = b.cry ? (b.cryRun || 0) + dt : 0;
+      b.cryRun = b.cry && !g.flags.tending ? (b.cryRun || 0) + dt : 0;
       if (b.cryRun > 11 && !g.flags.cryKnock && !g.door.some(d => d.who === 'down')) { g.flags.cryKnock = 1; g.st.cryKnock++; g.door.push({ who: 'down', k: 'downcry', pat: 30, mp: 30, st: 'knock', id: g.nid++ }); sfx('knock', { g: 1 }); toast('哭太久，樓下上來了', 1); interrupt(); }
       // 連鎖：髒碗堆著、地上灑了沒擦，蟑螂就來了
       const dirty = (g.sink >= 4 ? 1 : 0) + Math.min(2, g.spill || 0);

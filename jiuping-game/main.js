@@ -260,6 +260,8 @@
     { const w = cur && cur.work; if (w !== 'rest' && g.phase < 2) g.sta.me = Math.max(0, g.sta.me - dt * (w === 'desk' ? 1.1 : w === 'bedtype' ? 1.9 : w ? 2 : P.moving ? .7 : .15));
       if (g.sta.me <= 0 && !P.slump) { P.slump = 3; P.stun = 3; cur = null; QU.length = 0; g.sta.me = 15; g.say('p0', '我先坐一下……'); g.toast('小雅撐不住，坐在地上了', 1); }
       if (P.slump > 0) P.slump -= dt; else P.slump = 0; } g.flags.typing = !!(cur && (cur.work === 'desk' || cur.work === 'bedtype')); g.flags.careMe = !!((cur && /^(rack|bowls|formula|kettle|cooker|diapers|baby)$/.test(cur.id)) || (g.held && /bottle|bowl|diaper/.test(g.held.k))); P.wetT = Math.max(0, (P.wetT || 0) - dt);
+    // 有人正在安安旁邊餵奶、餵粥、哄、換尿布：安安的倒數停住，情緒不再往下掉
+    { const zs = g.ze; g.flags.tending = !!(g.baby.need && ((cur && cur.work === 'baby') || (zs.st === 'job' && /rock|milk|zhou|diaper/.test(zs.job) && !Z.moving && NEAR(Z, SPOT.baby, 40)))); }
     if (g.ze.st === 'meet' && Math.hypot(P.x - SPOT.desk[0], P.y - SPOT.desk[1]) < 150) g.behind();
     idleT = !cur && !QU.length && !g.talk && !g.boss.q && !P.stun && $('talk').hidden ? idleT + dt : 0; if (idleT > 5 && (g.baby.need || g.door[0])) { g.meIdle(); idleT = -20; }
     g.update(dt); fx(dt); if (pendOpen) { const f = pendOpen; pendOpen = null; f(); }
