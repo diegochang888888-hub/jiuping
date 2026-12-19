@@ -4,7 +4,7 @@
   const cv = $('cv'), cx = cv.getContext('2d'), WW = 1600, WH = 900;
   // ---- 圖
   const IMG = {}, load = n => new Promise(r => { const i = new Image(); i.onload = () => r(IMG[n] = i); i.onerror = () => r(null); i.src = (window.ART && ART[n]) || 'art/' + n + '.webp'; });
-  const ARTS = ['room', 'p0_laptop', 'p0_laptoptired', 'p0_laptopwalk', 'p0_laptopstretch', 'gr_takebaby', 'p0_despair', 'p1_phonecall', 'p0_cryingbaby', 'p0_rest', 'p0_sweep', 'p0_hang', 'p0_trashwalk', 'p0_carryclothes', 'p0_water', 'p0_pick', 'p0_fold', 'pr_washer', 'pr_washer_on', 'pr_basket_full', 'pr_basket', 'pr_rack', 'pr_rack_full', 'pr_bin', 'it_trash', 'door_jamb', 'door_leaf', 'bath_leaf', 'tray', 'p0_chair', 'p0_sitdown', 'p0_stretch', 'p0_yawn', 'p0_neck', 'p0_scratch', 'p0_drink', 'p0_chairstretch', 'p1_chair', 'p1_bedsit', 'p1_liedown', 'p1_stretch', 'p1_yawn', 'p1_neck', 'p1_drink', 'p1_sitdown', 'p0_sit', 'p0_diaper', 'p0_feed', 'p0_wipe', 'p0_give', 'p0_ouch', 'p0_wash', 'p0_blow', 'p1_sitphone', 'p1_meet', 'p1_wave', 'p1_take', 'p1_ouch', 'p1_rock2', 'p1_lie', 'p1_fridge', ...[0, 1, 2, 3].flatMap(i => ['p0_w' + i, 'p0_v' + i, 'p1_w' + i, 'p1_v' + i]), 'p0_bstand', 'p0_bwalk', 'p0_bwork', 'p0_rock', 'p1_bstand', 'p1_bwalk', 'p1_bwork', 'p1_rock', 'p0_stand', 'p0_walk', 'p0_carry', 'p0_throw', 'p1_stand', 'p1_walk', 'p1_carry', 'p1_throw', 'baby_ok', 'baby_cry', 'baby_eat', 'baby_sleep', 'mail', 'gas', 'down', 'next', 'it_bottle0', 'it_bottle1', 'it_bottle2', 'it_bowl0', 'it_bowl1', 'it_diaper', 'it_cash', 'it_slipper', 'it_pot', 'it_roach', 'it_diapers', 'it_dishes'];
+  const ARTS = ['room', 'p1_sweep', 'p1_water', 'p1_wipe', 'p1_pick', 'p1_hang', 'p1_fold', 'p1_trashwalk', 'p1_carryclothes', 'p1_traywipe', 'p0_traywipe', 'p0_laptop', 'p0_laptoptired', 'p0_laptopwalk', 'p0_laptopstretch', 'gr_takebaby', 'p0_despair', 'p1_phonecall', 'p0_cryingbaby', 'p0_rest', 'p0_sweep', 'p0_hang', 'p0_trashwalk', 'p0_carryclothes', 'p0_water', 'p0_pick', 'p0_fold', 'pr_washer', 'pr_washer_on', 'pr_basket_full', 'pr_basket', 'pr_rack', 'pr_rack_full', 'pr_bin', 'it_trash', 'door_jamb', 'door_leaf', 'bath_leaf', 'tray', 'p0_chair', 'p0_sitdown', 'p0_stretch', 'p0_yawn', 'p0_neck', 'p0_scratch', 'p0_drink', 'p0_chairstretch', 'p1_chair', 'p1_bedsit', 'p1_liedown', 'p1_stretch', 'p1_yawn', 'p1_neck', 'p1_drink', 'p1_sitdown', 'p0_sit', 'p0_diaper', 'p0_feed', 'p0_wipe', 'p0_give', 'p0_ouch', 'p0_wash', 'p0_blow', 'p1_sitphone', 'p1_meet', 'p1_wave', 'p1_take', 'p1_ouch', 'p1_rock2', 'p1_lie', 'p1_fridge', ...[0, 1, 2, 3].flatMap(i => ['p0_w' + i, 'p0_v' + i, 'p1_w' + i, 'p1_v' + i]), 'p0_bstand', 'p0_bwalk', 'p0_bwork', 'p0_rock', 'p1_bstand', 'p1_bwalk', 'p1_bwork', 'p1_rock', 'p0_stand', 'p0_walk', 'p0_carry', 'p0_throw', 'p1_stand', 'p1_walk', 'p1_carry', 'p1_throw', 'baby_ok', 'baby_cry', 'baby_eat', 'baby_sleep', 'mail', 'gas', 'down', 'next', 'it_bottle0', 'it_bottle1', 'it_bottle2', 'it_bowl0', 'it_bowl1', 'it_diaper', 'it_cash', 'it_slipper', 'it_pot', 'it_roach', 'it_diapers', 'it_dishes'];
   // ---- 地圖：腳底座標
   const ST = {
     sink: { at: [285, 215], s: [290, 378], n: '洗碗槽' }, kettle: { at: [393, 195], s: [395, 378], n: '熱水壺' }, cooker: { at: [478, 192], s: [482, 378], n: '電鍋' },
@@ -280,6 +280,8 @@
     if (sd < 46 && P.moving && Z.moving && g.held && /bottle2|bowl1|pot/.test(g.held.k) && g.t - (P.bumpT || -99) > 10 && Math.random() < .5) { P.bumpT = g.t; const it = g.held; g.held = null; g.sink++; spill(P.x + 20, P.y + 10, it.k === 'bottle2' ? '#fbf6ea' : '#e9dcbc'); burst(P.x, P.y - 60, '#fbf6ea', 12); shake = 8; g.say('p1', KG.ZE.bump); g.say('p0', KG.ME.bump, { d: 1.2 }); g.toast('撞到阿哲，灑了', 1); }
     if (zs.st !== 'job') Z.took = null; Z.giveT = Math.max(0, (Z.giveT || 0) - dt); P.giveT = Math.max(0, (P.giveT || 0) - dt);
     Z.hide = zs.spot === 'bath' && zl < 10 ? 1 : 0; if (zs.spot === 'door' && zl < 10) Z.face = -1; if (zs.spot === 'sink' || zs.spot === 'cooker') { if (zl < 10) Z.face = -1; }
+    // 阿哲做家事到定點時，面向要做的東西（掃把、澆水壺、抹布才會對著它）
+    if (zs.st === 'job' && zs.job === 'chore' && zl < 10 && !Z.moving) { const at = Array.isArray(zs.spot) ? null : zs.spot === 'baby' ? BABY : ST[zs.spot] ? ST[zs.spot].at : null; if (Array.isArray(zs.spot)) Z.face = -1; else if (at && Math.abs(at[0] - Z.x) > 8) Z.face = at[0] > Z.x ? 1 : -1; }
     // 物理、特效
     shotsTick(dt);
     for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.t > .7) parts.splice(i, 1); }
@@ -323,6 +325,16 @@
     if (it.k === 'bowl1' && (it.hot || 0) > .4) for (let i = 0; i < 3; i++) { cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = 3; cx.beginPath(); const t = performance.now() / 300 + i; cx.moveTo(x - 10 + i * 10, y - 40); cx.quadraticCurveTo(x - 16 + i * 10 + Math.sin(t) * 6, y - 55, x - 8 + i * 10, y - 70); cx.stroke(); } }
   // 姿勢：做什麼事就換什麼圖
   const NEAR = (E, p, r = 40) => Math.hypot(E.x - p[0], E.y - p[1]) < r;
+  // 阿哲做家事時手上要有道具：掃把、澆水壺、抹布……
+  const ZPOSE = { '掃地': 'sweep', '澆花': 'water', '擦地': 'wipe', '收玩具': 'pick', '擦托盤': 'traywipe' };
+  function zChorePose(E) {
+    const zs = g.ze, has = k => IMG['p1_' + k] ? k : null;
+    if (zs.carry === 'trash') return has('trashwalk');
+    if (ZPOSE[zs.label]) return has(ZPOSE[zs.label]);
+    if ((zs.label === '晾衣' && zs.carry === 'wet') || (zs.label === '收衣' && zs.carry !== 'clothes')) return NEAR(E, SPOT.dry, 45) ? has('hang') : null;
+    if (zs.label === '收衣' && zs.carry === 'clothes') return NEAR(E, SPOT.bedside, 45) ? has('fold') : has('carryclothes');
+    return null;
+  }
   function poseOf(who, E) {
     const zs = g.ze, held = who === 'p0' ? g.held : null, job = who === 'p0' ? (cur && cur.work) : zs.st === 'job' ? zs.job : null, bneed = g.baby.need;
     if (E.throwT > 0) return 'throw';
@@ -333,6 +345,7 @@
     if (!E.moving) {
       if (who === 'p0') {
         if (job === 'baby' && bneed === 'rock' && g.baby.cry && IMG.p0_cryingbaby) return 'cryingbaby';
+        if (job === 'baby' && !bneed && g.ch.tray && IMG.p0_traywipe) return 'traywipe';
         if (job === 'baby') return bneed === 'rock' ? 'rock' : bneed === 'milk' ? 'feed' : bneed === 'zhou' ? 'blow' : bneed === 'diaper' ? 'diaper' : held ? 'carry' : 'stand';
         if (job === 'bedtype') return E.fid === 'chairstretch' && IMG.p0_laptopstretch ? 'laptopstretch' : g.sta.me < 30 && IMG.p0_laptoptired ? 'laptoptired' : IMG.p0_laptop ? 'laptop' : 'fold';
         if (job === 'pud') return 'wipe'; if (job === 'crumb') return 'sweep'; if (job === 'sink') return 'wash'; if (job === 'toy') return 'pick'; if (job === 'rest') return 'rest'; if (job === 'dry') return 'hang'; if (job === 'bed') return 'fold'; if (job === 'plantA' || job === 'plantB') return 'water'; if (job === 'kettle' && !g.held) return 'drink'; if (job === 'baby' && !bneed) return 'diaper';
@@ -342,6 +355,7 @@
       } else {
         if (E.chairOn) return E.sitT < SEQ.pull ? 'bwork' : E.sitT < SEQ.down ? 'sitdown' : 'chair';
         if (job && /rock|milk|zhou/.test(job) && NEAR(E, SPOT.baby)) return 'rock';
+        if (job === 'chore') { const c = zChorePose(E); if (c) return c; }
         if (job) return job === 'door' || job === 'diaper' ? 'stand' : 'bwork';
         if (zs.st === 'steal') return 'bwork';
         if (zs.gest === 'wave') return 'wave';
@@ -351,6 +365,7 @@
     const up = E.moving && Math.sin(E.dir || 0) < -.35;
     if (who === 'p0' && E.moving && cur && cur.id === 'bedtype' && IMG.p0_laptopwalk) return 'laptopwalk';
     if (who === 'p0' && held && held.k === 'trash') return 'trashwalk'; if (who === 'p0' && held && held.k === 'clothes') return 'carryclothes';
+    if (who === 'p1' && E.moving && zs.st === 'job' && zs.carry === 'trash' && IMG.p1_trashwalk) return 'trashwalk'; if (who === 'p1' && E.moving && zs.st === 'job' && zs.carry === 'clothes' && IMG.p1_carryclothes) return 'carryclothes';
     if (up) return 'bwalk'; if (held || (who === 'p1' && (zs.st === 'steal' || zs.carry))) return 'carry'; if (!E.moving && E.fid && who === 'p0' && !job) return E.fid; return E.moving ? 'walk' : 'stand';
   }
   // 背景裡會動的東西：大門、浴室門、冰箱門、電鍋蓋、餐椅托盤
@@ -426,7 +441,7 @@
   // 有些姿勢要畫在別的位置：躺到床上
   const OFF = { lie: [1300, 600], liedown: [1180, 640], bedsit: [1160, 648], rest: [1285, 640], fold: [1160, 712], laptop: [1160, 712], laptoptired: [1160, 712], laptopstretch: [1160, 712] };
   function spotOf(who, E) { const p = poseOf(who, E); const sp = seatPos(); if (E.chairOn && p === 'sitdown') { const k = Math.min(1, (E.sitT - SEQ.pull) / (SEQ.down - SEQ.pull)); return [E.x + (sp[0] - E.x) * k, E.y + (sp[1] - E.y) * k]; } if (E.chairOn && (p === 'chair' || p === 'chairstretch')) return sp; if (E.leaveT != null && E.leaveT < .2 && p === 'sitdown') return sp; return OFF[p] ? OFF[p] : [E.x, E.y]; }
-  const BACK = new Set(['bstand', 'bwalk', 'bwork']), HAS = new Set(['laptop', 'laptoptired', 'laptopstretch', 'laptopwalk', 'cryingbaby', 'feed', 'blow', 'diaper', 'wipe', 'give', 'take', 'rock', 'ouch', 'trashwalk', 'carryclothes', 'hang', 'fold']);
+  const BACK = new Set(['bstand', 'bwalk', 'bwork']), HAS = new Set(['laptop', 'laptoptired', 'laptopstretch', 'laptopwalk', 'cryingbaby', 'feed', 'blow', 'diaper', 'wipe', 'give', 'take', 'rock', 'ouch', 'trashwalk', 'carryclothes', 'hang', 'fold', 'sweep', 'water', 'pick', 'traywipe']);
   function person(who, E, now) {
     const pose = poseOf(who, E), held = who === 'p0' && !HAS.has(pose) ? g.held : null, [ex, ey] = spotOf(who, E);
     E.fx = (E.fx ?? E.face) + (E.face - (E.fx ?? E.face)) * .45; const fx = Math.sign(E.fx || 1) * Math.max(.7, Math.abs(E.fx));
@@ -442,7 +457,7 @@
     if (pose === 'rest') { cx.fillStyle = '#ffffffd8'; cx.font = '900 22px sans-serif'; cx.textAlign = 'center'; const z = (now * .7) % 1; cx.globalAlpha = 1 - z; cx.fillText('z', ex + 50 + z * 14, ey - 70 - z * 26); cx.globalAlpha = 1; }
     if (E.jolt > 0 || (who === 'p0' && P.stun > 0 && !P.slump)) for (let i = 0; i < 3; i++) { const a = now * 6 + i * 2.1; cx.fillStyle = '#ffd23f'; cx.font = '900 22px sans-serif'; cx.textAlign = 'center'; cx.fillText('★', ex + Math.cos(a) * 34, ey - 178 + Math.sin(a) * 10); }
     if (pose === 'sitphone' || pose === 'lie' || pose === 'wave' || pose === 'bedsit') { const gp = pose === 'sitphone' ? [ex + fx * 28, ey - 85] : pose === 'lie' ? [ex - 25, ey - 55] : pose === 'bedsit' ? [ex - 30, ey - 110] : [ex + fx * 38, ey - 140]; const gr = cx.createRadialGradient(gp[0], gp[1], 2, gp[0], gp[1], 40); gr.addColorStop(0, `rgba(190,225,255,${.5 + Math.sin(now * 3) * .1})`); gr.addColorStop(1, 'rgba(190,225,255,0)'); cx.fillStyle = gr; cx.beginPath(); cx.arc(gp[0], gp[1], 40, 0, 7); cx.fill(); }
-    if (who === 'p1' && g.ze.carry && g.ze.st === 'job') drawItem({ k: g.ze.carry, n: g.ze.n }, E.x + fx * 30, E.y - 110 + bob, .55);
+    if (who === 'p1' && g.ze.carry && g.ze.st === 'job' && !HAS.has(pose)) drawItem({ k: g.ze.carry, n: g.ze.n }, E.x + fx * 30, E.y - 110 + bob, .55);
     if (who === 'p1' && g.ze.st === 'steal') drawItem({ k: 'bowl1', hot: 1 }, E.x + fx * 30, E.y - 110 + bob, .55);
   }
   function ring(x, y, pct, text, hot) {
@@ -547,28 +562,29 @@
   function togglePause() { if (!run || (g && g.over)) return; paused = !paused; $('pause').hidden = !paused; }
   function start() {
     g = Game((Math.random() * 1e9) | 0); g.hook = (() => { const lists = () => [['pud', puds], ['crumb', crumbs], ['toy', toys]], taken = o => (cur && cur.it === o) || QU.some(q => q.it === o);
-      return { mine(...ids) { return [cur, ...QU].some(q => q && ids.includes(q.id)); }, pick() { let best = null, bd = 1e9; for (const [k, L] of lists()) for (const o of L) { if (taken(o)) continue; const d = Math.hypot(o.x - Z.x, o.y - Z.y); if (d < bd) { bd = d; best = { k, o, pos: [o.x, o.y + 6] }; } } return best; },
+      return { mine(...ids) { return [cur, ...QU].some(q => q && ids.includes(q.id)); }, pick() { let best = null, bd = 1e9; for (const [k, L] of lists()) for (const o of L) { if (taken(o)) continue; const d = Math.hypot(o.x - Z.x, o.y - Z.y); if (d < bd) { bd = d; const px = o.x + (k === 'pud' ? 60 : 34), py = o.y + 6; best = { k, o, pos: walk(px, py) ? [px, py] : [o.x, o.y + 6] }; } } return best; },
         has(o) { return lists().some(([k, L]) => L.indexOf(o) >= 0); },
         take(o) { for (const [k, L] of lists()) { const i = L.indexOf(o); if (i >= 0) { L.splice(i, 1); if (k === 'pud') g.spill = puds.length; return k; } } return null; } }; })(); ended = false; paused = false; Object.assign(P, { x: 800, y: 560, face: 1, stun: 0 }); Object.assign(Z, { x: 905, y: 330 }); shots.length = floor.length = pops.length = parts.length = decals.length = puds.length = crumbs.length = toys.length = 0; qte = null; qteT = 0; crumbT = 14; toyT = 26; P.slump = 0; idleT = 0; $('outro').hidden = true; $('outro').className = ''; QU.length = 0; cur = null; aim = 0;
     subs.forEach(s => s.e.remove()); subs = []; queue = []; talkQ = []; speakT = 0; $('title').hidden = true; $('end').hidden = true; $('hud').hidden = false; $('talk').hidden = true; run = true; SFX.init(); startMusic(); ['p0', 'p1', 'boss', 'next', 'down', 'gas', 'mail'].forEach(VOX.load);
     window.__g = { g, P, Z, floor, shots, ST, QU, cur: () => cur, toss, walk, hitAt, puds, spill, qte: () => qte, crumbs, toys, CH };
   }
-  // ---- 排行榜：大家共用，每人存自己最好的一次
+  // ---- 排行榜：大家共用，每一局都能上榜（同一人可以佔好幾名）
   const LB = { db: null, user: null };
   // Google 試算表排行榜（HTML 檔、GitHub Pages、Claude 連結共用）。網址空白時只用 Claude 的共用資料。
   const GS_URL = 'https://script.google.com/macros/s/AKfycbw-kMWAXKcDxgMYg-nu2hLlTPP8_CLjakTTXw1zGr90H-8mSiKboo9RY_D6NZ57JB6h/exec';
   const myId = () => { try { let i = localStorage.getItem('jp_id'); if (!i) { i = 'p' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('jp_id', i); } return i; } catch (e) { return 'anon'; } };
   async function gsTop() { if (!GS_URL) return null; const r = await withTimeout(fetch(GS_URL, { method: 'GET' }), 12000); const j = await r.json(); if (!j || !j.ok) throw new Error('gs'); return j.rows; }
-  async function gsSend(nm, sc, rep, fail) { const r = await withTimeout(fetch(GS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: nm, score: sc, rep: rep || 0, fail: !!fail, id: myId() }) }), 15000); const j = await r.json(); if (!j || !j.ok) throw new Error('gs'); return j.rows; }
+  async function gsSend(nm, sc, rep, fail) { const r = await withTimeout(fetch(GS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: nm, score: sc, rep: rep || 0, fail: !!fail, id: myId() }) }), 15000); const j = await r.json(); if (!j || !j.ok) throw new Error('gs'); return { rows: j.rows, mine: j.mine }; }
   (async () => { try { if (!window.claude || !window.claude.use) return; LB.db = await window.claude.use('db'); if (LB.db) LB.user = await window.claude.use('user'); } catch (e) { } })();
   const withTimeout = (p, ms = 10000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
   const localLB = () => { try { return JSON.parse(localStorage.getItem('jp_lb') || '[]'); } catch (e) { return []; } };
   const saveLocal = (name, score, fail, rep) => { try { const l = localLB(); l.push({ name, score, rep: rep || 0, fail: !!fail, at: Date.now() }); l.sort((a, b) => b.score - a.score); localStorage.setItem('jp_lb', JSON.stringify(l.slice(0, 20))); } catch (e) { } };
-  async function lbTop() { if (GS_URL) { try { return await gsTop(); } catch (e) { } } if (!LB.db) return null; const q = await withTimeout(LB.db.collection('scores').orderBy('score', 'desc').limit(20).get()); return q.docs.map(d => ({ id: d.id, ...d.data() })); }
-  function lbRender(el, rows, myId, note) {
+  async function lbTop() { if (GS_URL) { try { return await gsTop(); } catch (e) { } } return dbTop(); }
+  async function dbTop() { if (!LB.db) return null; const q = await withTimeout(LB.db.collection('scores').orderBy('score', 'desc').limit(20).get()); return q.docs.flatMap(d => { const v = d.data(); return (Array.isArray(v.runs) && v.runs.length ? v.runs : [v]).map(r => ({ id: d.id, k: d.id + ':' + (r.at || 0), name: r.name, score: r.score, rep: r.rep, fail: r.fail })); }).sort((a, b) => b.score - a.score).slice(0, 20); }
+  function lbRender(el, rows, myId, note, mine) {
     el.textContent = ''; const h = document.createElement('div'); h.className = 'lbnote'; h.textContent = note || ''; if (note) el.appendChild(h);
     if (!rows || !rows.length) { const p = document.createElement('div'); p.className = 'lbnote'; p.textContent = '還沒有人上榜。'; el.appendChild(p); return; }
-    rows.forEach((r, i) => { const d = document.createElement('div'); d.className = 'lbrow' + (myId && r.id === myId ? ' me' : ''); const a = document.createElement('span'); a.textContent = (i + 1) + '. ' + (r.name || '無名氏'); const b = document.createElement('b'); b.textContent = r.score + ' 分' + (r.rep != null ? `　報告 ${r.rep}%` : '') + (r.fail ? '（失敗）' : ''); d.append(a, b); el.appendChild(d); });
+    rows.forEach((r, i) => { const d = document.createElement('div'); d.className = 'lbrow' + ((mine != null ? r.k === mine : myId && r.id === myId) ? ' me' : ''); const a = document.createElement('span'); a.textContent = (i + 1) + '. ' + (r.name || '無名氏'); const b = document.createElement('b'); b.textContent = r.score + ' 分' + (r.rep != null ? `　報告 ${r.rep}%` : '') + (r.fail ? '（失敗）' : ''); d.append(a, b); el.appendChild(d); });
   }
   async function lbLoad(el) {
     try { const rows = await lbTop(); if (rows) { const me = rows.some(r => r.id === myId()) ? myId() : LB.user ? await LB.user.id().catch(() => null) : null; lbRender(el, rows, me, '排行榜（前 20 名）'); return; } } catch (e) { }
@@ -583,13 +599,16 @@
         const nm = (name.value || '').trim().slice(0, 12); if (!nm) { msg.textContent = '先輸入暱稱'; name.focus(); return; }
         try { localStorage.setItem('jp_name', nm); } catch (e) { }
         btn.disabled = true; btn.textContent = '送出中…';
-        if (GS_URL) { try { const rows = await gsSend(nm, sc, rep, fail); btn.textContent = '已送出'; msg.textContent = '已送出，榜上保留你最好的一次。'; lbRender(list, rows, myId(), '排行榜（前 20 名）'); return; } catch (e) { } }
+        if (GS_URL) { try { const o = await gsSend(nm, sc, rep, fail), at = o.rows.findIndex(r => o.mine != null ? r.k === o.mine : r.id === myId() && r.score === sc); btn.textContent = '已送出'; msg.textContent = at >= 0 ? `上榜了！這一局排第 ${at + 1} 名。` : '已送出，這一局沒有擠進前 20 名。'; lbRender(list, o.rows, myId(), '排行榜（前 20 名）', o.mine != null ? o.mine : undefined); return; } catch (e) { } }
         try {
           if (!LB.db || !LB.user) throw new Error('nodb');
           const id = await withTimeout(LB.user.id()); const ref = LB.db.doc('scores/' + id); const old = await withTimeout(ref.get()); const prev = old.exists ? old.data() : null;
-          if (!prev || sc > prev.score) { await withTimeout(ref.set({ name: nm, score: sc, rep: rep || 0, fail: !!fail, at: Date.now() })); msg.textContent = prev ? `刷新你的最佳成績（之前 ${prev.score}）` : '上榜了！'; }
-          else { await withTimeout(ref.set({ ...prev, name: nm })); msg.textContent = `沒有超過你的最佳成績 ${prev.score}，榜上保留那一次。`; }
-          btn.textContent = '已送出'; lbLoad(list);
+          const now = Date.now(), run1 = { name: nm, score: sc, rep: rep || 0, fail: !!fail, at: now };
+          const runs = (prev ? (Array.isArray(prev.runs) && prev.runs.length ? prev.runs : [{ name: prev.name, score: prev.score, rep: prev.rep || 0, fail: !!prev.fail, at: prev.at || 0 }]) : []).concat([run1]).sort((a, b) => b.score - a.score).slice(0, 20);
+          await withTimeout(ref.set({ ...runs[0], runs }));
+          const rows = await dbTop(), k = id + ':' + now, at = rows ? rows.findIndex(r => r.k === k) : -1;
+          msg.textContent = at >= 0 ? `上榜了！這一局排第 ${at + 1} 名。` : '已送出，這一局沒有擠進前 20 名。';
+          btn.textContent = '已送出'; lbRender(list, rows, null, '排行榜（前 20 名）', k);
         } catch (e) {
           saveLocal(nm, sc, fail, rep); btn.textContent = '送出分數'; btn.disabled = false;
           msg.textContent = '沒能連上排行榜（可能沒有網路）。這次的分數先記在這台電腦。'; lbRender(list, localLB(), null, '這台電腦的紀錄');
