@@ -785,8 +785,8 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 [[那年冬天-&gt;那年冬天]]]]]</tw-passagedata><tw-passagedata pid="44" name="時事1" tags="" position="400,1200" size="100,100">(set: $slot to 1)&lt;div class=&quot;date&quot;&gt;2028 年&lt;/div&gt;(set: $toYr to 2028)(display: &quot;存錢&quot;)(display: &quot;時事內容&quot;)
 [[插曲：保母臨時請假的那一天-&gt;插曲]]
 
-[[那年夏天-&gt;那年夏天]]</tw-passagedata><tw-passagedata pid="45" name="時事2" tags="" position="400,1500" size="100,100">(set: $slot to 2)&lt;div class=&quot;date&quot;&gt;2033 年&lt;/div&gt;(set: $toYr to 2033)(display: &quot;存錢&quot;)(display: &quot;時事內容&quot;)
-[[十年後-&gt;重逢]]</tw-passagedata><tw-passagedata pid="46" name="時事內容" tags="" position="250,1350" size="100,100">(set: _pool to (a: &quot;普發現金&quot;, &quot;台股大漲&quot;, &quot;金融風暴&quot;, &quot;央行升息&quot;, &quot;熱錢狙擊台幣&quot;) - $events)(set: $ev to (either: ..._pool))(set: $events to it + (a: $ev))(set: _kids to (cond: $second is &quot;生&quot; and $slot is 2, 2, 1))(if: $ev is &quot;普發現金&quot;)[&lt;img class=&quot;ill&quot; src=&quot;cash.jpg&quot; alt=&quot;郵局門口的提款機前排著隊，阿哲抱著孩子在隊伍裡&quot;&gt;(set: $savings to it + 2 + _kids)晚間新聞說，政府要普發現金，每人一萬。小雅把家裡的人頭點了一遍：她、阿哲，(if: _kids is 2)[安安和弟弟，](else:)[安安，]一共 (print: 2 + _kids) 萬。
+[[隔年夏天-&gt;那年夏天]]</tw-passagedata><tw-passagedata pid="45" name="時事2" tags="" position="400,1500" size="100,100">(set: $slot to 2)&lt;div class=&quot;date&quot;&gt;2033 年&lt;/div&gt;(set: $toYr to 2033)(display: &quot;存錢&quot;)(display: &quot;時事內容&quot;)
+[[七年後-&gt;重逢]]</tw-passagedata><tw-passagedata pid="46" name="時事內容" tags="" position="250,1350" size="100,100">(set: _pool to (a: &quot;普發現金&quot;, &quot;台股大漲&quot;, &quot;金融風暴&quot;, &quot;央行升息&quot;, &quot;熱錢狙擊台幣&quot;) - $events)(set: $ev to (either: ..._pool))(set: $events to it + (a: $ev))(set: _kids to (cond: $second is &quot;生&quot; and $slot is 2, 2, 1))(if: $ev is &quot;普發現金&quot;)[&lt;img class=&quot;ill&quot; src=&quot;cash.jpg&quot; alt=&quot;郵局門口的提款機前排著隊，阿哲抱著孩子在隊伍裡&quot;&gt;(set: $savings to it + 2 + _kids)晚間新聞說，政府要普發現金，每人一萬。小雅把家裡的人頭點了一遍：她、阿哲，(if: _kids is 2)[安安和弟弟，](else:)[安安，]一共 (print: 2 + _kids) 萬。
 
 接下來那幾天，好像全台灣的人都在討論這筆錢要怎麼花。阿哲說他的手機用了五年，螢幕裂了一角，(print: 2 + _kids) 萬裡面拿一萬出來，不過分。小雅沒有說不，只是把(if: _kids is 2)[兩個孩子](else:)[安安]那一份，先轉進了另一個戶頭。
 
@@ -831,7 +831,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 三月，阿哲找到新工作，薪水和原來差不多。安安出院那天，自己背著小書包走出病房，回頭跟護理師說再見，說了三遍。
 
-[[隔年-&gt;二胎-抉擇]]]</tw-passagedata><tw-passagedata pid="48" name="缺口" tags="" position="700,1275" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;flyer.jpg&quot; alt=&quot;巷口電線桿上貼著借錢的小廣告，底下的電話號碼被撕掉幾條&quot;&gt;&lt;div class=&quot;date&quot;&gt;2030 年 1 月&lt;/div&gt;算到最後，還差 $gap 萬。
+[[那年秋天-&gt;二胎-抉擇]]]</tw-passagedata><tw-passagedata pid="48" name="缺口" tags="" position="700,1275" size="100,100">&lt;img class=&quot;ill&quot; src=&quot;flyer.jpg&quot; alt=&quot;巷口電線桿上貼著借錢的小廣告，底下的電話號碼被撕掉幾條&quot;&gt;&lt;div class=&quot;date&quot;&gt;2030 年 1 月&lt;/div&gt;算到最後，還差 $gap 萬。
 
 那天傍晚，小雅帶安安回診，走回家的路上，在巷口的電線桿底下停了一下。電線桿上貼著一張黃色的小廣告，「免保人、免照會、當天撥款」，底下一排電話號碼剪成一條一條，像流蘇，已經被撕走了四條。
 
@@ -858,7 +858,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 六千塊補不了那個缺口。補上去的，是阿哲。保母暫停了四個月，一個月省下兩萬，阿哲在家帶安安。他第一次一個人帶她一整天，學會了綁兩邊一樣高的辮子，雖然要綁三次。小雅下班回家，常看見父女倆坐在地板上，安安指揮，阿哲照著畫，畫的是一列很長的火車，每一節車廂裡，都坐著一隻熊。
 
 &lt;div class=&quot;card&quot;&gt;【數據卡】臺北市急難救助：負家庭主要生計者因失業等原因無法工作、致生活陷於困境，最高核發 6,000 元，情況特殊最高 2 萬元；戶內人口重病或意外，最高 6,000 元，重傷病可視自付醫療費用加計。租金補貼則限家庭成員都沒有自有住宅。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;能拿到多少（元）&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;急難救助（失業，一般）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:30%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;6,000&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;急難救助（情況特殊）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;20,000&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：臺北市急難救助金給付標準表；300 億元中央擴大租金補貼申請資格（商業周刊整理，2026）&lt;/small&gt;&lt;/div&gt;
-[[隔年-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="50" name="缺口-爸媽" tags="" position="700,1350" size="100,100">(set: $debt to $gap)(set: $owe to $gap)(set: $savings to it + $gap)(set: $debtTo to &quot;爸媽&quot;)&lt;div class=&quot;date&quot;&gt;2030 年 1 月&lt;/div&gt;電話是小雅打的。阿哲說他來打，拿起手機，在陽台上站了十分鐘，又走回來，把手機遞給她。
+[[那年秋天-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="50" name="缺口-爸媽" tags="" position="700,1350" size="100,100">(set: $debt to $gap)(set: $owe to $gap)(set: $savings to it + $gap)(set: $debtTo to &quot;爸媽&quot;)&lt;div class=&quot;date&quot;&gt;2030 年 1 月&lt;/div&gt;電話是小雅打的。阿哲說他來打，拿起手機，在陽台上站了十分鐘，又走回來，把手機遞給她。
 
 (if: $ending is &quot;屋簷&quot;)[媽媽在電話那頭聽完，說：「上次那兩百萬，我們本來就沒打算要你們還。」停了一停，又說：「這次也一樣。」話是體貼的，聽在小雅耳裡，卻像一張又加了一頁的帳本。
 
@@ -868,7 +868,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 阿哲從此去岳父家吃飯，總是搶著洗碗。岳父笑他太客氣，他說應該的。客氣的人自己知道，那一疊碗盤，他是在一個一個地還。]
 
-[[隔年-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="51" name="缺口-信貸" tags="" position="775,1350" size="100,100">(set: $debt to (round: $gap * 11.5) / 10)(set: $owe to (ceil: $debt))(set: $savings to it + $gap)(set: $debtTo to &quot;銀行&quot;)&lt;img class=&quot;ill&quot; src=&quot;card.jpg&quot; alt=&quot;深夜餐桌上攤著信用卡帳單，小雅看著最低應繳金額&quot;&gt;&lt;div class=&quot;date&quot;&gt;2030 年 1 月&lt;/div&gt;信貸是用小雅的名字辦的。阿哲沒有工作，銀行不肯借他。手機上填了十分鐘，隔天就核下來了，快得叫人不放心。不夠的部分，就先讓信用卡循環著。
+[[那年秋天-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="51" name="缺口-信貸" tags="" position="775,1350" size="100,100">(set: $debt to (round: $gap * 11.5) / 10)(set: $owe to (ceil: $debt))(set: $savings to it + $gap)(set: $debtTo to &quot;銀行&quot;)&lt;img class=&quot;ill&quot; src=&quot;card.jpg&quot; alt=&quot;深夜餐桌上攤著信用卡帳單，小雅看著最低應繳金額&quot;&gt;&lt;div class=&quot;date&quot;&gt;2030 年 1 月&lt;/div&gt;信貸是用小雅的名字辦的。阿哲沒有工作，銀行不肯借他。手機上填了十分鐘，隔天就核下來了，快得叫人不放心。不夠的部分，就先讓信用卡循環著。
 
 帳單寄來那天，小雅在餐桌上把它攤開。最下面有兩個數字，一個叫「本期應繳總額」，一個叫「最低應繳金額」。最低那個小得很體貼，只有總額的一成，像是銀行特地替她留了一條退路。她知道那條路通到哪裡。
 
@@ -877,7 +877,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 阿哲在旁邊看著，說等他找到工作，先還卡債。小雅點點頭，把帳單折好，收進那個寫著「家」的資料夾裡。
 
 &lt;div class=&quot;card&quot;&gt;【數據卡】依銀行法第 47 條之 1，2015 年 9 月 1 日起，信用卡循環信用與現金卡的年利率上限是 15%；違約金、手續費另外計算，不在這 15% 裡面。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;借 $gap 萬，一年後要還多少（以 15% 示意）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;本金&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:87%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;$gap 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;本金加一年利息&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;$debt 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：銀行法第 47 條之 1；金管會 2015 年雙卡利率上限調降說明（卡優新聞網、ETtoday 報導）；試算為示意&lt;/small&gt;&lt;/div&gt;
-[[隔年-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="52" name="二胎-抉擇" tags="" position="550,1350" size="100,100">&lt;div class=&quot;date&quot;&gt;2030 年&lt;/div&gt;(set: $toYr to 2030)(display: &quot;存錢&quot;)三年後，安安上幼兒園了。開學第一週，老師發下一張才藝班的報名單：美術、律動、英文，週六上午上課，一學期一萬兩千。小雅看了看單子，又看了看行事曆上的週六。
+[[那年秋天-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="52" name="二胎-抉擇" tags="" position="550,1350" size="100,100">&lt;div class=&quot;date&quot;&gt;2030 年&lt;/div&gt;(set: $toYr to 2030)(display: &quot;存錢&quot;)安安三歲，上幼兒園了。開學第一週，老師發下一張才藝班的報名單：美術、律動、英文，週六上午上課，一學期一萬兩千。小雅看了看單子，又看了看行事曆上的週六。
 
 |art&gt;[(if: $savings &lt; 4)[&lt;span class=&quot;locked&quot;&gt;報名美術班，上三年&lt;small&gt;存款(if: $savings &lt; 0)[還是負的](else:)[只剩 $savings 萬]，拿不出這筆錢。&lt;/small&gt;&lt;/span&gt;](else:)[(link: &quot;報名美術班，上三年（存款 −4 萬）&quot;)[(replace: ?art)[(set: $art to &quot;class&quot;)(set: $savings to it - 4)她在報名單上勾了美術。每個週六早上，她把安安送到教室門口，自己在樓下的便利商店坐兩個鐘頭，回工作訊息。安安下課出來，手上總是黏著顏料，一見她就舉起來給她看。
 (show: ?rest)]]]
@@ -924,11 +924,11 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 ]等房租穩一點，等工作穩一點，等安安上小學，等房貸繳到一半。每一個理由都說得通，一個接著一個等下去，幾年也就過去了。
 
-小雅三十五歲那年，阿哲又問了一次，她還是說再等等。到了三十八歲，就沒有人再問了。
+小雅三十五歲那年，阿哲又問了一次，她還是說再等等。後來，就沒有人再問了。
 
 安安倒是問過一次：「為什麼別人有弟弟，我沒有？」小雅說：「因為我們家有你一個，就很滿了。」安安想了想，覺得這個答案很好，心滿意足地跑去玩了。小雅坐在原處，把那句話在心裡又說了一遍。
 
-[[十年後-&gt;時事2]]</tw-passagedata><tw-passagedata pid="55" name="育嬰假" tags="" position="425,1575" size="100,100">&lt;div class=&quot;date&quot;&gt;2031 年&lt;/div&gt;(set: $toYr to 2031)(display: &quot;存錢&quot;)老二出生前一個月，阿哲在公司的茶水間站了很久。咖啡機轟轟地磨著豆子，有同事進來倒水，跟他點個頭，又出去了。
+[[三年後-&gt;時事2]]</tw-passagedata><tw-passagedata pid="55" name="育嬰假" tags="" position="425,1575" size="100,100">&lt;div class=&quot;date&quot;&gt;2031 年&lt;/div&gt;(set: $toYr to 2031)(display: &quot;存錢&quot;)老二出生前一個月，阿哲在公司的茶水間站了很久。咖啡機轟轟地磨著豆子，有同事進來倒水，跟他點個頭，又出去了。
 
 他手上捏著一張育嬰留職停薪的申請表，已經填好了，只差主管簽名。他記得幾年前新聞說過，爸爸媽媽都請滿半年，津貼可以多領三個月。那條修法後來怎麼了，他一直沒去查。部門裡從來沒有男生請過。上一個請的是女同事，回來以後被調去管文件。
 
@@ -940,7 +940,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 小雅下班回家，推開門，看見一大一小兩個人睡成一團，呼吸一起一伏。她站在門口看了很久，沒有開燈。
 
-[[十年後-&gt;時事2]]]]
+[[兩年後-&gt;時事2]]]]
 
 (link: &quot;把申請表收回抽屜（小雅請假，存款 −18 萬）&quot;)[(replace: ?leave)[(set: $leave to &quot;小雅&quot;)(set: $savings to it - 18)阿哲把申請表折好，收進抽屜的最底層。那天晚上，他跟小雅說，公司最近在趕專案，實在走不開。
 
@@ -948,7 +948,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 那半年，家裡的月收入一樣少了三萬多。
 
-[[十年後-&gt;時事2]]]]]</tw-passagedata><tw-passagedata pid="56" name="重逢" tags="nohud" position="550,1650" size="100,100">&lt;div class=&quot;date&quot;&gt;2040 年&lt;/div&gt;十年後，小雅在一場婚禮上遇見佳穎。新人是大學社團的學弟妹，同一桌坐的都是當年社團的人，大家都胖了一點，也都老練了許多。見了面問的第一句話差不多：「現在住哪？」第二句是：「生幾個了？」到了這個年紀，這兩句話比「你好嗎」還要直接。
+[[兩年後-&gt;時事2]]]]]</tw-passagedata><tw-passagedata pid="56" name="重逢" tags="nohud" position="550,1650" size="100,100">&lt;div class=&quot;date&quot;&gt;2040 年&lt;/div&gt;七年後，小雅在一場婚禮上遇見佳穎。新人是大學社團的學弟妹，同一桌坐的都是當年社團的人，大家都胖了一點，也都老練了許多。見了面問的第一句話差不多：「現在住哪？」第二句是：「生幾個了？」到了這個年紀，這兩句話比「你好嗎」還要直接。
 
 (if: $second is &quot;生&quot;)[小雅說兩個。](else:)[小雅說一個。](if: $jiaying is &quot;生&quot;)[輪到佳穎，她說一個，男生，今年九歲，皮得要命。說著就把手機翻出來給大家看，照片裡的小男生站在一面淡藍色的牆前面，正在做鬼臉。](else:)[輪到佳穎，她笑著說：「我們家只有一隻柴犬。」大家都笑了，有人說這樣多自由，佳穎說是啊，自由得很。]
 
@@ -1691,7 +1691,7 @@ Claude 說明並提供範例的主要語法（組員照著在 Twine 中操作）
 「你的會什麼時候準時開完過？」
 
 &lt;div class=&quot;jpbox&quot;&gt;&lt;span class=&quot;jp-start&quot; data-mode=&quot;story&quot; role=&quot;button&quot;&gt;開始這一天（小遊戲，約 4 分鐘）&lt;/span&gt;&lt;small&gt;用電腦玩，或把手機橫拿。玩完的結果會影響兩人的親密度：失敗 −1，兩顆星以上 +1。&lt;/small&gt;&lt;/div&gt;
-[[不玩，直接到那年夏天-&gt;那年夏天]]
+[[不玩，直接到隔年夏天-&gt;那年夏天]]
 &lt;div class=&quot;jp-ret&quot;&gt;(link: &quot;jp+1&quot;)[(set: $jp to 1)(set: $bond to (min: 5, it + 1))(go-to: &quot;插曲-回來&quot;)](link: &quot;jp0&quot;)[(set: $jp to 0)(go-to: &quot;插曲-回來&quot;)](link: &quot;jp-1&quot;)[(set: $jp to -1)(set: $bond to (max: 0, it - 1))(go-to: &quot;插曲-回來&quot;)]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="83" name="插曲-回來" tags="" position="250,1275" size="100,100">&lt;div class=&quot;date&quot;&gt;2028 年｜那天夜裡&lt;/div&gt;(if: $jp is 1)[晚上十一點，安安終於睡了。流理台上還擱著兩個奶瓶，阿哲捲起袖子去洗，小雅坐在床沿，把報告的檔名改了第三次。
 
 保母又傳訊息來，說明天大概也沒辦法過去。兩個人看完，對看一眼。阿哲說：「明天換我先顧早上。」這句話說得很平常，小雅卻記了很久。](else-if: $jp is -1)[安安睡了。兩個人背對背躺著，誰也沒有先開口。白天那些「你可不可以幫我一下」，說到後來，口氣一句比一句硬。
@@ -1700,7 +1700,7 @@ Claude 說明並提供範例的主要語法（組員照著在 Twine 中操作）
 
 保母又傳訊息來，說明天大概也沒辦法過去。阿哲把手機遞給小雅，小雅看了一眼，說：「明天再說。」]
 
-[[那年夏天-&gt;那年夏天]]</tw-passagedata></tw-storydata>
+[[隔年夏天-&gt;那年夏天]]</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
