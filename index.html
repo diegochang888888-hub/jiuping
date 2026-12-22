@@ -9,11 +9,11 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play 斯是陋室｜剉咧蛋！只有 100 萬，然後她懷孕了？.</tw-noscript></noscript></tw-story>
-<tw-storydata name="房子與孩子 v2" startnode="1" creator="Twine" creator-version="2.10.0" format="Harlowe" format-version="3.3.9" ifid="C4E81B27-9A3D-4F6C-B2E5-7D19A0F3C658" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@media (max-width: 600px) { tw-sidebar { flex-direction: row; height: auto; width: auto; justify-content: flex-start; gap: .8em; margin: 0 0 .6em; } tw-sidebar tw-icon { margin: 0; } }
+<tw-storydata name="房子與孩子 v2" startnode="1" creator="Twine" creator-version="2.10.0" format="Harlowe" format-version="3.3.9" ifid="C4E81B27-9A3D-4F6C-B2E5-7D19A0F3C658" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap');
+@media (max-width: 600px) { tw-sidebar { flex-direction: row; height: auto; width: auto; justify-content: flex-start; gap: .8em; margin: 0 0 .6em; } tw-sidebar tw-icon { margin: 0; } }
 .appx h1{font-size:1.5em;margin:.2em 0}.appx h2{font-size:1.15em;margin:1.4em 0 .5em}.appx .pr{background:#f6f7f9;border-left:3px solid #9fb0c0;padding:.6em .9em;margin:.5em 0;font-size:.92em;line-height:1.7;font-family:"Noto Sans TC",sans-serif}.appx code{background:#eef0f3;padding:0 .3em;border-radius:3px;font-size:.9em}
 .ill{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 1.2em;background:#eef0f3;aspect-ratio:3/2;object-fit:cover}
 .cover .ill{margin-bottom:1.6em}
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap');
 tw-story {
   background: #ffffff;
   color: #24292e;
@@ -360,14 +360,14 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 &lt;div class=&quot;card&quot;&gt;【數據卡 0】台北標準住宅總價約 2,015 萬元（2026 Q1）；台北市 20 到 40 歲的購屋族，平均要準備約 668 萬元頭期款（2025 上半年）。信義區獨立套房的月租中位數約 1.8 萬元（2026 上半年），正是小雅和阿哲每個月付的房租。他們原本存了 100 萬元，現在剩 $savings 萬元。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;買一間台北的房子，要多少錢&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;標準住宅總價&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;2,015 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;台北平均頭期款&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:33.2%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;668 萬&lt;/span&gt;&lt;/div&gt;(print: &quot;&lt;div class=&#x27;row hl&#x27;&gt;&lt;span class=&#x27;lb&#x27;&gt;小雅和阿哲&lt;/span&gt;&lt;span class=&#x27;tr&#x27;&gt;&lt;i style=&#x27;width:&quot; + (str: (round: $savings / 20.15 * 10) / 10) + &quot;%&#x27;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&#x27;vl&#x27;&gt;&quot; + (str: $savings) + &quot; 萬&lt;/span&gt;&lt;/div&gt;&quot;)&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：臺北市地政局不動產市場動態（2026 Q1）；頭期款為住商機構彙整金融聯合徵信中心資料（2025 上半年，時報報導）；套房租金為內政部租金補貼有效租約統計（2026 上半年，經濟日報）&lt;/small&gt;&lt;/div&gt;
 (if: $broke is &quot;&quot;)[ [[那天夜裡-&gt;開場-崩潰]] ](else:)[這筆錢，要怎麼用？
 
-(display: &quot;開場-選擇&quot;)]</tw-passagedata><tw-passagedata pid="14" name="開場-主管" tags="" position="1000,250" size="100,100">(set: $births to (a: 2027))&lt;div class=&quot;date&quot;&gt;2026 年 12 月｜懷孕第 (if: $wedding)[9](else:)[6] 週&lt;/div&gt;&lt;div class=&quot;news&quot;&gt;手機推播｜家庭支持新政策&lt;br&gt;行政院會通過修法草案：產假擬由 8 週延長為 12 週，陪產假 14 日。&lt;br&gt;&lt;small&gt;資料：行政院會 2026 年 5 月 28 日通過之草案，實際上路以立法結果為準&lt;/small&gt;&lt;/div&gt;
+(display: &quot;開場-選擇&quot;)]</tw-passagedata><tw-passagedata pid="14" name="開場-主管" tags="" position="1000,250" size="100,100">(set: $births to (a: 2027))&lt;div class=&quot;date&quot;&gt;2026 年 12 月｜懷孕第 (if: $wedding)[9](else:)[6] 週&lt;/div&gt;&lt;div class=&quot;news&quot;&gt;手機推播｜家庭支持新政策&lt;br&gt;產假新制明年元旦上路：產假由 8 週延長為 14 週，陪產檢及陪產假由 7 日增為 14 日。&lt;br&gt;&lt;small&gt;資料：立法院 2026 年 11 月 13 日三讀通過《性別平等工作法》修正案；施行日期由行政院定之，勞動部規劃 2027 年 1 月 1 日上路&lt;/small&gt;&lt;/div&gt;
 那個禮拜一，主管在週會上宣布，下個月有一個大客戶的提案，要交給小雅主導。會議室裡響起一陣掌聲，稀稀落落的，大家都在心裡盤算，這個案子又要加多少班。
 
 小雅也在算，算的是另一筆帳：提案那一週，她剛好懷孕滿三個月。孕吐還沒停，每天中午她躲進廁所裡吐完，對著鏡子補一次口紅，出來照樣跟客戶講電話，聲音甜得聽不出一點破綻。
 
 散了會，她在主管辦公室門口站了很久。門上貼著一張便利貼，寫著「敲門請進」，字是主管自己寫的，圓圓的，很和氣。
 
-|boss&gt;[(link: &quot;現在就告訴主管（提案可能被拿走）&quot;)[(replace: ?boss)[(set: $proposal to false)主管聽完，先說了恭喜。那笑容是真誠的，誰也挑不出錯。過了兩天，提案改交給隔壁組的同事。主管特地把她叫進去解釋：「你現在身體要緊，這種案子太操了。而且新聞說產假可能要變十二週，到時候你一請就是三個月……」話說到一半，他自己笑了一下，沒有說完。
+|boss&gt;[(link: &quot;現在就告訴主管（提案可能被拿走）&quot;)[(replace: ?boss)[(set: $proposal to false)主管聽完，先說了恭喜。那笑容是真誠的，誰也挑不出錯。過了兩天，提案改交給隔壁組的同事。主管特地把她叫進去解釋：「你現在身體要緊，這種案子太操了。而且新聞說產假明年就變十四週，到時候你一請就是三個多月……」話說到一半，他自己笑了一下，沒有說完。
 
 小雅說謝謝。她知道他是好意，也知道這個案子，從此不會再回到她手上。好意的難處就在這裡，連生氣都沒有立場。
 
@@ -490,7 +490,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 ][[翻到現實中的這一頁-&gt;現實中]]</tw-passagedata><tw-passagedata pid="22" name="結局2-通勤的父母" tags="" position="50,750" size="100,100">(set: $ending to &quot;通勤&quot;)(set: $lastYr to (max: $lastYr, 2027))(set: $commute to 57)(set: $savings to it - 5)(set: $time to 9)(unless: $endings contains &quot;通勤的父母&quot;)[(set: $endings to it + (a: &quot;通勤的父母&quot;))]
 &lt;img class=&quot;ill&quot; src=&quot;mrt.jpg&quot; alt=&quot;擁擠的捷運上，阿哲看著手機裡安安的影片&quot;&gt;新北山邊的兩房，房租跟他們在台北的九坪套房差不多。搬進去那天，房東太太送來一張舊嬰兒床，說是孫子睡過的，「還很新，丟掉可惜」。小雅後來想想，那大概是她那一年收過最貼心的一份禮，因為送的人一點也沒打算讓她回禮。
 
-安安滿四個月，小雅回去上班，孩子交給社區裡的保母。從此兩個人每天早上六點半出門，晚上八點才進家門。到家的時候，安安多半已經睡了，兩隻小拳頭舉在耳朵旁邊。只有週末，他們才看得到她醒著的樣子。
+產假一放完，小雅就回去上班，孩子交給社區裡的保母。從此兩個人每天早上六點半出門，晚上八點才進家門。到家的時候，安安多半已經睡了，兩隻小拳頭舉在耳朵旁邊。只有週末，他們才看得到她醒著的樣子。
 
 安安第一次喊「爸爸」，是保母用手機錄下來傳給他們的。阿哲在擠得轉不過身的捷運車廂裡，一遍又一遍地重播。旁邊的人都低著頭看自己的手機，沒有人注意到他紅了眼眶。就算有人注意到了，在那個鐘點、那節車廂裡，也不會有人覺得奇怪。
 
@@ -538,11 +538,11 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 [[趁補貼還多，去找房仲-&gt;B1-看屋]]
 
-(unless: $waited or $switched)[ [[房價在盤整，再等一年看看（多存一年，補貼變少）-&gt;B-觀望]] ]]]]</tw-passagedata><tw-passagedata pid="24" name="B1-看屋" tags="" position="550,450" size="100,100">(if: $switched)[(set: $toYr to 2029)(display: &quot;存錢&quot;)](if: $waited)[一年後，他們又坐到了阿凱面前。安安躺在推車裡睡得很熟，阿凱說話的聲音，也不自覺地放輕了。
+(unless: $waited or $switched)[ [[房價在盤整，再等一年看看（多存一年，補貼變少）-&gt;B-觀望]] ]]]]</tw-passagedata><tw-passagedata pid="24" name="B1-看屋" tags="" position="550,450" size="100,100">(if: $switched)[(set: $toYr to 2029)(display: &quot;存錢&quot;)](if: $waited)[一年後，他們坐到了阿凱面前。安安躺在推車裡睡得很熟，阿凱說話的聲音，也不自覺地放輕了。
 
-](if: $switched)[兩年後，他們又坐進了房仲的店裡。安安已經會走路了，在店裡東跑西跑，阿哲一直起身去追。
+](if: $switched)[兩年後，他們坐進了一家房仲的店裡。安安已經會走路了，在店裡東跑西跑，阿哲一直起身去追。
 
-](unless: $waited or $switched)[&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 16 + $wk) 週&lt;/div&gt;]房仲叫阿凱，看起來比他們還年輕，頭髮抹得發亮，說話很快，算數也快：「銀行最多貸八成，頭期至少要兩成。台北最便宜的老公寓，總價也要一千一百多萬，頭期就是兩百三。」(if: $savings &lt; 230)[他看了一眼他們的存摺，$savings 萬，語氣一點也沒變：「差的部分，很多年輕人是辦信貸補的。」]
+](unless: $waited or $switched)[&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 16 + $wk) 週&lt;/div&gt;](if: $waited)[阿凱](else:)[房仲叫阿凱，]看起來比他們還年輕，頭髮抹得發亮，說話很快，算數也快：「銀行最多貸八成，頭期至少要兩成。台北最便宜的老公寓，總價也要一千一百多萬，頭期就是兩百三。」(if: $savings &lt; 230)[他看了一眼他們的存摺，$savings 萬，語氣一點也沒變：「差的部分，很多年輕人是辦信貸補的。」]
 
 他在平板上滑開幾個物件，一邊滑一邊介紹，每一間都先講優點。講著講著，優點越來越少，句子也越來越短，到後來只剩下價錢和地址。
 
@@ -597,7 +597,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 (link: &quot;買下急售的電梯大樓&quot;)[(set: $next to &quot;結局4-便宜的房子都有原因&quot;)(go-to: &quot;搬家&quot;)]
 
 [[回去重新挑-&gt;B1-看屋]]</tw-passagedata><tw-passagedata pid="28" name="B3-凶宅" tags="" position="475,900" size="100,100">(set: $hauntedTried to true)
-(unless: $waited or $switched)[&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 18 + $wk) 週&lt;/div&gt;]銀行還是那一家，理專也還是那一位。她聽完物件的資料，臉上的笑容很快換成了惋惜，換得極熟練：「這種物件，我們銀行原則上是不承作的喔。要買的話，可能要準備全額。」
+(unless: $waited or $switched)[&lt;div class=&quot;date&quot;&gt;懷孕第 (print: 18 + $wk) 週&lt;/div&gt;](if: $switched)[他們去了一趟銀行。理專是個年輕女生，指甲修得很整齊。](else:)[銀行還是那一家，理專也還是那一位。]她聽完物件的資料，臉上的笑容很快換成了惋惜，換得極熟練：「這種物件，我們銀行原則上是不承作的喔。要買的話，可能要準備全額。」
 
 五折，總價還是五百萬。他們只有 $savings 萬。
 
@@ -682,8 +682,10 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 (link: &quot;接受&quot;)[(set: $next to &quot;結局6-借來的屋簷&quot;)(go-to: &quot;搬家&quot;)]
 
-(link: &quot;拒絕，自己想辦法&quot;)[(set: $parentsRefused to true)(go-to: &quot;開場-算數&quot;)]</tw-passagedata><tw-passagedata pid="34" name="結局6-借來的屋簷" tags="" position="850,600" size="100,100">(set: $hdebt to (max: 0, 30 - $savings))(set: $owe to it + (round: $hdebt * 1.15))(set: $ending to &quot;屋簷&quot;)(set: $lastYr to (max: $lastYr, 2027))(set: $buyYr to $lastYr)(set: $savings to 0)(set: $owned to true)(set: $time to 20)(unless: $endings contains &quot;借來的屋簷&quot;)[(set: $endings to it + (a: &quot;借來的屋簷&quot;))]
-&lt;img class=&quot;ill&quot; src=&quot;parents.jpg&quot; alt=&quot;媽媽在廚房裡把剩菜一盒一盒打包&quot;&gt;有了爸媽的兩百萬，加上自己存的錢，他們在台北買下一間兩房的老公寓，總價一千一百五十萬，離娘家三站捷運。(if: $hdebt &gt; 0)[存款全拿出來還差 $hdebt 萬，用小雅的名字辦了一筆信貸，七年攤還，連利息要還 (print: (round: $hdebt * 1.15)) 萬。]這個距離是媽媽挑的，她說這樣過來幫忙帶孩子比較方便。
+(link: &quot;拒絕，自己想辦法&quot;)[(set: $parentsRefused to true)(go-to: &quot;開場-算數&quot;)]</tw-passagedata><tw-passagedata pid="34" name="結局6-借來的屋簷" tags="" position="850,600" size="100,100">(set: $hdebt to (max: 0, 30 - $savings))(set: _left to (max: 0, $savings - 30))(set: $owe to it + (round: $hdebt * 1.15))(set: $ending to &quot;屋簷&quot;)(set: $lastYr to (max: $lastYr, 2027))(set: $buyYr to $lastYr)(set: $savings to 0)(set: $owned to true)(set: $time to 20)(unless: $endings contains &quot;借來的屋簷&quot;)[(set: $endings to it + (a: &quot;借來的屋簷&quot;))]
+&lt;img class=&quot;ill&quot; src=&quot;parents.jpg&quot; alt=&quot;媽媽在廚房裡把剩菜一盒一盒打包&quot;&gt;有了爸媽的兩百萬，加上自己存的錢，他們在台北買下一間兩房的老公寓，總價一千一百五十萬，離娘家三站捷運。(if: $hdebt &gt; 0)[存款全拿出來還差 $hdebt 萬，用小雅的名字辦了一筆信貸，七年攤還，連利息要還 (print: (round: $hdebt * 1.15)) 萬。]這個距離是媽媽挑的，她說這樣過來幫忙帶孩子比較方便。(if: _left &gt; 0)[
+
+頭期兩百三，爸媽出了兩百，自己再添三十萬。剩下的存款，付了仲介費和稅費，又把老屋的水電管線整個換過，一塊錢也沒有留下。]
 
 安安滿月那天，一家人擠在新家吃飯。爸爸喝了點酒，臉紅紅的，一直誇這間房子格局好、採光好，說得像是他自己挑中的。吃完飯，小雅看見媽媽在廚房裡，把剩菜一盒一盒地打包起來，說要帶回去吃三天。她想說謝謝，話到了嘴邊，變成一句：「媽，你多吃一點啦。」
 
@@ -708,7 +710,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 記帳 App 裡，那兩百萬沒有記在任何一個分類底下。小雅每次滑到那裡，手指都會停一下。
 
 [[翻到現實中的這一頁-&gt;現實中]]]]]</tw-passagedata><tw-passagedata pid="35" name="B-觀望" tags="" position="700,300" size="100,100">(set: $waited to true)(set: $birthGrant to true)(set: $savings to it + 14)(set: $lastYr to 2028)
-&lt;div class=&quot;date&quot;&gt;2027 年&lt;/div&gt;他們決定再等一年。阿凱說好，有好物件再通知，語氣裡聽不出失望。這樣的客人，他見得多了。
+&lt;div class=&quot;date&quot;&gt;2027 年&lt;/div&gt;他們決定再等一年。約好要帶看的房仲叫阿凱，在電話裡說好，有好物件再通知，語氣裡聽不出失望。這樣的客人，他見得多了。
 
 那一年，他們在附近租了一間兩房，押金和搬家花了八萬。安安在夏天出生，十萬元的生育補助入帳。兩個人省吃儉用，又多存了十二萬。
 
@@ -792,13 +794,13 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 ]現實中……
 
-(if: $ending is &quot;房客&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】北市「友善屋源」標示歡迎長者、學生、青年、設籍與租補戶，沒有「有小孩的家庭」這個類別。拒租育兒家庭目前沒有官方統計，媒體曾報導房東因租客是單親、帶著 5 歲孩子而拒租的案例。&lt;small class=&quot;src&quot;&gt;資料來源：臺北市地政局友善屋源；天下雜誌報導（房仲記錄之個案）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;通勤&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】北市通勤市民平均單程約 32 分鐘（2024）；新北居民通勤到台北，單程約 57 分鐘（2017 年分析）。同一篇報導引述學者的「45 分鐘法則」，認為那是多數人可以忍受的範圍。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;單程通勤時間（分鐘）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;北市市民平均&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:53%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;32&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;學者的 45 分鐘法則&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:75%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;45&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;新北通勤到台北&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:95%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;57&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：臺北市交通局交通民意調查（2024）；交通部民眾日常使用運具狀況調查（2017 年分析，TVBS 報導）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;五樓&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】台北 30 年以上老屋占 73.8%，平均屋齡 39.1 年（2025 Q2）。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;台北住宅屋齡&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;30 年以上老屋&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:73.8%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;73.8%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;未滿 30 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:26.2%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;26.2%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：內政部房屋稅籍住宅資料（2025 Q2）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;便宜&quot;)[(if: $hauntedTried)[&lt;div class=&quot;card&quot;&gt;【數據卡】凶宅行情約 5 到 7 折，但銀行多半拒貸：以總價 1,000 萬元物件為例，一般只需自備 200 萬元，變成凶宅反而要準備 500 萬元現金（試算示意）。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;總價 1,000 萬的房子，要自備多少（示意）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;一般物件&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:40%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;200 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;凶宅（銀行拒貸）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;500 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：不動產業者行情說明；試算為示意，非實際交易&lt;/small&gt;&lt;/div&gt;]&lt;div class=&quot;card&quot;&gt;【數據卡】北市列管海砂屋 283 棟、5,549 戶（2023）；實際還有多少，市府也無法確認。&lt;small class=&quot;src&quot;&gt;資料來源：臺北市建築管理工程處（2023 年 9 月）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;他鄉&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】已婚婦女曾因生育（懷孕）離職者占 22.7%，其中約六成曾復職（2019）。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;已婚婦女&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;曾因生育離職&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:22.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;22.7%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;其中曾復職&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:13.6%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;約六成&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：衛生福利部 15-64 歲婦女生活狀況調查（2019）；77.3/13.6/9.1 為換算值&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;屋簷&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】35 歲以下房貸申貸件數：2020 年 52,135 件、2024 年 76,986 件；業者認為父母資助是推手之一，但沒有官方比例。研究也發現，與父母同住的家庭，生第一胎時年紀較輕。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;35 歲以下房貸申貸件數&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2020 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:67.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;52,135&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;76,986&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：金融聯合徵信中心資料（經中信房屋彙整，2024）；Lin, Chang &amp; Sing（2016）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;空房&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】新生兒從 2016 年 208,440 人，降到 2025 年 107,812 人，十年少了將近一半；2020 到 2022 年疫情期間也持續下降。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;每年新生兒人數&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2016&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100.0%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;20.8 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2017&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:93.0%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;19.4 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2018&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:87.1%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;18.2 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2019&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:85.3%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;17.8 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2020&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:79.3%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;16.5 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2021&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:73.8%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;15.4 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2022&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:66.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;13.9 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2023&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:65.0%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;13.6 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:64.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;13.5 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2025&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:51.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;10.8 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：內政部戶政司人口統計（2016-2025）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;兩人&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】台灣女性生第一胎的平均年齡是 31.65 歲，比二十年前晚了 4.26 歲；所有新生兒中，超過三成的媽媽在 35 歲以上。初婚年齡也一路往後推，晚婚和晚育彼此關聯，房價只是其中一個因素。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;女性生第一胎的平均年齡&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;二十年前&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:78.3%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;27.39 歲&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2025 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:90.4%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;31.65 歲&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：國健署引內政部統計（2025 年 11 月，中央社）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;後來&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】2026 年起，育嬰留職停薪可以「以日」申請，最多 30 天。2025 年男性占育嬰留停申請的 27.8%；新制上路後，以日申請的人裡，男性比例到 5 月首度過半。不過以日申請最多 30 天，整段請一年的，大多仍是媽媽。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;育嬰留停申請人中，男性占多少&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;整體（2025）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:27.8%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;27.8%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;以日申請（累計至 2026 年 5 月）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:48.4%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;48.4%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：勞動部（2026 年 3 月、5 月）；公視新聞&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;藍房&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】研究發現，生育前就購屋的家戶，婚後到生第一胎的時間較長；在房價高漲時購屋，延後更明顯（林佩萱、張金鶚，2016）。&lt;small class=&quot;src&quot;&gt;資料來源：林佩萱、張金鶚（2016），《臺灣社會學刊》&lt;/small&gt;&lt;/div&gt;]
+(if: $ending is &quot;房客&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】北市「友善屋源」標示歡迎長者、學生、青年、設籍與租補戶，沒有「有小孩的家庭」這個類別。拒租育兒家庭目前沒有官方統計，媒體曾報導房東因租客是單親、帶著 5 歲孩子而拒租的案例。&lt;small class=&quot;src&quot;&gt;資料來源：臺北市地政局友善屋源；天下雜誌報導（房仲記錄之個案）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;通勤&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】北市通勤市民平均單程約 32 分鐘（2024）；新北居民通勤到台北，單程約 57 分鐘（2017 年分析）。同一篇報導引述學者的「45 分鐘法則」，認為那是多數人可以忍受的範圍。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;單程通勤時間（分鐘）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;北市市民平均&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:53%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;32&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;學者的 45 分鐘法則&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:75%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;45&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;新北通勤到台北&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:95%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;57&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：臺北市交通局交通民意調查（2024）；交通部民眾日常使用運具狀況調查（2017 年分析，TVBS 報導）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;五樓&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】台北 30 年以上老屋占 73.8%，平均屋齡 39.1 年（2025 Q2）。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;台北住宅屋齡&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;30 年以上老屋&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:73.8%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;73.8%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;未滿 30 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:26.2%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;26.2%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：內政部房屋稅籍住宅資料（2025 Q2）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;便宜&quot;)[(if: $hauntedTried)[&lt;div class=&quot;card&quot;&gt;【數據卡】凶宅行情約 5 到 7 折，但銀行多半拒貸：以總價 1,000 萬元物件為例，一般只需自備 200 萬元，變成凶宅反而要準備 500 萬元現金（試算示意）。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;總價 1,000 萬的房子，要自備多少（示意）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;一般物件&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:40%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;200 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;凶宅（銀行拒貸）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;500 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：不動產業者行情說明；試算為示意，非實際交易&lt;/small&gt;&lt;/div&gt;]&lt;div class=&quot;card&quot;&gt;【數據卡】北市列管海砂屋 283 棟、5,549 戶（2023）；實際還有多少，市府也無法確認。&lt;small class=&quot;src&quot;&gt;資料來源：臺北市建築管理工程處（2023 年 9 月）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;他鄉&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】已婚婦女曾因生育（懷孕）離職者占 22.7%，其中約六成曾復職（2019）。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;已婚婦女&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;曾因生育離職&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:22.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;22.7%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;其中曾復職&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:13.6%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;約六成&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：衛生福利部 15-64 歲婦女生活狀況調查（2019）；77.3/13.6/9.1 為換算值&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;屋簷&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】35 歲以下房貸申貸件數：2020 年 52,135 件、2024 年 76,986 件；業者認為父母資助是推手之一，但沒有官方比例。研究也發現，與父母同住的家庭，生第一胎時年紀較輕。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;35 歲以下房貸申貸件數&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2020 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:67.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;52,135&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;76,986&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：金融聯合徵信中心資料（經中信房屋彙整，2024）；Lin, Chang &amp; Sing（2016）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;空房&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】新生兒從 2016 年 208,440 人，降到 2025 年 107,812 人，十年少了將近一半；2020 到 2022 年疫情期間也持續下降。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;每年新生兒人數&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2016&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100.0%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;20.8 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2017&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:93.0%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;19.4 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2018&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:87.1%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;18.2 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2019&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:85.3%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;17.8 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2020&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:79.3%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;16.5 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2021&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:73.8%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;15.4 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2022&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:66.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;13.9 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2023&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:65.0%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;13.6 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:64.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;13.5 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2025&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:51.7%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;10.8 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：內政部戶政司人口統計（2016-2025）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;兩人&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】台灣女性生第一胎的平均年齡是 31.65 歲，比二十年前晚了 4.26 歲；所有新生兒中，超過三成的媽媽在 35 歲以上。初婚年齡也一路往後推，晚婚和晚育彼此關聯，房價只是其中一個因素。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;女性生第一胎的平均年齡&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;二十年前&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:78.3%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;27.39 歲&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;2024 年&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:90.4%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;31.65 歲&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：國健署引內政部統計（2025 年 11 月，中央社）&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;後來&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】2026 年起，育嬰留職停薪可以「以日」申請，最多 30 天；修法後，預計 2027 年起升級為 60 天的育兒假，孩子滿 9 歲前都能請。2025 年男性占育嬰留停申請的 27.8%；以日申請的人裡，男性在 2026 年 5 月單月首度過半（50.3%），累計則是 48.4%。不過以日請的天數有限，整段請一年的，大多仍是媽媽。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;育嬰留停申請人中，男性占多少&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;整體（2025）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:27.8%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;27.8%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;以日申請（累計至 2026 年 5 月）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:48.4%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;48.4%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：勞動部（2026 年 3 月、5 月統計；11 月《性別平等工作法》修法說明）；公視新聞&lt;/small&gt;&lt;/div&gt;](else-if: $ending is &quot;藍房&quot;)[&lt;div class=&quot;card&quot;&gt;【數據卡】研究發現，生育前就購屋的家戶，婚後到生第一胎的時間較長；在房價高漲時購屋，延後更明顯（林佩萱、張金鶚，2016）。&lt;small class=&quot;src&quot;&gt;資料來源：林佩萱、張金鶚（2016），《臺灣社會學刊》&lt;/small&gt;&lt;/div&gt;]
 
 (if: ($ending is &quot;空房&quot;) or ($ending is &quot;藍房&quot;))[ [[回到小雅的選擇-&gt;開場-算數]]
 
-[[走向尾聲-&gt;尾聲-數據]] ](else-if: $noKid)[ [[回頭看看你替小雅做的選擇-&gt;回顧]] ](else:)[ [[回到小雅的故事-&gt;時事1]] ]</tw-passagedata><tw-passagedata pid="43" name="那年夏天" tags="" position="550,1200" size="100,100">&lt;div class=&quot;date&quot;&gt;2029 年夏天&lt;/div&gt;(set: $toYr to 2029)(display: &quot;存錢&quot;)安安兩歲那年夏天，他們答應她，週末要帶她去看海。安安不知道海是什麼，只知道那是一個很大、很藍的地方，比家裡的澡盆還大。她每天早上醒來都要問：「還有幾天？」
+[[走向尾聲-&gt;尾聲-數據]] ](else-if: $noKid)[ [[回頭看看你替小雅做的選擇-&gt;回顧]] ](else-if: $switched)[ [[回到小雅的故事-&gt;那年夏天]] ](else:)[ [[回到小雅的故事-&gt;時事1]] ]</tw-passagedata><tw-passagedata pid="43" name="那年夏天" tags="" position="550,1200" size="100,100">&lt;div class=&quot;date&quot;&gt;2029 年夏天&lt;/div&gt;(set: $toYr to 2029)(display: &quot;存錢&quot;)安安兩歲那年夏天，他們答應她，週末要帶她去看海。安安不知道海是什麼，只知道那是一個很大、很藍的地方，比家裡的澡盆還大。她每天早上醒來都要問：「還有幾天？」
 
-出發前一天晚上，阿哲的主管傳訊息來，問他禮拜六能不能進公司加班，專案出了狀況，加班費照算。(if: $ending is &quot;便宜&quot;)[他們每個月要繳一筆房貸、一筆房租，那筆加班費，剛好夠付安安一個月的保母費。](else-if: $ending is &quot;房客&quot;)[下一次搬家的押金，他們還沒存夠。](else:)[那筆加班費不算少。]
+出發前一天晚上，阿哲的主管傳訊息來，問他禮拜六能不能進公司加班，專案出了狀況，加班費照算。(if: ($ending is &quot;便宜&quot;) and (not $switched))[他們每個月要繳一筆房貸、一筆房租，那筆加班費，剛好夠付安安一個禮拜的保母費。](else-if: $ending is &quot;房客&quot;)[房東上個月才提過，明年的房租要再談。](else:)[那筆加班費不算少。]
 
 阿哲把手機遞給小雅，問：「你覺得呢？」
 
@@ -814,13 +816,13 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 阿哲去加班了。小雅帶安安去公園，在溜滑梯旁邊的沙坑裡，用小水桶一桶一桶地裝水，倒在沙子上，跟她說：「你看，這就是海。」安安蹲在那一小攤濕沙前面，玩得很開心，弄得滿身都是沙。
 
-那筆加班費，後來成了那個月的保母費。他們說好下次再去。後來的每一次，都有比海更要緊的事。
+那筆加班費，後來成了那個禮拜的保母費。他們說好下次再去。後來的每一次，都有比海更要緊的事。
 
 [[那年冬天-&gt;那年冬天]]]]]</tw-passagedata><tw-passagedata pid="44" name="時事1" tags="" position="400,1200" size="100,100">(set: $slot to 1)&lt;div class=&quot;date&quot;&gt;2028 年&lt;/div&gt;(set: $toYr to 2028)(display: &quot;存錢&quot;)(display: &quot;時事內容&quot;)
 [[插曲：保母臨時請假的那一天-&gt;插曲]]
 
 [[隔年夏天-&gt;那年夏天]]</tw-passagedata><tw-passagedata pid="45" name="時事2" tags="" position="400,1500" size="100,100">(set: $slot to 2)&lt;div class=&quot;date&quot;&gt;2033 年&lt;/div&gt;(set: $toYr to 2033)(display: &quot;存錢&quot;)(display: &quot;時事內容&quot;)
-[[七年後-&gt;重逢]]</tw-passagedata><tw-passagedata pid="46" name="時事內容" tags="" position="250,1350" size="100,100">(set: _pool to (a: &quot;普發現金&quot;, &quot;台股大漲&quot;, &quot;金融風暴&quot;, &quot;央行升息&quot;, &quot;熱錢狙擊台幣&quot;) - $events)(set: $ev to (either: ..._pool))(set: $events to it + (a: $ev))(set: _kids to (cond: $second is &quot;生&quot; and $slot is 2, 2, 1))(if: $ev is &quot;普發現金&quot;)[&lt;img class=&quot;ill&quot; src=&quot;cash.jpg&quot; alt=&quot;郵局門口的提款機前排著隊，阿哲抱著孩子在隊伍裡&quot;&gt;(set: $savings to it + 2 + _kids)晚間新聞說，政府要普發現金，每人一萬。小雅把家裡的人頭點了一遍：她、阿哲，(if: _kids is 2)[安安和弟弟，](else:)[安安，]一共 (print: 2 + _kids) 萬。
+[[七年後-&gt;重逢]]</tw-passagedata><tw-passagedata pid="46" name="時事內容" tags="" position="250,1350" size="100,100">(set: _pool to (a: &quot;普發現金&quot;, &quot;台股大漲&quot;, &quot;金融風暴&quot;, &quot;央行升息&quot;, &quot;熱錢狙擊台幣&quot;) - $events)(set: $ev to (either: ..._pool))(set: $events to it + (a: $ev))(set: _kids to (cond: $second is &quot;生&quot; and $slot is 2, 2, 1))(if: $ev is &quot;普發現金&quot;)[&lt;img class=&quot;ill&quot; src=&quot;cash.jpg&quot; alt=&quot;郵局門口的提款機前排著隊，阿哲抱著孩子在隊伍裡&quot;&gt;(set: $savings to it + 2 + _kids)晚間新聞說，政府要普發現金，每人一萬。小雅把家裡的人頭點了一遍：她、阿哲，(if: _kids is 2)[安安和老二，](else:)[安安，]一共 (print: 2 + _kids) 萬。
 
 接下來那幾天，好像全台灣的人都在討論這筆錢要怎麼花。阿哲說他的手機用了五年，螢幕裂了一角，(print: 2 + _kids) 萬裡面拿一萬出來，不過分。小雅沒有說不，只是把(if: _kids is 2)[兩個孩子](else:)[安安]那一份，先轉進了另一個戶頭。
 
@@ -858,9 +860,9 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 阿哲去辦了失業登記。失業給付按他投保的薪資算，他每個月領六萬多，公司替他保的卻只有四萬五千八，打七折，一個月三萬出頭。他把這個數字唸給小雅聽，唸得很平靜，像在唸別人的帳單。
 
-(if: $owned)[(if: $ending is &quot;便宜&quot;)[那間大的房子，一筆房貸；他們住的這間小的，一筆房租。兩筆錢都不會因為誰失業了，就停下來等一等。](else:)[房貸照樣每個月五號扣款，三萬四千塊，一天也不會晚。](if: _pre &lt; 0)[帳上的負號，這幾年一直沒有消掉過。這一回，那個數字又往後退了二十萬。](else-if: $savings &gt;= 0)[頭期款早就把存款掏空了，這兩年才攢回一點。不到兩個月，那一點錢就去掉一大半，只剩 $savings 萬。](else:)[頭期款早就把存款掏空了，這兩年才攢回一點。不到兩個月，帳戶裡的數字前面多了一個負號。小雅記帳記了這麼多年，頭一回在自己的帳上看見這個符號，看了很久，好像那是別人家打錯的字。]](else:)[房租照樣要繳，保母費照樣要付。四個月下來，加上住院自費的部分，存款少了十二萬。小雅看著剩下的數字，心裡算的卻是另一筆帳：當初那筆頭期款，如果拿去買了房子，這時候從帳戶裡扣走的，就是一筆不會等人的房貸。]
+(if: $owned)[(if: $ending is &quot;便宜&quot;)[那間大的房子，一筆房貸；他們住的這間小的，一筆房租。兩筆錢都不會因為誰失業了，就停下來等一等。](else:)[房貸照樣每個月五號扣款，三萬四千塊，一天也不會晚。](if: _pre &lt; 0)[帳上的負號，這幾年一直沒有消掉過。這一回，那個數字又往後退了二十萬。](else-if: $savings &gt;= 0)[(if: $switched)[頭期款才剛把存款掏空，帳上只剩一點零頭。](else:)[頭期款早就把存款掏空了，這兩年才攢回一點。]不到兩個月，那一點錢就去掉一大半，只剩 $savings 萬。](else:)[(if: $switched)[頭期款才剛把存款掏空，帳上只剩一點零頭。](else:)[頭期款早就把存款掏空了，這兩年才攢回一點。]不到兩個月，帳戶裡的數字前面多了一個負號。小雅記帳記了這麼多年，頭一回在自己的帳上看見這個符號，看了很久，好像那是別人家打錯的字。]](else:)[房租照樣要繳，保母費照樣要付。四個月下來，加上住院自費的部分，存款少了十二萬。小雅看著剩下的數字，心裡算的卻是另一筆帳：當初那筆頭期款，如果拿去買了房子，這時候從帳戶裡扣走的，就是一筆不會等人的房貸。]
 
-&lt;div class=&quot;card&quot;&gt;【數據卡】非自願離職的失業給付，按離職前 6 個月平均月投保薪資的 60% 發給，最長 6 個月；每扶養一名無工作收入的配偶、未成年子女或父母，加給 10%，最多加到 80%。月投保薪資的上限是 45,800 元，薪水再高，也只能照這個數字算。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;以投保薪資上限 45,800 元計算，每月可領&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;沒有扶養眷屬&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:60%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;27,480&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;扶養 1 人（阿哲）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:70%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;32,060&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;扶養 2 人以上&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;36,640&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：勞動部就業保險失業給付說明；勞保局權益宣導（NOWNEWS 整理，2026）&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;【數據卡】非自願離職的失業給付，按離職前 6 個月平均月投保薪資的 60% 發給，最長 6 個月；每扶養一名無工作收入的配偶、未成年子女或父母，加給 10%，最多加到 80%。月投保薪資的上限是 45,800 元，薪水再高，也只能照這個數字算。2026 年 11 月修法後，就業保險的投保薪資將另訂分級表，上限至少提高到 5 萬元；故事沿用修法前的 45,800 元。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;以投保薪資上限 45,800 元計算，每月可領&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;沒有扶養眷屬&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:60%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;27,480&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;扶養 1 人（阿哲）&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:70%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;32,060&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;扶養 2 人以上&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:80%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;36,640&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：勞動部就業保險失業給付說明；勞保局權益宣導（NOWNEWS 整理，2026）；勞動部《就業保險法》修法重點（2026 年 11 月）&lt;/small&gt;&lt;/div&gt;
 (if: $owned or $savings &lt; 20)[(set: $gap to (max: 8, 0 - $savings))[[那個月的帳-&gt;缺口]]](else:)[(set: $gap to 0)存款撐住了。少了十二萬，還剩 $savings 萬。
 
 三月，阿哲找到新工作，薪水和原來差不多。安安出院那天，自己背著小書包走出病房，回頭跟護理師說再見，說了三遍。
@@ -908,12 +910,12 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 帳單寄來那天，小雅在餐桌上把它攤開。最下面有兩個數字，一個叫「本期應繳總額」，一個叫「最低應繳金額」。最低那個小得很體貼，只有總額的一成，像是銀行特地替她留了一條退路。她知道那條路通到哪裡。
 
-她拿出那台纏著膠帶的工程計算機，把利息一個月一個月按出來。按到第十二個月，一年下來，要多還 (print: $debt - $gap) 萬。
+她拿出那台纏著膠帶的工程計算機，把利息一個月一個月按出來。按到第十二個月，一年下來，要多還 (print: (round: ($debt - $gap) * 10) / 10) 萬。
 
 阿哲在旁邊看著，說等他找到工作，先還卡債。小雅點點頭，把帳單折好，收進那個寫著「家」的資料夾裡。
 
 &lt;div class=&quot;card&quot;&gt;【數據卡】依銀行法第 47 條之 1，2015 年 9 月 1 日起，信用卡循環信用與現金卡的年利率上限是 15%；違約金、手續費另外計算，不在這 15% 裡面。&lt;div class=&quot;chart&quot;&gt;&lt;div class=&quot;ct&quot;&gt;借 $gap 萬，一年後要還多少（以 15% 示意）&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lb&quot;&gt;本金&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:87%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;$gap 萬&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row hl&quot;&gt;&lt;span class=&quot;lb&quot;&gt;本金加一年利息&lt;/span&gt;&lt;span class=&quot;tr&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;vl&quot;&gt;$debt 萬&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;small class=&quot;src&quot;&gt;資料來源：銀行法第 47 條之 1；金管會 2015 年雙卡利率上限調降說明（卡優新聞網、ETtoday 報導）；試算為示意&lt;/small&gt;&lt;/div&gt;
-[[那年秋天-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="52" name="二胎-抉擇" tags="" position="550,1350" size="100,100">&lt;div class=&quot;date&quot;&gt;2030 年&lt;/div&gt;(set: $toYr to 2030)(display: &quot;存錢&quot;)安安三歲，上幼兒園了。開學第一週，老師發下一張才藝班的報名單：美術、律動、英文，週六上午上課，一學期一萬兩千。小雅看了看單子，又看了看行事曆上的週六。
+[[那年秋天-&gt;二胎-抉擇]]</tw-passagedata><tw-passagedata pid="52" name="二胎-抉擇" tags="" position="550,1350" size="100,100">&lt;div class=&quot;date&quot;&gt;2030 年&lt;/div&gt;(set: $toYr to 2030)(display: &quot;存錢&quot;)安安三歲，上幼兒園了。開學第一週，老師發下一張才藝班的報名單：美術、律動、英文，週六上午上課，一學期六千五。小雅看了看單子，又看了看行事曆上的週六。
 
 |art&gt;[(if: $savings &lt; 4)[&lt;span class=&quot;locked&quot;&gt;報名美術班，上三年&lt;small&gt;存款(if: $savings &lt; 0)[還是負的](else:)[只剩 $savings 萬]，拿不出這筆錢。&lt;/small&gt;&lt;/span&gt;](else:)[(link: &quot;報名美術班，上三年（存款 −4 萬）&quot;)[(replace: ?art)[(set: $art to &quot;class&quot;)(set: $savings to it - 4)她在報名單上勾了美術。每個週六早上，她把安安送到教室門口，自己在樓下的便利商店坐兩個鐘頭，回工作訊息。安安下課出來，手上總是黏著顏料，一見她就舉起來給她看。
 (show: ?rest)]]]
@@ -966,7 +968,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 [[三年後-&gt;時事2]]</tw-passagedata><tw-passagedata pid="55" name="育嬰假" tags="" position="425,1575" size="100,100">&lt;div class=&quot;date&quot;&gt;2031 年&lt;/div&gt;(set: $toYr to 2031)(display: &quot;存錢&quot;)老二出生前一個月，阿哲在公司的茶水間站了很久。咖啡機轟轟地磨著豆子，有同事進來倒水，跟他點個頭，又出去了。
 
-他手上捏著一張育嬰留職停薪的申請表，已經填好了，只差主管簽名。他記得幾年前新聞說過，爸爸媽媽都請滿半年，津貼可以多領三個月。那條修法後來怎麼了，他一直沒去查。部門裡從來沒有男生請過。上一個請的是女同事，回來以後被調去管文件。
+他手上捏著一張育嬰留職停薪的申請表，已經填好了，只差主管簽名。規定他是知道的：爸爸媽媽都請滿半年，津貼可以各多領三個月。知道歸知道，部門裡從來沒有男生請過。上一個請的是女同事，回來以後被調去管文件。
 
 他想起小雅第一次產假結束的那個晚上。她坐在沙發上，什麼也沒說，把一整盤芭樂吃完，吃到最後一塊，才開口：「我明天要早點出門。」
 
@@ -1052,7 +1054,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 
 ]&lt;small&gt;故事中的政策與新聞資訊截至 2026 年 11 月；2027 年以後的情節為虛構。&lt;/small&gt;
 
-[[如果台北可以……-&gt;政策]]
+[[如果台北可以……（政策與五段式提案）-&gt;政策]]
 
 [[三十年後-&gt;尾聲-30年後]]</tw-passagedata><tw-passagedata pid="59" name="政策" tags="nohud" position="700,1800" size="100,100">如果台北可以……
 
@@ -1123,6 +1125,8 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 [[重新開始-&gt;封面]]
 
+[[看看我們的五段式提案-&gt;五段式提案]]
+
 [[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]
 
 (if: $endings&#x27;s length &gt;= 4)[ [[打開媽媽的記帳 App-&gt;隱藏-帳本]] ]</tw-passagedata><tw-passagedata pid="62" name="隱藏-帳本" tags="nohud" position="700,1950" size="100,100">(set: _who to &quot;安安&quot;)(if: $noKid)[(if: $ending is &quot;兩人&quot;)[(set: _who to &quot;小禾&quot;)](else:)[(set: _who to $kidName)]]這是小雅的記帳 App。三十年來，她一筆一筆地記，從來沒有換過。
@@ -1136,6 +1140,8 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 &lt;div class=&quot;ledger&quot;&gt;0 元。分類：(print: _who)。備註：今天你打電話來，問我(if: _who is &quot;小禾&quot;)[們](else:)[]當年是怎麼決定的。&lt;/div&gt;
 
 [[重新開始-&gt;封面]]
+
+[[看看我們的五段式提案-&gt;五段式提案]]
 
 [[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]</tw-passagedata><tw-passagedata pid="63" name="吵架" tags="" position="300,900" size="100,100">(if: ($fight is not &quot;&quot;) or ($waited is true))[(go-to: $next)](else:)[&lt;div class=&quot;date&quot;&gt;2027 年夏天&lt;/div&gt;安安出生的第(if: $wedding)[十一](else:)[二十一]天，凌晨三點。
 
@@ -1155,7 +1161,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 阿哲揉著眼睛坐起來，又倒回去一半：「我九點要開會……」
 「我每天都在開會。」小雅說，「跟她開，二十四小時，沒有散會。」
 「我也很累啊，我白天也要上班，我……」
-他話沒說完，小雅就笑了一聲，那笑聲連她自己聽了都覺得陌生：「我不用上班？我下個月就要回去上班了。你知道我現在是什麼樣子嗎？你有沒有正眼看過我一次？」
+他話沒說完，小雅就笑了一聲，那笑聲連她自己聽了都覺得陌生：「我不用上班？我產假一放完就要回去上班了。你知道我現在是什麼樣子嗎？你有沒有正眼看過我一次？」
 
 (if: $wedding)[阿哲的聲音壓得更低了：「你小聲一點，我媽在睡。」
 
@@ -1172,7 +1178,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 阿哲沒有回嘴。他看了一眼門口，又看了一眼她懷裡的安安，站在原地沒有動。
 
 ]
-兩個人隔著一張床對看。安安在小雅懷裡哭得滿臉通紅，小小的拳頭抵在她胸口。窗外有一輛垃圾車開過去，遠遠地放著〈少女的祈禱〉。
+兩個人隔著一張床對看。安安在小雅懷裡哭得滿臉通紅，小小的拳頭抵在她胸口。窗外有一輛機車騎過去，排氣管的聲音拖得很長，過了兩個路口還聽得見。
 
 小雅張開嘴。她心裡有好幾句話擠在一起，每一句都想先出來。
 
@@ -1370,7 +1376,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 小雅看著那四個字。要躺上手術台的是她，往後要記得這一天的也是她，表格上卻替另一個人留了一個位置，等他點頭。她把板子遞給阿哲，什麼也沒說。
 
-阿哲接過筆。(if: $wedding)[他寫得很慢，一筆一劃，比在喜帖簽名簿上寫得還慢。](else:)[一個多月前，他在戶政事務所的結婚書約上簽過一次名。回家的捷運上他說，看我們兩個的名字排在一起。現在兩個名字又排在一起了，排在同一張紙上。他寫得很慢，一筆一劃。]寫完，他把筆擱下，筆在板子上滾了半圈，停在表格的邊上。
+阿哲接過筆。(if: $wedding)[他寫得很慢，一筆一劃，比在喜帖簽名簿上寫得還慢。](else:)[兩個禮拜前，他在戶政事務所的結婚書約上簽過一次名。回家的捷運上他說，看我們兩個的名字排在一起。現在兩個名字又排在一起了，排在同一張紙上。他寫得很慢，一筆一劃。]寫完，他把筆擱下，筆在板子上滾了半圈，停在表格的邊上。
 
 麻醉針推進去的時候，手臂裡一陣涼，涼意順著血管往上爬。小雅最後看見的是天花板上的一盞燈，燈罩上有一隻死掉的小蟲，黑黑的一點。
 
@@ -1417,7 +1423,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 [[兩年後，去銀行-&gt;E5-買房]]</tw-passagedata><tw-passagedata pid="73" name="E5-買房" tags="" position="1300,775" size="100,100">(set: $savings to 230)(set: $owned to true)(set: $lastYr to 2029)(set: $buyYr to 2029)&lt;div class=&quot;date&quot;&gt;2029 年春天&lt;/div&gt;沒有孩子的這兩年多，錢存得比從前快得多。小雅照舊每一筆都記，只是不再分「阿哲」和「小雅」，全記在一個叫「頭期款」的分類底下。到了 2029 年春天，那個分類裡有兩百三十萬。
 
-銀行還是那一家，理專也還是那個指甲修得很整齊的年輕女生。她算了算兩個人的收入，說貸款成數最多八成，三十年攤還。
+他們去了一趟銀行。理專是個年輕女生，指甲修得很整齊，翻資料翻得飛快。她算了算兩個人的收入，說貸款成數最多八成，三十年攤還。
 
 說到一半，她抬起頭來問：「請問兩位，最近幾年有生育的計畫嗎？」
 
@@ -1427,7 +1433,7 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 小雅看著那個勾。兩年前要是坐在這裡，同一張表格，那個勾會打在另一格上。
 
-房子是阿凱帶他們看的，中和一棟三十年的電梯華廈，兩房，二十坪。頭期款兩百二十萬，剩下的貸三十年，一個月三萬四。窗外看得見烘爐地，晚上山上的燈連成一條線，彎彎曲曲地爬上去。阿凱推開第二個房間的門，順口說了一句：「這間以後當小孩房，剛剛好。」
+房子是房仲阿凱帶他們看的，中和一棟三十年的電梯華廈，兩房，二十坪。頭期款兩百二十萬，剩下的貸三十年，一個月三萬四。窗外看得見烘爐地，晚上山上的燈連成一條線，彎彎曲曲地爬上去。阿凱推開第二個房間的門，順口說了一句：「這間以後當小孩房，剛剛好。」
 
 說完他才發覺屋裡安靜了，乾笑兩聲，走去陽台講電話。
 
@@ -1593,6 +1599,8 @@ D. 托育與育嬰假：擴大公共托育，並鼓勵父親以日申請育嬰�
 
 [[重新開始-&gt;封面]]
 
+[[看看我們的五段式提案-&gt;五段式提案]]
+
 [[觀看本專題 Prompt附錄與AI協同聲明-&gt;Prompt附錄]]
 
 (if: $endings&#x27;s length &gt;= 4)[ [[打開小雅的記帳 App-&gt;隱藏-帳本]] ]</tw-passagedata><tw-passagedata pid="81" name="Prompt附錄" tags="nohud" position="1000,1950" size="100,100">&lt;div class=&quot;appx&quot;&gt;
@@ -1703,7 +1711,7 @@ Claude 說明並提供範例的主要語法（組員照著在 Twine 中操作）
 
 * 內政部：房價負擔能力統計、房屋稅籍住宅資料、戶政司人口統計、役政司。
 * 臺北市政府：地政局（不動產市場動態、友善屋源）、交通局交通民意調查、建築管理工程處。
-* 交通部民眾日常使用運具狀況調查；衛生福利部婦女生活狀況調查；勞動部育嬰留職停薪統計、就業保險失業給付規定；臺北市急難救助金給付標準表；300 億元中央擴大租金補貼申請資格；銀行法第 47 條之 1（信用卡循環利率上限）；國家發展委員會金融海嘯社會影響研究；國民健康署；行政院主計總處消費者物價指數；國防部立法院專案報告。
+* 交通部民眾日常使用運具狀況調查；衛生福利部婦女生活狀況調查；勞動部育嬰留職停薪統計、就業保險失業給付規定，以及《性別平等工作法》《就業保險法》修法說明（2026 年 11 月三讀）；臺北市急難救助金給付標準表；300 億元中央擴大租金補貼申請資格；銀行法第 47 條之 1（信用卡循環利率上限）；國家發展委員會金融海嘯社會影響研究；國民健康署；行政院主計總處消費者物價指數；國防部立法院專案報告。
 * 金融聯合徵信中心資料（住商機構彙整的 20 到 40 歲購屋族頭期款）；內政部租金補貼有效租約統計（臺北市各區套房租金）；591 租屋網租金行情。
 * 財政部稅務入口網〈使用牌照稅稅額表〉；交通部汽車燃料使用費費額表。
 * 學術研究：林佩萱、張金鶚（2016），《臺灣社會學刊》；Lin, Chang &amp; Sing（2016）。
@@ -1727,6 +1735,7 @@ Claude 說明並提供範例的主要語法（組員照著在 Twine 中操作）
 * 配音：電腦語音合成，使用 ZipVoice 與 Kokoro-82M（皆為 Apache 2.0 開源模型）。
 * 配樂：Tanner Helland〈Home〉〈Hidden Tears〉，CC BY 4.0。
 * 音效：ESC-50 資料集（所選片段為 CC0）、Kenney 介面音效（CC0）；垃圾車〈少女的祈禱〉取自網路錄音（上傳者 Kobayashi，「第五代垃圾車音樂 單音版」）。
+* 併入作品：小遊戲的程式、圖片與聲音，由 Claude 打包成單一檔案，再匯入繳交的 .html 檔。
 * 結果帶回故事：結算失敗，親密度 −1；兩顆星以上，親密度 +1；其他不變。
 * 排行榜：分數存在本組的 Google 試算表，由 Apps Script 收發；只記送出時間、暱稱、分數、報告進度、是否失敗和一組隨機代號，不收其他資料。列出前 50 名，每一局都會告訴玩家自己排第幾名。
 
